@@ -168,7 +168,7 @@
       <h2 id="dance-title">The Dance Floor</h2>
       <p class="lede">Bonus stop 7. A gem sprite dances, the bass bumps and the whole cave shakes.</p>
       <div class="floor">
-        <div class="stage" id="stage" data-bpm="120">
+        <div class="stage" id="stage" data-bpm="150" data-src="audio/build-and-bounce.flac">
           <div class="world" id="world">
             <div class="lights" aria-hidden="true"><span class="c-pink"></span><span class="c-sky"></span><span class="c-sun"></span></div>
             <div class="speaker left" aria-hidden="true"></div>
@@ -209,10 +209,9 @@
           </button>
           <button class="btn" type="button" id="dance-btn">Pause Dancing</button>
           <p class="help" id="calm-note" hidden>Calm motion is on, so the dance floor holds still. The music still works.</p>
-          <p class="credit">Song: Build and Bounce Vocal Mix by <mark class="ph">Ninth Life? <span aria-hidden="true">✦</span> artist name still brewing <span aria-hidden="true">✦</span></mark></p>
+          <p class="credit">Music: Build and Bounce (instrumental loop) by <mark class="ph">Ninth Life? <span aria-hidden="true">✦</span> artist name still brewing <span aria-hidden="true">✦</span></mark></p>
           <p class="help" id="floor-status" role="status"></p>
-          <!-- No autoplay, and preload="none": the song doesn't even download until someone asks for it. -->
-          <audio id="song" preload="none" loop src="audio/build-and-bounce.mp3"></audio>
+          <!-- No autoplay: js/floor.js only fetches the loop after someone presses Turn On Sound. -->
         </div>
       </div>
     </div>

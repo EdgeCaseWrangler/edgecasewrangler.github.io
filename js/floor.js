@@ -2,9 +2,15 @@
   The Dance Floor, bonus stop 7.
 
   Why it's written this way:
-  - Sound never starts by itself (WCAG 1.4.2, Audio Control). The <audio> tag has no
-    autoplay and preload="none", so the song doesn't even download until someone presses
-    Turn On Sound. Phone data stays untouched for everyone who never presses it.
+  - Sound never starts by itself (WCAG 1.4.2, Audio Control). The music file is only
+    fetched inside the Turn On Sound click handler, so it doesn't even download for anyone
+    who never presses it. Phone data stays untouched for them.
+  - The music is a 12.8-second loop (exactly 8 bars at 150 BPM), so it plays through Web
+    Audio's AudioBufferSourceNode with loop = true. An <audio loop> tag can leave a tiny
+    gap at the seam, and MP3 files carry encoder padding (silence) at both ends, so the
+    loop is a lossless FLAC with 6 ms fades at the ends to stop the seam from clicking.
+  - Turning sound off suspends the AudioContext instead of stopping the loop, so turning
+    it back on picks up exactly where it left off.
   - Browsers block sound that starts without a tap anyway, Web Audio included (MDN's
     autoplay guide), so the AudioContext is created in the click handler, not at load.
   - With sound off, the floor still dances to a steady tempo, so visitors browsing muted
@@ -23,7 +29,7 @@
   const stage = $('stage');
   if (stage) {
     const root = document.documentElement;
-    const world = $('world'), sprite = $('sprite'), song = $('song');
+    const world = $('world'), sprite = $('sprite');
     const soundBtn = $('sound-btn'), soundLabel = $('sound-label'), soundState = $('sound-state');
     const danceBtn = $('dance-btn'), calmNote = $('calm-note'), status = $('floor-status');
     const tiles = [...stage.querySelectorAll('.tiles i')];
@@ -89,30 +95,55 @@
       soundState.textContent = soundOn ? 'Sound is on.' : 'Sound stays off until you turn it on.';
     };
 
+    const SRC = stage.dataset.src;
+    let buffer = null, loading = false;
+
+    const setSound = (on) => { soundOn = on; showSound(); run(); };
+
     soundBtn.addEventListener('click', async () => {
-      if (soundOn) { song.pause(); return; }
+      if (loading) return;
       try {
+        if (soundOn) {
+          await ctx.suspend();
+          setSound(false);
+          status.textContent = 'Sound off.';
+          return;
+        }
         const AC = window.AudioContext || window.webkitAudioContext;
-        if (!ctx && AC) {
-          ctx = new AC();
-          const src = ctx.createMediaElementSource(song);
+        if (!AC) throw new Error('No Web Audio');
+        if (!ctx) {
+          ctx = new AC();                            // created on a tap, so the browser allows it
           analyser = ctx.createAnalyser();
           analyser.fftSize = 1024;
           bins = new Uint8Array(analyser.frequencyBinCount);
-          src.connect(analyser);
-          analyser.connect(ctx.destination);
+          const gain = ctx.createGain();
+          gain.gain.value = 0.7;
+          analyser.connect(gain);
+          gain.connect(ctx.destination);
         }
-        if (ctx && ctx.state === 'suspended') await ctx.resume();
-        song.volume = 0.7;
-        await song.play();
-        status.textContent = 'Playing Build and Bounce Vocal Mix.';
+        if (!buffer) {
+          loading = true;
+          status.textContent = 'Loading the music…';
+          const res = await fetch(SRC);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.arrayBuffer();
+          // The callback form keeps older Safari happy; newer browsers also return a promise.
+          buffer = await new Promise((ok, fail) => ctx.decodeAudioData(data, ok, fail));
+          const loop = ctx.createBufferSource();
+          loop.buffer = buffer;
+          loop.loop = true;                          // sample-exact looping, no gap at the seam
+          loop.connect(analyser);
+          loop.start();
+        }
+        if (ctx.state === 'suspended') await ctx.resume();
+        setSound(true);
+        status.textContent = 'Playing the Build and Bounce loop.';
       } catch (e) {
-        status.textContent = "The song couldn't play right now. Try again in a moment?";
+        status.textContent = "The music couldn't play right now. Try again in a moment?";
+      } finally {
+        loading = false;
       }
     });
-    song.addEventListener('play', () => { soundOn = true; showSound(); run(); });
-    song.addEventListener('pause', () => { soundOn = false; showSound(); status.textContent = 'Sound off.'; run(); });
-    song.addEventListener('error', () => { status.textContent = "The song file didn't load."; });
 
     danceBtn.addEventListener('click', () => { dancing = !dancing; setState(); });
 

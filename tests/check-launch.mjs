@@ -35,7 +35,7 @@ check(badAnchors.length === 0, 'All in-page links land somewhere', `Links to mis
 
 // 5. Every local file the page loads actually exists.
 const localRefs = [
-  ...[...html.matchAll(/(?:src|href)="(?!https?:|#|mailto:)([^"]+)"/g)].map((m) => m[1]),
+  ...[...html.matchAll(/(?:data-src|src|href)="(?!https?:|#|mailto:)([^"]+)"/g)].map((m) => m[1]),
   ...[...css.matchAll(/url\("\.\.\/([^"]+)"\)/g)].map((m) => m[1])
 ];
 const missing = localRefs.filter((f) => !existsSync(join(root, f)));
@@ -63,7 +63,8 @@ if (existsSync(namesFile)) {
 }
 
 // 8. Sound waits for a click. No <audio> or <video> may autoplay (WCAG 1.4.2), and audio
-//    should use preload="none" so the song doesn't download for visitors who never press play.
+//    should use preload="none" so it doesn't download for visitors who never press play.
+//    (The Dance Floor loop uses no tag at all: js/floor.js fetches it inside the click.)
 const media = [...html.matchAll(/<(?:audio|video)\b[^>]*>/gi)].map((m) => m[0]);
 const autoplay = media.filter((t) => /\sautoplay\b/i.test(t));
 const preloads = media.filter((t) => /^<audio/i.test(t) && !/preload="none"/i.test(t));

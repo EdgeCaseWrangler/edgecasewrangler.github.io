@@ -13,7 +13,7 @@ Stephanie's skills site: a Glitterdeep-style map of the builds she's made while 
 | `js/comfort.js` | Comfort Settings panel (look, colorblind palettes, patterns, fonts, spacing, motion, text size) |
 | `js/floor.js` | The Dance Floor: sound button, beat, bass bump and the dancing gem sprite |
 | `js/stamps.js` | Stamp Book: 12 stamps, the find announcements and the downloadable spellbook image |
-| `audio/build-and-bounce.mp3` | The Dance Floor music: a 13-second instrumental loop (not added yet; the launch check flags it) |
+| `audio/build-and-bounce.flac` | The Dance Floor music: a 12.8-second loop (8 bars at 150 BPM), lossless so it loops without a gap |
 | `fonts/` | Self-hosted fonts with their SIL Open Font License files |
 | `tests/check-launch.mjs` | Launch check: fails while anything below is unfinished |
 | `LICENSE.txt` | MIT License, for the code |
@@ -43,7 +43,7 @@ Each choice below has a reason, and a way it goes wrong if you skip it.
 8. **Motion respects `prefers-reduced-motion`,** and the panel can turn it off or back on. *Goes wrong:* twinkling or moving elements can trigger dizziness or nausea for people with vestibular disorders (WCAG 2.3.3).
 9. **Storage is wrapped in `try/catch`.** *Goes wrong:* private browsing can block `localStorage`, and an uncaught error there would stop the whole script, so the settings button would do nothing.
 10. **Highlighted placeholders, counted at the top.** Placeholders are `<mark class="ph">` so they can't be skimmed past, and the launch check refuses to pass while any remain. *Goes wrong:* "Lorem ipsum" or "link here" shipping to a recruiter.
-11. **Sound waits for a click, and you can see that it's there.** The song has no `autoplay` and uses `preload="none"`, and bouncing bars plus a big Turn On Sound button show there's music. *Goes wrong:* sound that starts by itself drowns out screen readers (WCAG 1.4.2 Audio Control), and `preload` left on downloads megabytes on a phone for people who never press play.
+11. **Sound waits for a click, and you can see that it's there.** The music has no `autoplay` and only downloads inside the Turn On Sound click, and bouncing bars plus a big Turn On Sound button show there's music. *Goes wrong:* sound that starts by itself drowns out screen readers (WCAG 1.4.2 Audio Control), and loading it up front downloads megabytes on a phone for people who never press play.
 12. **The beat shows without sound.** With sound off, the floor dances to a steady tempo; with sound on, a Web Audio `AnalyserNode` listens to the bass. *Goes wrong:* a visual that only reacts to sound shows nothing to Deaf visitors or anyone browsing muted.
 13. **The shake is small, on the stage only, and stops for calm motion.** It's a 6 pixel nudge, never the text you're reading, and Pause Dancing is always there. *Goes wrong:* screen shaking can make people with vestibular disorders dizzy or sick, and moving content that runs over 5 seconds with no off switch fails WCAG 2.2.2 Pause, Stop, Hide.
 14. **Lights change at most 2.5 times a second.** *Goes wrong:* more than 3 flashes a second can trigger seizures in people with photosensitive epilepsy (WCAG 2.3.1).
@@ -58,7 +58,7 @@ The code is MIT: anyone may learn from it and reuse it. The words, music, pictur
 
 - [ ] Fill every highlighted placeholder (the launch check lists them)
 - [ ] Add `tests/private-names.txt` and get a clean launch check
-- [ ] Add the instrumental loop (Build and Bounce, 0:38 to 0:51, vocals removed with Suno Stems) as `audio/build-and-bounce.mp3`, set `data-bpm` to its tempo, check the loop seam, and update the song credit
+- [x] Add the Build and Bounce loop (0:38 to 0:51) as `audio/build-and-bounce.flac`, set `data-bpm` to 150, smooth the loop seam, and update the music credit
 - [ ] Team Device Shelf: decide who can add shared data before its demo link goes public
 - [ ] Shields Up: remove Google Fonts and personal details before linking it
 - [x] Scan for secrets and personal details (the repo starts with one fresh commit, so there's no older history)
