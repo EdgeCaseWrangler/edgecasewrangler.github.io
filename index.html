@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="day" data-font="playful" data-patterns="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeCaseWrangler</title>
+<meta name="description" content="Stephanie, QA tester: the builds I've made while learning, and the bugs each one taught me to find.">
+<link rel="stylesheet" href="css/site.css">
+<!-- This tiny script runs before the page paints, so a visitor who chose Midnight or
+     Lexend last time never sees a flash of the default look first. The rest of the
+     comfort code loads at the end of the page, where it can't slow the first paint. -->
+<script>
+  try {
+    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
+    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
+    if (s.scale) r.style.setProperty('--scale', s.scale);
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
+  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the map</a>
+<div class="rainbow" aria-hidden="true"></div>
+<aside class="draft-note" id="draft-note" aria-label="Draft status" hidden>Private draft: <mark class="ph" id="ph-count">some spots</mark> still highlighted to fill in before launch.</aside>
+
+<header class="wrap top">
+  <a class="brand" href="#main">EdgeCaseWrangler</a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#map-title">The Map</a></li>
+      <li><a href="#builds-title">Builds</a></li>
+      <li><a href="#path-title">Learning Path</a></li>
+      <li><a href="#dance-title">Dance Floor</a></li>
+      <li><a href="#links-title">Find Me</a></li>
+    </ul>
+  </nav>
+  <div class="tools">
+    <button class="btn" type="button" id="stamps-open" aria-haspopup="dialog">Stamp Book <span class="count" id="stamp-count">0 of 12</span></button>
+    <button class="btn go" type="button" id="comfort-open" aria-haspopup="dialog">Comfort Settings</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="wrap hero" aria-label="Introduction and map">
+    <div class="intro">
+      <h1>Hi, I'm Stephanie.</h1>
+      <p class="kicker">QA tester · edge case wrangler</p>
+      <p>I've been testing software since 2012. I go looking for the bugs that hide at the edges: the date that slips a day in another time zone, the form field a screen reader can't name, the payment that declines halfway through.</p>
+      <p>This map shows the builds I've made while learning, and the bugs each one taught me to find.</p>
+      <div>
+        <h2 id="links-title" class="sr">Find Me</h2>
+        <ul class="links">
+          <li><b>LinkedIn</b> <a href="https://www.linkedin.com/in/edgecasewrangler">linkedin.com/in/edgecasewrangler</a></li>
+          <li><b>GitHub</b> <a href="https://github.com/EdgeCaseWrangler">github.com/EdgeCaseWrangler</a></li>
+          <li><b>Wellfound</b> <span><mark class="ph">your Wellfound profile link</mark></span></li>
+          <li><b>Built In</b> <span><mark class="ph">your Built In profile link</mark></span></li>
+          <li><b>Y Combinator</b> <span><mark class="ph">your YC profile link, once it's live</mark></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="map-card" aria-labelledby="map-title">
+      <h2 id="map-title">The Map</h2>
+      <p>Six builds and a bonus stop on one glittering trail. Pick a stop to read its story.</p>
+      <div class="map">
+        <!-- The trail is decoration only (aria-hidden): the numbered list below carries
+             the meaning, so nothing is lost for screen readers or if the SVG fails. -->
+        <svg class="trail" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="rb" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" style="stop-color:var(--pink)"/><stop offset=".25" style="stop-color:var(--tang)"/><stop offset=".45" style="stop-color:var(--sun)"/>
+              <stop offset=".65" style="stop-color:var(--mint)"/><stop offset=".85" style="stop-color:var(--sky)"/><stop offset="1" style="stop-color:var(--lilac)"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 95 C 180 30, 220 160, 300 95 S 420 30, 500 95 C 600 160, 600 240, 500 305 S 380 370, 300 305 S 180 240, 100 305"
+                fill="none" stroke="url(#rb)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span class="spark" style="top:6%;left:44%" aria-hidden="true"></span>
+        <span class="spark" style="top:47%;left:8%" aria-hidden="true"></span>
+        <span class="spark" style="top:52%;left:62%" aria-hidden="true"></span>
+        <span class="spark" style="top:90%;left:84%" aria-hidden="true"></span>
+        <span class="spark" style="top:12%;left:92%" aria-hidden="true"></span>
+        <ol class="stops">
+          <li><a class="stop" href="#b-a11y"><span class="gem c-pink pat-0" aria-hidden="true">1</span><span class="nm">A11y Crash Course</span><span class="tag">Accessibility testing</span></a></li>
+          <li><a class="stop" href="#b-moonday"><span class="gem c-tang pat-1" aria-hidden="true">2</span><span class="nm">Moonday</span><span class="tag">Mobile app testing</span></a></li>
+          <li><a class="stop" href="#b-shelf"><span class="gem c-sun pat-2" aria-hidden="true">3</span><span class="nm">Team Device Shelf</span><span class="tag">Hardware QA tooling</span></a></li>
+          <li><a class="stop" href="#b-console"><span class="gem c-mint pat-3" aria-hidden="true">4</span><span class="nm">Sparkle QA Console</span><span class="tag">Safe test data</span></a></li>
+          <li><a class="stop" href="#b-glitterdeep"><span class="gem c-sky pat-4" aria-hidden="true">5</span><span class="nm">The Glitterdeep</span><span class="tag">Accessible design</span></a></li>
+          <li><a class="stop" href="#b-shields"><span class="gem c-lilac pat-5" aria-hidden="true">6</span><span class="nm">Shields Up</span><span class="tag">Security basics</span></a></li>
+          <li class="bonus"><a class="stop" href="#dance-floor"><span class="gem bonus-gem" aria-hidden="true">★</span><span class="nm">The Dance Floor</span><span class="tag">Bonus stop, with music</span></a></li>
+        </ol>
+        <!-- A secret stamp. It's a real button, so keyboards reach it with Tab and screen
+             readers hear its name; a secret only mouse users can find isn't fair. -->
+        <button class="spark-btn" type="button" id="stray-sparkle" style="top:46%;left:93%"><span class="sr">A stray sparkle</span></button>
+      </div>
+    </nav>
+  </section>
+
+  <section class="band" aria-labelledby="builds-title">
+    <div class="wrap">
+      <h2 id="builds-title">The Builds</h2>
+      <p class="lede">Each one taught me something, usually by breaking first.</p>
+      <ol class="builds">
+        <li><article class="build c-pink" id="b-a11y">
+          <header><span class="gem" aria-hidden="true">1</span><h3>A11y Crash Course</h3></header>
+          <div class="body"><dl>
+            <dt>What I built</dt><dd>An accessibility course I made for myself, rebuilt for my team at work, then remade as a crash course.</dd>
+            <dt>How I tested it</dt><dd>56 axe scans across 14 views (light, dark, desktop and phone), 190 focus stops, 45 contrast pairs and 14 hands-on checks. Result: 0 real violations.</dd>
+            <dt>The bug that taught me</dt><dd>I planted 6 bugs. axe caught 4 and missed 2: a removed focus ring and an email field labeled only by its placeholder. That's why I still test by hand.</dd>
+            <dt>Skills it proves</dt><dd><ul class="chips"><li>Accessibility</li><li>axe</li><li>Keyboard testing</li><li>Contrast</li></ul></dd>
+            <dt>See it</dt><dd><mark class="ph">link once it's public</mark></dd>
+          </dl></div>
+        </article></li>
+        <li><article class="build c-tang" id="b-moonday">
+          <header><span class="gem" aria-hidden="true">2</span><h3>Moonday</h3></header>
+          <div class="body"><dl>
+            <dt>What I built</dt><dd>A family calendar app in React Native, built on Windows and run in an Android emulator. Still growing.</dd>
+            <dt>The bug that taught me</dt><dd><code>new Date('YYYY-MM-DD')</code> reads as midnight UTC, so in Central Time the calendar shows the day before. I logged it as a future Appium test case.</dd>
+            <dt>The other lesson</dt><dd><code>npm audit fix --force</code> raised vulnerabilities from 3 to 20. I started over and made a rule: no <code>--force</code>.</dd>
+            <dt>Skills it proves</dt><dd><ul class="chips"><li>React Native</li><li>Android</li><li>Date and time bugs</li></ul></dd>
+            <dt>See it</dt><dd><mark class="ph">link once it's public</mark></dd>
+          </dl></div>
+        </article></li>
+        <li><article class="build c-sun" id="b-shelf">
+          <header><span class="gem" aria-hidden="true">3</span><h3>Team Device Shelf</h3></header>
+          <div class="body"><dl>
+            <dt>What I built</dt><dd>A shared view of every test unit at my last QA job that grew into a debugging and recovery tool, with a bootloader rescue walkthrough and a recovery log.</dd>
+            <dt>What it changed</dt><dd>My bootloader recovery doc became customer service's unbricking procedure.</dd>
+            <dt>The bug that taught me</dt><dd>Spoken announcements were English only, even though the screens came in Polish and Chinese. I added the translations.</dd>
+            <dt>Skills it proves</dt><dd><ul class="chips"><li>Hardware QA</li><li>Localization</li><li>Recovery docs</li></ul></dd>
+            <dt>See it</dt><dd><mark class="ph">demo link once it's public</mark></dd>
+          </dl></div>
+        </article></li>
+        <li><article class="build c-mint" id="b-console">
+          <header><span class="gem" aria-hidden="true">4</span><h3>Sparkle QA Console</h3></header>
+          <div class="body"><dl>
+            <dt>What I built</dt><dd>My personal QA dashboard: sprint board, bug form, retests, achievements, an hour bank and release role points.</dd>
+            <dt>The bug that taught me</dt><dd>The real one held coworker names and unreleased code names. The demo copy swaps in an invented company and team, and a scan for every original name came back empty.</dd>
+            <dt>Skills it proves</dt><dd><ul class="chips"><li>Test data privacy</li><li>Dashboards</li><li>Release tracking</li></ul></dd>
+            <dt>See it</dt><dd><mark class="ph">demo link once it's public</mark></dd>
+          </dl></div>
+        </article></li>
+        <li><article class="build c-sky" id="b-glitterdeep">
+          <header><span class="gem" aria-hidden="true">5</span><h3>The Glitterdeep</h3></header>
+          <div class="body"><dl>
+            <dt>What I built</dt><dd>A gamified vibe coding dungeon built from Sabrina Ramonov's public tutorials, with colorblind palettes, readable fonts and calm motion. This site wears its theme.</dd>
+            <dt>The bug that taught me</dt><dd>A banned-word list for spotting AI slop would have flagged my own words, like "delve" and "tapestry". The lesson teaches patterns instead of word bans.</dd>
+            <dt>Skills it proves</dt><dd><ul class="chips"><li>Inclusive design</li><li>Gamified learning</li><li>AI tools</li></ul></dd>
+            <dt>See it</dt><dd><mark class="ph">link once it's public</mark></dd>
+          </dl></div>
+        </article></li>
+        <li><article class="build c-lilac" id="b-shields">
+          <header><span class="gem" aria-hidden="true">6</span><h3>Shields Up</h3></header>
+          <div class="body"><dl>
+            <dt>What I built</dt><dd>A security crash course set in a made-up world. Planet 1 of 5 teaches cross-site scripting, with a field test and a bug report step.</dd>
+            <dt>The detail I'm proud of</dt><dd>It never uses <code>innerHTML</code>, the same safe habit it teaches.</dd>
+            <dt>Skills it proves</dt><dd><ul class="chips"><li>Security basics</li><li>XSS</li><li>Bug reports</li></ul></dd>
+            <dt>See it</dt><dd><mark class="ph">link once it's public</mark></dd>
+          </dl></div>
+        </article></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="dance-floor" aria-labelledby="dance-title">
+    <div class="wrap">
+      <h2 id="dance-title">The Dance Floor</h2>
+      <p class="lede">Bonus stop 7. A gem sprite dances, the bass bumps and the whole cave shakes.</p>
+      <div class="floor">
+        <div class="stage" id="stage" data-bpm="120">
+          <div class="world" id="world">
+            <div class="lights" aria-hidden="true"><span class="c-pink"></span><span class="c-sky"></span><span class="c-sun"></span></div>
+            <div class="speaker left" aria-hidden="true"></div>
+            <div class="speaker right" aria-hidden="true"></div>
+            <div class="tiles" aria-hidden="true">
+              <i class="c-pink"></i><i class="c-tang"></i><i class="c-sun"></i><i class="c-mint"></i><i class="c-sky"></i><i class="c-lilac"></i>
+              <i class="c-lilac"></i><i class="c-sky"></i><i class="c-mint"></i><i class="c-sun"></i><i class="c-tang"></i><i class="c-pink"></i>
+            </div>
+            <div class="sprite-spot">
+              <button class="sprite" type="button" id="sprite">
+                <span class="sr">Boop the gem sprite</span>
+                <svg viewBox="0 0 120 170" aria-hidden="true" focusable="false">
+                  <g class="bob">
+                    <g class="leg leg-l"><path d="M46 122 L40 156 L28 158"/></g>
+                    <g class="leg leg-r"><path d="M74 122 L80 156 L92 158"/></g>
+                    <g class="arm arm-l"><path d="M26 72 L8 52"/><circle cx="7" cy="50" r="5"/></g>
+                    <g class="arm arm-r"><path d="M94 72 L112 52"/><circle cx="113" cy="50" r="5"/></g>
+                    <polygon class="gem-body" points="60,10 102,48 88,124 32,124 18,48"/>
+                    <polyline class="facet" points="18,48 44,48 60,10 76,48 102,48"/>
+                    <polyline class="facet" points="44,48 60,124 76,48"/>
+                    <polygon class="shine" points="30,46 44,22 50,30 38,50"/>
+                    <circle class="eye" cx="49" cy="74" r="5"/><circle class="eye" cx="71" cy="74" r="5"/>
+                    <circle class="glint-dot" cx="51" cy="72" r="1.6"/><circle class="glint-dot" cx="73" cy="72" r="1.6"/>
+                    <ellipse class="blush" cx="40" cy="86" rx="6" ry="3.5"/><ellipse class="blush" cx="80" cy="86" rx="6" ry="3.5"/>
+                    <path class="smile" d="M52 88 Q60 96 68 88"/>
+                  </g>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="deck">
+          <p class="sound-cue" id="sound-cue"><span class="eq" aria-hidden="true"><i class="c-pink"></i><i class="c-sun"></i><i class="c-mint"></i><i class="c-sky"></i></span>
+            <span><b>This stop has music.</b> <span id="sound-state">Sound stays off until you turn it on.</span></span></p>
+          <button class="btn go sound" type="button" id="sound-btn" data-on="false">
+            <svg class="spk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg>
+            <span id="sound-label">Turn On Sound</span>
+          </button>
+          <button class="btn" type="button" id="dance-btn">Pause Dancing</button>
+          <p class="help" id="calm-note" hidden>Calm motion is on, so the dance floor holds still. The music still works.</p>
+          <p class="credit">Song: Build and Bounce Vocal Mix by <mark class="ph">Ninth Life? <span aria-hidden="true">✦</span> artist name still brewing <span aria-hidden="true">✦</span></mark></p>
+          <p class="help" id="floor-status" role="status"></p>
+          <!-- No autoplay, and preload="none": the song doesn't even download until someone asks for it. -->
+          <audio id="song" preload="none" loop src="audio/build-and-bounce.mp3"></audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="path-title">
+    <div class="wrap">
+      <h2 id="path-title">The Learning Path</h2>
+      <p class="lede">What I use, what I'm learning and where the trail goes next.</p>
+      <div class="path">
+        <div class="lane"><h3><span class="dot c-mint" aria-hidden="true"></span>Using Now</h3>
+          <ul><li>Manual and exploratory testing</li><li>Accessibility testing with axe and by keyboard</li><li>Mobile testing on Android</li><li>Writing Playwright tests</li><li>React and JavaScript</li></ul></div>
+        <div class="lane"><h3><span class="dot c-sun" aria-hidden="true"></span>Learning Now</h3>
+          <ul><li>React Native</li><li>Appium for mobile automation</li><li>Security basics</li></ul></div>
+        <div class="lane"><h3><span class="dot c-lilac" aria-hidden="true"></span>Up Next</h3>
+          <ul><li><mark class="ph">Python, maybe</mark></li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>The Fine Print</h2>
+    <p><b>Code:</b> free to learn from and reuse under the <a href="LICENSE.txt">MIT License</a>.</p>
+    <p><b>Everything else:</b> my words, music, pictures, the EdgeCaseWrangler name and the Glitterdeep look are © 2026 EdgeCaseWrangler, all rights reserved. Ask me first.</p>
+    <p><b>Privacy:</b> no trackers, no cookies and no outside <button class="bug-btn" type="button" id="planted-bug">reqeusts<span class="sr"> (a planted typo: report it)</span></button>. Fonts are built in (SIL Open Font License), and your comfort settings and stamps stay in your own browser.</p>
+    <details id="blueprint">
+      <summary>How this site is built</summary>
+      <ul>
+        <li>Plain HTML, CSS and a little JavaScript: nothing to install, nothing to break when a library updates.</li>
+        <li>Every color lives in one set of CSS variables, so the comfort settings re-theme the whole page at once.</li>
+        <li>The map is a numbered list of links, drawn as a trail. Keyboards and screen readers get the same seven stops in order.</li>
+        <li>Sound never starts by itself, and the beat shows on screen for anyone browsing muted.</li>
+        <li>All 12 stamps can be found by mouse, touch, keyboard or screen reader. The stamp book image is drawn by your browser, so nothing gets uploaded.</li>
+        <li>A launch check script fails the build while any placeholder, broken link or outside request remains.</li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<dialog id="comfort" aria-labelledby="comfort-title">
+  <div class="dlg-head"><h2 id="comfort-title">Comfort Settings</h2><button class="btn" type="button" id="comfort-close">Done</button></div>
+  <form class="dlg-body" id="comfort-form">
+    <p class="help">Saved in this browser only. Change anything, anytime.</p>
+    <fieldset><legend>Look</legend><div class="opts" data-key="skin"></div></fieldset>
+    <fieldset><legend>Colors for color vision</legend><div class="opts" data-key="cvd"></div>
+      <p class="help">Red-weak, green-weak and blue-yellow palettes swap the six trail colors for ones that stay easy to tell apart.</p></fieldset>
+    <fieldset><legend>Patterns on colors</legend><div class="opts" data-key="patterns"></div></fieldset>
+    <fieldset><legend>Typeface</legend><div class="opts" data-key="font"></div>
+      <p class="help">Lexend and Atkinson Hyperlegible were designed for easier reading, including for dyslexia and low vision.</p></fieldset>
+    <fieldset><legend>Spacing</legend><div class="opts" data-key="space"></div></fieldset>
+    <fieldset><legend>Motion</legend><div class="opts" data-key="rm"></div></fieldset>
+    <fieldset><legend>Text size</legend>
+      <label for="scale">Text size: <output id="scale-out" for="scale">100%</output></label>
+      <input type="range" id="scale" min="0.9" max="1.5" step="0.1" value="1"></fieldset>
+    <div><button class="btn" type="button" id="comfort-reset">Reset to Defaults</button></div>
+  </form>
+</dialog>
+
+<dialog id="stamps" aria-labelledby="stamps-title">
+  <div class="dlg-head"><h2 id="stamps-title">Stamp Book</h2><button class="btn" type="button" id="stamps-close">Done</button></div>
+  <div class="dlg-body">
+    <p class="help">Collect stickers by visiting stops and finding 5 hidden secrets. They're saved in this browser only.</p>
+    <p class="stamp-total" id="stamp-total">0 of 12 found</p>
+    <ol class="stamp-grid" id="stamp-grid"></ol>
+    <div class="dlg-actions">
+      <button class="btn go" type="button" id="stamps-download">Download My Spellbook</button>
+      <button class="btn" type="button" id="stamps-clear">Clear My Stamps</button>
+    </div>
+    <p class="help" id="stamps-note" role="status"></p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-atomic="true"></div>
+
+<script src="js/stamps.js"></script>
+<script src="js/comfort.js"></script>
+<script src="js/floor.js"></script>
+</body>
+</html>

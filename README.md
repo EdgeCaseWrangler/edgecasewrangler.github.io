@@ -1,0 +1,81 @@
+# EdgeCaseWrangler
+
+Stephanie's skills site: a Glitterdeep-style map of the builds she's made while learning QA, and the bugs each one taught her to find. It will live at edgecasewrangler.com on GitHub Pages.
+
+**Status:** private draft. Highlighted text on the page is a placeholder to fill in before launch.
+
+## What's in Here
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole site: intro, the map, six build cards, the Dance Floor, the learning path and the fine print |
+| `css/site.css` | Glitterdeep theme, layout, and the comfort-setting variations |
+| `js/comfort.js` | Comfort Settings panel (look, colorblind palettes, patterns, fonts, spacing, motion, text size) |
+| `js/floor.js` | The Dance Floor: sound button, beat, bass bump and the dancing gem sprite |
+| `js/stamps.js` | Stamp Book: 12 stamps, the find announcements and the downloadable spellbook image |
+| `audio/build-and-bounce.mp3` | The Dance Floor music: a 13-second instrumental loop (not added yet; the launch check flags it) |
+| `fonts/` | Self-hosted fonts with their SIL Open Font License files |
+| `tests/check-launch.mjs` | Launch check: fails while anything below is unfinished |
+| `LICENSE.txt` | MIT License, for the code |
+| `NOTICE.md` | What the MIT License covers, and what stays all rights reserved |
+| `LAUNCH.md` | Launch day, one step at a time: private repo, domain check, going public, DNS, HTTPS |
+| `CNAME` | Tells GitHub Pages to serve the site at edgecasewrangler.com |
+
+## Run the Launch Check
+
+```
+node tests/check-launch.mjs
+```
+
+It checks for leftover placeholders, the page language, image alt text, broken in-page links, missing local files, anything loading from another site, private client names (from `tests/private-names.txt`, which git ignores), and any audio or video set to autoplay. It exits with code 1 when something fails, so a GitHub Action can stop a broken page from going live.
+
+## Why It's Built This Way
+
+Each choice below has a reason, and a way it goes wrong if you skip it.
+
+1. **Plain HTML, CSS and JavaScript, no framework.** A one-page portfolio doesn't need React or a build step. *Goes wrong:* a framework adds hundreds of dependencies, and an `npm audit fix --force` can break the whole site (it happened on Moonday: vulnerabilities went from 3 to 20).
+2. **Every color is a CSS variable.** The comfort panel flips one `data-` attribute on `<html>` and the whole page changes. *Goes wrong:* hard-coded colors mean one forgotten button stays dark text on a dark background in Midnight mode.
+3. **Fonts are self-hosted.** Google Fonts sends each visitor's IP address to Google. *Goes wrong:* a site loading Google Fonts was ruled to break the GDPR in a 2022 German court case (LG München, 3 O 17493/20), and it's the same privacy issue flagged in the A11y Crash Course and Shields Up.
+4. **The map is a numbered list of links, drawn as a trail.** The SVG trail is `aria-hidden` decoration; the `<ol>` carries the meaning. CSS grid places stops 4 to 6 right to left so the picture snakes, while the HTML stays in 1 to 6 order. *Goes wrong:* if the order lived only in the picture, keyboard and screen reader users would jump around the map in a different order from what sighted visitors see (WCAG 1.3.2 Meaningful Sequence, 2.4.3 Focus Order).
+5. **Color is never the only cue.** Each stop has a number, and the optional patterns add a texture per color. *Goes wrong:* "click the pink one" means nothing to someone with red-weak vision (WCAG 1.4.1 Use of Color).
+6. **Labels are set with `textContent`, never `innerHTML`.** *Goes wrong:* `innerHTML` runs whatever HTML it's handed, which is how cross-site scripting (XSS) gets in.
+7. **The settings window is a native `<dialog>` opened with `showModal()`.** The browser handles trapping focus, Escape to close and hiding the page behind it. *Goes wrong:* hand-built pop-ups often let Tab wander behind the window, leaving keyboard users lost.
+8. **Motion respects `prefers-reduced-motion`,** and the panel can turn it off or back on. *Goes wrong:* twinkling or moving elements can trigger dizziness or nausea for people with vestibular disorders (WCAG 2.3.3).
+9. **Storage is wrapped in `try/catch`.** *Goes wrong:* private browsing can block `localStorage`, and an uncaught error there would stop the whole script, so the settings button would do nothing.
+10. **Highlighted placeholders, counted at the top.** Placeholders are `<mark class="ph">` so they can't be skimmed past, and the launch check refuses to pass while any remain. *Goes wrong:* "Lorem ipsum" or "link here" shipping to a recruiter.
+11. **Sound waits for a click, and you can see that it's there.** The song has no `autoplay` and uses `preload="none"`, and bouncing bars plus a big Turn On Sound button show there's music. *Goes wrong:* sound that starts by itself drowns out screen readers (WCAG 1.4.2 Audio Control), and `preload` left on downloads megabytes on a phone for people who never press play.
+12. **The beat shows without sound.** With sound off, the floor dances to a steady tempo; with sound on, a Web Audio `AnalyserNode` listens to the bass. *Goes wrong:* a visual that only reacts to sound shows nothing to Deaf visitors or anyone browsing muted.
+13. **The shake is small, on the stage only, and stops for calm motion.** It's a 6 pixel nudge, never the text you're reading, and Pause Dancing is always there. *Goes wrong:* screen shaking can make people with vestibular disorders dizzy or sick, and moving content that runs over 5 seconds with no off switch fails WCAG 2.2.2 Pause, Stop, Hide.
+14. **Lights change at most 2.5 times a second.** *Goes wrong:* more than 3 flashes a second can trigger seizures in people with photosensitive epilepsy (WCAG 2.3.1).
+15. **Every stamp can be found without a mouse.** Secrets are real buttons, settings and links, and each find is announced in a polite live region instead of a pop-up. *Goes wrong:* a hover-only secret locks out keyboard and screen reader users, and a pop-up that grabs focus loses a keyboard user's place.
+16. **Stamps stay on the visitor's device.** They live in `localStorage`, and the spellbook image is drawn on a `<canvas>` in the browser. *Goes wrong:* sending finds to a server would mean tracking visitors, plus a privacy policy and a server to secure.
+
+## License
+
+The code is MIT: anyone may learn from it and reuse it. The words, music, pictures, EdgeCaseWrangler name and Glitterdeep look are © 2026 EdgeCaseWrangler, all rights reserved. See `NOTICE.md`.
+
+## Before Launch
+
+- [ ] Fill every highlighted placeholder (the launch check lists them)
+- [ ] Add `tests/private-names.txt` and get a clean launch check
+- [ ] Add the instrumental loop (Build and Bounce, 0:38 to 0:51, vocals removed with Suno Stems) as `audio/build-and-bounce.mp3`, set `data-bpm` to its tempo, check the loop seam, and update the song credit
+- [ ] Team Device Shelf: decide who can add shared data before its demo link goes public
+- [ ] Shields Up: remove Google Fonts and personal details before linking it
+- [x] Scan for secrets and personal details (the repo starts with one fresh commit, so there's no older history)
+- [x] Add `CNAME` with `edgecasewrangler.com`
+- [ ] Follow `LAUNCH.md`: private repo, domain check, go public, DNS, HTTPS and DNSSEC
+
+## Sources
+
+- MDN, `<dialog>`: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
+- MDN, `prefers-reduced-motion`: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- MDN, `innerHTML` security considerations: https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations
+- W3C, WCAG 2.2: https://www.w3.org/TR/WCAG22/
+- choosealicense.com, MIT License: https://choosealicense.com/licenses/mit/
+- Fontsource (self-hosted open source fonts): https://fontsource.org/
+- MDN, autoplay guide for media and Web Audio: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
+- MDN, `AnalyserNode`: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode
+- W3C, Understanding SC 2.3.1 Three Flashes or Below Threshold: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold
+- W3C, Understanding SC 2.2.2 Pause, Stop, Hide: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide
+- W3C, Understanding SC 1.4.2 Audio Control: https://www.w3.org/WAI/WCAG22/Understanding/audio-control
+- GitHub Docs, custom domains for GitHub Pages: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site
