@@ -47,6 +47,15 @@ jobs:
       - name: Gather only the files visitors need
         # Leave out git data, this workflow and the tests: visitors don't need them.
         run: rsync -a --exclude '.git' --exclude '.github' --exclude 'tests' --exclude '.gitignore' ./ _site/
+      - name: Stamp a version on the CSS and JS links
+        # Browsers keep a saved copy of site.css and the scripts for a while. Without this,
+        # a visitor can get new HTML with an old saved CSS file, and the page looks broken.
+        # Adding ?v=<this commit> makes each push a new address, so browsers fetch fresh copies.
+        # Only links to this site's own .css and .js files change; the files in git stay as they are.
+        run: |
+          v="${GITHUB_SHA::7}"
+          find _site -name '*.html' -print0 | xargs -0 sed -i -E "s#(href|src)=\"([^\":?]+\.(css|js))\"#\1=\"\2?v=${v}\"#g"
+          grep -rhoE '(href|src)="[^"]+\.(css|js)\?v=[0-9a-f]+"' _site --include='*.html' | sort | uniq -c
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site/
