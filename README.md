@@ -1,6 +1,6 @@
 # EdgeCaseWrangler
 
-Stephanie's skills site: a Glitterdeep-style map of the builds she's made while learning QA, and the bugs each one taught her to find. It will live at edgecasewrangler.com on GitHub Pages.
+Stephanie's skills site: an illustrated treasure map of the builds she's made while learning QA, and the bugs each one taught her to find. Its look is the Glitterdeep Style, her own design system: bright colors with accessibility built in. The site explains it in its own section. It will live at edgecasewrangler.com on GitHub Pages.
 
 **Status:** private draft. Highlighted text on the page is a placeholder to fill in before launch.
 
@@ -9,10 +9,10 @@ Stephanie's skills site: a Glitterdeep-style map of the builds she's made while 
 | Path | What it is |
 |---|---|
 | `index.html` | The whole site: intro, the map, six build cards, the Dance Floor, the learning path and the fine print |
-| `css/site.css` | Glitterdeep theme, layout, and the comfort-setting variations |
+| `css/site.css` | Colors, layout and the Comfort Settings variations (the Glitterdeep Style) |
 | `js/comfort.js` | Comfort Settings panel (look, colorblind palettes, patterns, fonts, spacing, motion, text size) |
-| `js/floor.js` | The Dance Floor: sound button, beat, bass bump and the dancing gem sprite |
-| `js/stamps.js` | Stamp Book: 12 stamps, the find announcements and the downloadable spellbook image |
+| `js/floor.js` | The Dance Floor: sound button, beat, bass bump and the dancing gem character |
+| `js/stamps.js` | Stamp Book, a sticker-collecting game: 12 stamps, the find announcements and a downloadable picture of the stamps you found |
 | `audio/build-and-bounce.flac` | The Dance Floor music: a 12.8-second loop (8 bars at 150 BPM), lossless so it loops without a gap |
 | `fonts/` | Self-hosted fonts with their SIL Open Font License files |
 | `tests/quality-gate.mjs` | Quality Gate: fails while anything below is unfinished |
@@ -54,11 +54,11 @@ Each choice below has a reason, and a way it goes wrong if you skip it.
 13. **The shake is small, on the stage only, and stops for calm motion.** It's a 6 pixel nudge, never the text you're reading, and Pause Dancing is always there. *Goes wrong:* screen shaking can make people with vestibular disorders dizzy or sick, and moving content that runs over 5 seconds with no off switch fails WCAG 2.2.2 Pause, Stop, Hide.
 14. **Lights change at most 2.5 times a second.** *Goes wrong:* more than 3 flashes a second can trigger seizures in people with photosensitive epilepsy (WCAG 2.3.1).
 15. **Every stamp can be found without a mouse.** Secrets are real buttons, settings and links, and each find is announced in a polite live region instead of a pop-up. *Goes wrong:* a hover-only secret locks out keyboard and screen reader users, and a pop-up that grabs focus loses a keyboard user's place.
-16. **Stamps stay on the visitor's device.** They live in `localStorage`, and the spellbook image is drawn on a `<canvas>` in the browser. *Goes wrong:* sending finds to a server would mean tracking visitors, plus a privacy policy and a server to secure.
+16. **Stamps stay on the visitor's device.** They live in `localStorage`, and the downloadable stamp picture is drawn on a `<canvas>` in the browser. *Goes wrong:* sending finds to a server would mean tracking visitors, plus a privacy policy and a server to secure.
 
 ## License
 
-The code is MIT: anyone may learn from it and reuse it. The words, music, pictures, EdgeCaseWrangler name and Glitterdeep look are © 2026 EdgeCaseWrangler, all rights reserved. See `NOTICE.md`.
+The code is MIT: anyone may learn from it and reuse it. The words, music, pictures, EdgeCaseWrangler name and the Glitterdeep Style are © 2026 EdgeCaseWrangler, all rights reserved. See `NOTICE.md`.
 
 ## Before Launch
 

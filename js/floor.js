@@ -149,7 +149,7 @@
 
     sprite.addEventListener('click', () => {
       document.dispatchEvent(new CustomEvent('ecw:stamp', { detail: 'boop' }));
-      status.textContent = 'Boop! The gem sprite giggles.';
+      status.textContent = 'Boop! The dancing gem giggles.';
       if (motionOK() && sprite.animate) sprite.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 600, easing: 'ease-in-out' });
     });
 

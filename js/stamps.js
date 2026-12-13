@@ -10,7 +10,7 @@
   - Each find is announced in a polite live region (role="status"). Screen readers read it
     once they finish their current sentence, and keyboard focus never jumps away. A popup
     that steals focus would lose a keyboard user's place on the page.
-  - The spellbook image is drawn on a <canvas> by the browser itself. No library to keep
+  - The downloadable stamp picture is drawn on a <canvas> by the browser itself. No library to keep
     updated, and nothing is uploaded anywhere: the picture is made on the visitor's device.
   - Text goes in with textContent, never innerHTML, the same XSS-safe habit as comfort.js.
 */
@@ -57,7 +57,7 @@
     count.textContent = n + ' of ' + STAMPS.length;
     total.textContent = n + ' of ' + STAMPS.length + ' found';
     dl.disabled = n === 0;
-    if (n === 0) note.textContent = 'Find a stamp first, then your spellbook is ready to download.';
+    if (n === 0) note.textContent = 'Find a stamp first, then your picture is ready to download.';
     else if (note.textContent.startsWith('Find a stamp')) note.textContent = '';
     grid.replaceChildren(...STAMPS.map((s) => {
       const have = found.has(s.id);
@@ -84,7 +84,7 @@
     found.add(id); save(); render();
     const n = found.size;
     say((s.secret ? 'Secret stamp found: ' : 'Stamp found: ') + s.name + '. ' +
-      (n === STAMPS.length ? 'That\'s all 12, your spellbook is complete!' : n + ' of 12 in your Stamp Book.'));
+      (n === STAMPS.length ? 'That\'s all 12, your Stamp Book is complete!' : n + ' of 12 in your Stamp Book.'));
   };
   document.addEventListener('ecw:stamp', (e) => award(e.detail));
 
@@ -138,7 +138,7 @@
     note.textContent = 'Your Stamp Book is empty again. Happy hunting!';
   });
 
-  // ---------- The downloadable spellbook page ----------
+  // ---------- The downloadable stamp picture ----------
   // Colors come from the live CSS variables, so a visitor using a colorblind palette or
   // high contrast gets a sticker sheet in those same colors.
   const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -162,7 +162,7 @@
 
     // Title and rainbow ribbon
     g.textAlign = 'center'; g.fillStyle = ink;
-    g.font = '72px ' + display; g.fillText('My Glitterdeep Spellbook', W / 2, 140);
+    g.font = '72px ' + display; g.fillText('My EdgeCaseWrangler Stamp Book', W / 2, 140);
     g.font = '700 34px ' + body; g.fillText('Stickers I found at EdgeCaseWrangler', W / 2, 200);
     palette.forEach((col, i) => { g.fillStyle = col; g.fillRect(140 + i * 133, 236, 133, 16); });
 
@@ -195,17 +195,17 @@
 
   dl.addEventListener('click', async () => {
     if (!found.size) return;
-    dl.disabled = true; note.textContent = 'Making your spellbook page…';
+    dl.disabled = true; note.textContent = 'Making your stamp picture…';
     try {
       const canvas = await drawSheet();
       canvas.toBlob((blob) => {
         if (!blob) { note.textContent = "Your browser couldn't make the image. Try another browser?"; dl.disabled = false; return; }
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url; a.download = 'my-glitterdeep-spellbook.png';
+        a.href = url; a.download = 'my-edgecasewrangler-stamps.png';
         document.body.append(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 10000);
-        note.textContent = 'Downloaded my-glitterdeep-spellbook.png with your ' + found.size + (found.size === 1 ? ' sticker.' : ' stickers.');
+        note.textContent = 'Downloaded my-edgecasewrangler-stamps.png with your ' + found.size + (found.size === 1 ? ' sticker.' : ' stickers.');
         dl.disabled = false;
       }, 'image/png');
     } catch (e) {

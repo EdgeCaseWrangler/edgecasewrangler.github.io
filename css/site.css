@@ -1,8 +1,9 @@
 /*
   VOICE   Warm, bright, a little irreverent: a QA tester's sticker-covered field notebook.
-  IDEA    A treasure map of the Glitterdeep: each build is a stop on a glittering trail.
+  IDEA    A treasure map: each build is a stop on a glittering trail.
   PICTURE The map itself: six bright gem stops on a deep cavern panel, joined by a rainbow trail.
-  COLOUR and TYPE  Glitterdeep palette (pink, tangerine, sun, mint, sky, lilac on plum ink);
+  COLOUR and TYPE  The Glitterdeep Style, my own design system (explained on the page in its
+          own section): pink, tangerine, sun, mint, sky and lilac on plum ink;
           Bagel Fat One for titles, Nunito for reading. Both self-hosted.
   LAYOUT  Intro beside the map on wide screens, stacked on phones; then build cards,
           learning path, footer with the license split.
@@ -28,7 +29,7 @@
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
 
-/* ---------- Theme: the Glitterdeep palette ---------- */
+/* ---------- Theme: the Glitterdeep Style palette ---------- */
 :root {
   color-scheme: light;
   --bg: #FFF4FA; --surface: #FFFFFF; --text: #2A0B3F; --soft: #5A3A72; --line: #2A0B3F; --on-bright: #2A0B3F;
@@ -125,7 +126,7 @@ mark.ph {
 .links li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: .6rem; align-items: baseline; }
 .links b { font-weight: 900; }
 
-/* The map panel: a deep cavern with glitter and a rainbow trail. */
+/* The map panel: a dark cave-like panel with glitter and a rainbow trail. */
 .map-card { background: var(--deep); color: var(--deep-text); border: 3px solid var(--line); border-radius: 2rem .7rem 2rem .7rem; box-shadow: 10px 10px 0 var(--pink); padding: clamp(1rem, 2.5vw, 1.6rem); position: relative; overflow: hidden;
   background-image: radial-gradient(var(--glint) 1.5px, transparent 2px), radial-gradient(var(--glint) 1px, transparent 1.5px);
   background-size: 34px 34px, 21px 21px; background-position: 0 0, 11px 7px; }
@@ -347,3 +348,8 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 :root[data-rm="0"] { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { :root:not([data-rm="0"]) .build header a.gem:hover { transform: none; } }
 :root[data-rm="1"] .build header a.gem:hover { transform: none; }
+
+/* ---------- The Glitterdeep Style section ---------- */
+.style-list { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .9rem; max-width: 48rem; }
+.style-list li { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .4rem 1.2rem .4rem; padding: .9rem 1.1rem; }
+.style-try { margin-top: 1.2rem; font-weight: 700; }

@@ -32,6 +32,7 @@
       <li><a href="#builds-title">Builds</a></li>
       <li><a href="#path-title">Learning Path</a></li>
       <li><a href="#dance-title">Dance Floor</a></li>
+      <li><a href="#style-title">The Style</a></li>
       <li><a href="#links-title">Find Me</a></li>
     </ul>
   </nav>
@@ -141,8 +142,8 @@
         <li><article class="build c-sky" id="b-glitterdeep">
           <header><a class="gem" href="#stop-5" tabindex="-1" aria-hidden="true" title="Back to stop 5 on the map">5</a><h3>The Glitterdeep</h3></header>
           <div class="body"><dl>
-            <dt>What I built</dt><dd>A gamified vibe coding dungeon built from Sabrina Ramonov's public tutorials, with colorblind palettes, readable fonts and calm motion. This site wears its theme.</dd>
-            <dt>The bug that taught me</dt><dd>A banned-word list for spotting AI slop would have flagged my own words, like "delve" and "tapestry". The lesson teaches patterns instead of word bans.</dd>
+            <dt>What I built</dt><dd>A learning game, styled like a dungeon crawler, that teaches vibe coding (building apps by describing them to an AI). It's based on Sabrina Ramonov's public tutorials. Its look grew into <a href="#style">the Glitterdeep Style</a> this site uses.</dd>
+            <dt>The bug that taught me</dt><dd>A banned-word list for spotting AI slop (low-effort AI-written text) would have flagged my own words, like "delve" and "tapestry". The lesson teaches patterns instead of word bans.</dd>
             <dt>Skills it proves</dt><dd><ul class="chips"><li>Inclusive design</li><li>Gamified learning</li><li>AI tools</li></ul></dd>
             <dt>See it</dt><dd>Coming Soon</dd>
           </dl><a class="back" href="#stop-5"><span aria-hidden="true">↑</span> Back to stop 5 on the map</a></div>
@@ -163,7 +164,7 @@
   <section class="band" id="dance-floor" aria-labelledby="dance-title">
     <div class="wrap">
       <h2 id="dance-title">The Dance Floor</h2>
-      <p class="lede">Bonus stop 7. A gem sprite dances, the bass bumps and the whole cave shakes.</p>
+      <p class="lede">Bonus stop 7. Turn on my music and a little gem character dances, while the whole scene bounces to the bass.</p>
       <div class="floor">
         <div class="stage" id="stage" data-bpm="150" data-src="audio/build-and-bounce.flac">
           <div class="world" id="world">
@@ -176,7 +177,7 @@
             </div>
             <div class="sprite-spot">
               <button class="sprite" type="button" id="sprite">
-                <span class="sr">Boop the gem sprite</span>
+                <span class="sr">Boop the dancing gem</span>
                 <svg viewBox="0 0 120 170" aria-hidden="true" focusable="false">
                   <g class="bob">
                     <g class="leg leg-l"><path d="M46 122 L40 156 L28 158"/></g>
@@ -215,6 +216,20 @@
     </div>
   </section>
 
+  <section class="band" id="style" aria-labelledby="style-title">
+    <div class="wrap">
+      <h2 id="style-title">The Glitterdeep Style</h2>
+      <p class="lede">The look of this site, and of everything I build: accessible first, and as pretty as possible for anyone who can see it.</p>
+      <ul class="style-list">
+        <li><b>Where the name comes from:</b> it started as the theme of The Glitterdeep, a learning game I built (stop 5 on the map). Now every app I make uses it.</li>
+        <li><b>The look:</b> six bright gem colors (pink, tangerine, sun, mint, sky and lilac) on deep plum, with chunky outlines and sticker-style shadows.</li>
+        <li><b>The rule:</b> accessibility comes first. I only trade away prettiness where it matters least.</li>
+        <li><b>Built in, not bolted on:</b> every app ships with Comfort Settings for light, dark, calm and high-contrast looks, colorblind palettes, patterns that don't rely on color, readable fonts like Lexend and Atkinson Hyperlegible, roomier spacing and a no-motion switch.</li>
+      </ul>
+      <p class="style-try">Try it here: press <b>Comfort Settings</b> at the top of the page.</p>
+    </div>
+  </section>
+
   <section class="band" aria-labelledby="path-title">
     <div class="wrap">
       <h2 id="path-title">The Learning Path</h2>
@@ -235,7 +250,7 @@
   <div class="wrap">
     <h2>The Fine Print</h2>
     <p><b>Code:</b> free to learn from and reuse under the <a href="LICENSE.txt">MIT License</a>.</p>
-    <p><b>Everything else:</b> my words, music, pictures, the EdgeCaseWrangler name and the Glitterdeep look are © 2026 EdgeCaseWrangler, all rights reserved. Ask me first.</p>
+    <p><b>Everything else:</b> my words, music, pictures, the EdgeCaseWrangler name and <a href="#style">the Glitterdeep Style</a> are © 2026 EdgeCaseWrangler, all rights reserved. Ask me first.</p>
     <p><b>Privacy:</b> no trackers, no cookies and no outside <button class="bug-btn" type="button" id="planted-bug">reqeusts<span class="sr"> (a planted typo: report it)</span></button>. Fonts are built in (SIL Open Font License), and your comfort settings and stamps stay in your own browser.</p>
     <details id="blueprint">
       <summary>How this site is built</summary>
@@ -244,7 +259,7 @@
         <li>Every color lives in one set of CSS variables, so the comfort settings re-theme the whole page at once.</li>
         <li>The map is a numbered list of links, drawn as a trail. Keyboards and screen readers get the same seven stops in order.</li>
         <li>Sound never starts by itself, and the beat shows on screen for anyone browsing muted.</li>
-        <li>All 12 stamps can be found by mouse, touch, keyboard or screen reader. The stamp book image is drawn by your browser, so nothing gets uploaded.</li>
+        <li>All 12 stamps can be found by mouse, touch, keyboard or screen reader. The downloadable stamp picture is drawn by your browser, so nothing gets uploaded.</li>
         <li>Every update has to pass a Quality Gate first. If it finds a placeholder, a broken link or an outside request, the update never goes live and the last good version stays up.</li>
       </ul>
     </details>
@@ -257,7 +272,7 @@
     <p class="help">Saved in this browser only. Change anything, anytime.</p>
     <fieldset><legend>Look</legend><div class="opts" data-key="skin"></div></fieldset>
     <fieldset><legend>Colors for color vision</legend><div class="opts" data-key="cvd"></div>
-      <p class="help">Red-weak, green-weak and blue-yellow palettes swap the six trail colors for ones that stay easy to tell apart.</p></fieldset>
+      <p class="help">Red-weak, green-weak and blue-yellow palettes swap the six gem colors for ones that stay easy to tell apart.</p></fieldset>
     <fieldset><legend>Patterns on colors</legend><div class="opts" data-key="patterns"></div></fieldset>
     <fieldset><legend>Typeface</legend><div class="opts" data-key="font"></div>
       <p class="help">Lexend and Atkinson Hyperlegible were designed for easier reading, including for dyslexia and low vision.</p></fieldset>
@@ -277,7 +292,7 @@
     <p class="stamp-total" id="stamp-total">0 of 12 found</p>
     <ol class="stamp-grid" id="stamp-grid"></ol>
     <div class="dlg-actions">
-      <button class="btn go" type="button" id="stamps-download">Download My Spellbook</button>
+      <button class="btn go" type="button" id="stamps-download">Download My Stamps as a Picture</button>
       <button class="btn" type="button" id="stamps-clear">Clear My Stamps</button>
     </div>
     <p class="help" id="stamps-note" role="status"></p>
