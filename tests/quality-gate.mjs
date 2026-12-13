@@ -1,4 +1,6 @@
-// Launch check for EdgeCaseWrangler. Run it with:  node tests/check-launch.mjs
+// Quality Gate for EdgeCaseWrangler: the automatic proofreader that blocks a broken update.
+// (Not the same thing as the one-time go-live checklist, which lives outside this repo.)
+// Run it with:  node tests/quality-gate.mjs
 //
 // Why a script instead of a checklist in my head: a checklist gets skipped at 11 PM.
 // A script can't forget a step, and it fails loudly (exit code 1). The GitHub Action in
@@ -77,9 +79,9 @@ const preloads = media.filter((t) => /^<audio/i.test(t) && !/preload="none"/i.te
 check(autoplay.length === 0 && preloads.length === 0, `Sound waits for a click (${media.length} media tag${media.length === 1 ? '' : 's'} checked)`,
   `Media problems: ${autoplay.length} set to autoplay, ${preloads.length} audio tags without preload="none"`);
 
-console.log('\nEdgeCaseWrangler launch check\n');
+console.log('\nEdgeCaseWrangler Quality Gate\n');
 passes.forEach((p) => console.log('  ✓ ' + p));
 problems.forEach((p) => console.log('  ✗ ' + p));
 reminders.forEach((p) => console.log('  ! ' + p));
-console.log(problems.length ? `\n${problems.length} thing(s) to fix before launch.\n` : '\nReady to launch!\n');
+console.log(problems.length ? `\n${problems.length} thing(s) to fix before this can publish.\n` : '\nQuality Gate passed. Clear to publish.\n');
 process.exit(problems.length ? 1 : 0);

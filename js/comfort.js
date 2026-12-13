@@ -96,7 +96,7 @@
   themeWatch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   // Draft helper: count highlighted placeholders and say so at the top.
-  // The launch check (tests/check-launch.mjs) refuses to pass while any remain.
+  // The Quality Gate (tests/quality-gate.mjs) refuses to pass while any remain.
   const marks = document.querySelectorAll('mark.ph:not(#ph-count)').length;
   if (marks > 0) {
     document.getElementById('ph-count').textContent = marks + (marks === 1 ? ' spot' : ' spots');

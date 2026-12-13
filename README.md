@@ -15,16 +15,16 @@ Stephanie's skills site: a Glitterdeep-style map of the builds she's made while 
 | `js/stamps.js` | Stamp Book: 12 stamps, the find announcements and the downloadable spellbook image |
 | `audio/build-and-bounce.flac` | The Dance Floor music: a 12.8-second loop (8 bars at 150 BPM), lossless so it loops without a gap |
 | `fonts/` | Self-hosted fonts with their SIL Open Font License files |
-| `tests/check-launch.mjs` | Launch check: fails while anything below is unfinished |
-| `.github/workflows/publish.yml` | Runs the launch check on every push to `main` and publishes only when it passes |
+| `tests/quality-gate.mjs` | Quality Gate: fails while anything below is unfinished |
+| `.github/workflows/publish.yml` | Runs the Quality Gate on every push to `main` and publishes only when it passes |
 | `LICENSE.txt` | MIT License, for the code |
 | `NOTICE.md` | What the MIT License covers, and what stays all rights reserved |
 | `CNAME` | Notes the domain. Publishing through the workflow ignores this file, so the domain is also set in Settings > Pages |
 
-## Run the Launch Check
+## Run the Quality Gate
 
 ```
-node tests/check-launch.mjs
+node tests/quality-gate.mjs
 ```
 
 It checks for leftover placeholders, the page language, image alt text, broken in-page links, missing local files, anything loading from another site, private client names, and any audio or video set to autoplay. It exits with code 1 when something fails.
@@ -33,7 +33,7 @@ The names list is never in the repo. On a computer it's `tests/private-names.txt
 
 ## How Publishing Works
 
-Every push to `main` starts `.github/workflows/publish.yml` on GitHub. Job 1 runs the launch check. If anything fails, job 1 turns red, job 2 never starts and the last good version stays live. If it passes, job 2 publishes to GitHub Pages. Each action is pinned to a full commit ID, so the code that runs can't be swapped by moving a tag.
+Every push to `main` starts `.github/workflows/publish.yml` on GitHub. Job 1 runs the Quality Gate. If anything fails, job 1 turns red, job 2 never starts and the last good version stays live. If it passes, job 2 publishes to GitHub Pages. Each action is pinned to a full commit ID, so the code that runs can't be swapped by moving a tag.
 
 ## Why It's Built This Way
 
@@ -48,7 +48,7 @@ Each choice below has a reason, and a way it goes wrong if you skip it.
 7. **The settings window is a native `<dialog>` opened with `showModal()`.** The browser handles trapping focus, Escape to close and hiding the page behind it. *Goes wrong:* hand-built pop-ups often let Tab wander behind the window, leaving keyboard users lost.
 8. **Motion respects `prefers-reduced-motion`,** and the panel can turn it off or back on. *Goes wrong:* twinkling or moving elements can trigger dizziness or nausea for people with vestibular disorders (WCAG 2.3.3).
 9. **Storage is wrapped in `try/catch`.** *Goes wrong:* private browsing can block `localStorage`, and an uncaught error there would stop the whole script, so the settings button would do nothing.
-10. **Highlighted placeholders, counted at the top.** Placeholders are `<mark class="ph">` so they can't be skimmed past, and the launch check refuses to pass while any remain. *Goes wrong:* "Lorem ipsum" or "link here" shipping to a recruiter.
+10. **Highlighted placeholders, counted at the top.** Placeholders are `<mark class="ph">` so they can't be skimmed past, and the Quality Gate refuses to pass while any remain. *Goes wrong:* "Lorem ipsum" or "link here" shipping to a recruiter.
 11. **Sound waits for a click, and you can see that it's there.** The music has no `autoplay` and only downloads inside the Turn On Sound click, and bouncing bars plus a big Turn On Sound button show there's music. *Goes wrong:* sound that starts by itself drowns out screen readers (WCAG 1.4.2 Audio Control), and loading it up front downloads megabytes on a phone for people who never press play.
 12. **The beat shows without sound.** With sound off, the floor dances to a steady tempo; with sound on, a Web Audio `AnalyserNode` listens to the bass. *Goes wrong:* a visual that only reacts to sound shows nothing to Deaf visitors or anyone browsing muted.
 13. **The shake is small, on the stage only, and stops for calm motion.** It's a 6 pixel nudge, never the text you're reading, and Pause Dancing is always there. *Goes wrong:* screen shaking can make people with vestibular disorders dizzy or sick, and moving content that runs over 5 seconds with no off switch fails WCAG 2.2.2 Pause, Stop, Hide.
@@ -62,9 +62,9 @@ The code is MIT: anyone may learn from it and reuse it. The words, music, pictur
 
 ## Before Launch
 
-- [ ] Fill every highlighted placeholder (the launch check lists them)
-- [x] Get a clean launch check (client names: read by eye, or add the `PRIVATE_NAMES` secret)
-- [x] Run the launch check automatically before every publish
+- [ ] Fill every highlighted placeholder (the Quality Gate lists them)
+- [x] Get a clean Quality Gate run (client names: read by eye, or add the `PRIVATE_NAMES` secret)
+- [x] Run the Quality Gate automatically before every publish
 - [x] Add the Build and Bounce loop (0:38 to 0:51) as `audio/build-and-bounce.flac`, set `data-bpm` to 150, smooth the loop seam, and update the music credit
 - [ ] Team Device Shelf: decide who can add shared data before its demo link goes public
 - [ ] Shields Up: remove Google Fonts and personal details before linking it

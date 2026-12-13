@@ -1,7 +1,7 @@
-# Publish the site, but only if the launch check passes.
+# Publish the site, but only if the Quality Gate passes.
 #
 # How it works: every push to main starts this workflow on a fresh GitHub computer.
-# Job 1 runs tests/check-launch.mjs. If it finds a placeholder, a broken link, an outside
+# Job 1 runs tests/quality-gate.mjs. If it finds a placeholder, a broken link, an outside
 # request or a private name, it exits with code 1, the job turns red, and job 2 never
 # starts, so the broken version never goes live. The last good version stays up.
 #
@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   check:
-    name: Launch check
+    name: Quality Gate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,8 +40,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - name: Run the launch check
-        run: node tests/check-launch.mjs
+      - name: Run the Quality Gate
+        run: node tests/quality-gate.mjs
         env:
           PRIVATE_NAMES: ${{ secrets.PRIVATE_NAMES }}
       - name: Gather only the files visitors need
