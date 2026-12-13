@@ -320,3 +320,30 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 :root[data-rm="1"] *, :root[data-rm="1"] *::before { animation: none !important; transition: none !important; }
 :root[data-rm="1"] .stop:hover .gem, :root[data-rm="1"] .btn:hover { transform: none; }
 @media print { .top nav, .spark, .spark-btn, .trail, .tools, .draft-note, .toast, .deck .btn { display: none; } body { background: #fff; } .map-card, footer { background: #fff; color: #000; box-shadow: none; } }
+
+/* ---------- Jump links: map stop -> card, and card -> back to its stop ----------
+   Each card gets its own row and room to breathe, so when you jump to it from the map it
+   reads as one feature, not one tile in a crowd. The :target rule lights up whichever
+   card (or map stop) you just jumped to, so your eyes land in the right place.
+   Why a text "Back to stop" link as well as the clickable number? The number is a quick
+   shortcut for mice and touch, but a lone "1" says nothing to a screen reader, so it is
+   hidden from them and skipped by Tab; the text link is the one everyone can find. */
+.builds { grid-template-columns: minmax(0, 1fr); max-width: 48rem; margin-inline: auto; gap: clamp(3rem, 9vh, 5.5rem); }
+.build { scroll-margin-top: 2rem; transition: box-shadow .25s ease; }
+.build:target { box-shadow: 0 0 0 6px var(--sun), 10px 10px 0 var(--c); }
+@media (min-width: 44rem) {
+  .build dl { grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.4rem; row-gap: 1rem; }
+  .build dt { padding-top: .1rem; }
+}
+.build header a.gem { text-decoration: none; }
+.build header a.gem:hover { transform: translateY(-2px) rotate(-4deg); }
+.back { justify-self: start; display: inline-flex; align-items: center; gap: .4rem; min-height: var(--tap); padding: .3rem .9rem; font-weight: 800; color: var(--text); background: var(--surface); border: 3px solid var(--line); border-radius: 999px; text-decoration: none; }
+.back:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.band > .wrap > .back { margin-top: 1.6rem; }
+.stops li { scroll-margin-top: 6rem; }
+.stops li:target .stop .gem { box-shadow: 0 0 0 5px var(--sun), 4px 4px 0 var(--deep-text); }
+/* Smooth scrolling only for people who haven't asked for calm motion. */
+@media (prefers-reduced-motion: no-preference) { html:not([data-rm="1"]) { scroll-behavior: smooth; } }
+:root[data-rm="0"] { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { :root:not([data-rm="0"]) .build header a.gem:hover { transform: none; } }
+:root[data-rm="1"] .build header a.gem:hover { transform: none; }
