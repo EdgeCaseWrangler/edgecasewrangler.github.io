@@ -19,7 +19,6 @@ Stephanie's skills site: a Glitterdeep-style map of the builds she's made while 
 | `.github/workflows/publish.yml` | Runs the launch check on every push to `main` and publishes only when it passes |
 | `LICENSE.txt` | MIT License, for the code |
 | `NOTICE.md` | What the MIT License covers, and what stays all rights reserved |
-| `LAUNCH.md` | Launch day, one step at a time: private repo, domain check, going public, DNS, HTTPS |
 | `CNAME` | Notes the domain. Publishing through the workflow ignores this file, so the domain is also set in Settings > Pages |
 
 ## Run the Launch Check
@@ -71,7 +70,7 @@ The code is MIT: anyone may learn from it and reuse it. The words, music, pictur
 - [ ] Shields Up: remove Google Fonts and personal details before linking it
 - [ ] Scan the whole history for secrets and personal details before going public
 - [x] Add `CNAME` with `edgecasewrangler.com`
-- [ ] Follow `LAUNCH.md`: private repo, domain check, go public, DNS, HTTPS and DNSSEC
+- [ ] Go public, then point the domain, turn on HTTPS and DNSSEC
 
 ## Sources
 
