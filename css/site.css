@@ -359,3 +359,21 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .style-list { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .9rem; max-width: 48rem; }
 .style-list li { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .4rem 1.2rem .4rem; padding: .9rem 1.1rem; }
 .style-try { margin-top: 1.2rem; font-weight: 700; }
+
+/* Learning Path icons: a column wide enough for two icons keeps every line's words lined up.
+   Icons use the text color (currentColor), so every comfort setting recolors them too. */
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.lane ul { list-style: none; padding-left: 0; }
+.lane li { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; column-gap: .5rem; }
+.icos { display: flex; gap: .3rem; }
+.ico { width: 1.4rem; height: 1.4rem; flex: none; }
+
+/* Pause Dancing also stills the "This stop has music" bars. They hold at their different heights, so the cue stays readable. */
+.sound-cue.still .eq i { animation: none; }
+
+/* Back to Top pills. The big scroll-margin is a trick: the browser can't scroll above the page's top edge,
+   so it stops at the very top, above the rainbow strip, instead of at the header's own edge. */
+#top { scroll-margin-top: 100vh; }
+#top:focus { outline: none; }
+.back .up { font-size: 1.25em; line-height: 1; }
+footer .back { margin-top: 1.2rem; }

@@ -82,6 +82,7 @@
     const setState = () => {
       const ok = motionOK();
       stage.classList.toggle('dancing', dancing && ok);
+      $('sound-cue').classList.toggle('still', !dancing); // paused dance stills the music-cue bars too
       danceBtn.hidden = !ok;
       calmNote.hidden = ok;
       danceBtn.textContent = dancing ? 'Pause Dancing' : 'Start Dancing';
