@@ -171,6 +171,11 @@ mark.ph {
 .build h3 { font-size: 1.35rem; }
 .build .body { padding: 1rem 1.1rem 1.2rem; display: grid; gap: .8rem; align-content: start; }
 .build dl { margin: 0; display: grid; gap: .7rem; }
+/* Tinted panels: each label sits on the card, and its text sits in a soft panel tinted with the card's own color. */
+.build dl .row { display: grid; gap: .35rem; }
+.build dl .row dd { padding: .6rem .8rem; border-radius: .9rem .35rem .9rem .35rem;
+  background: color-mix(in srgb, var(--c) 16%, var(--surface)); border: 2px solid color-mix(in srgb, var(--c) 60%, var(--surface)); }
+:root[data-skin="contrast"] .build dl .row dd { border-color: var(--line); }
 .build dt { font-weight: 900; font-size: .9rem; color: var(--soft); }
 .build dd { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
@@ -333,8 +338,9 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .build { scroll-margin-top: 2rem; transition: box-shadow .25s ease; }
 .build:target { box-shadow: 0 0 0 6px var(--sun), 10px 10px 0 var(--c); }
 @media (min-width: 44rem) {
-  .build dl { grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.4rem; row-gap: 1rem; }
-  .build dt { padding-top: .1rem; }
+  .build dl { row-gap: .8rem; }
+  .build dl .row { grid-template-columns: 10rem minmax(0, 1fr); column-gap: 1.2rem; }
+  .build dt { padding-top: .75rem; }
 }
 .build header a.gem { text-decoration: none; }
 .build header a.gem:hover { transform: translateY(-2px) rotate(-4deg); }
