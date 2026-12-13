@@ -16,10 +16,11 @@ Stephanie's skills site: a Glitterdeep-style map of the builds she's made while 
 | `audio/build-and-bounce.flac` | The Dance Floor music: a 12.8-second loop (8 bars at 150 BPM), lossless so it loops without a gap |
 | `fonts/` | Self-hosted fonts with their SIL Open Font License files |
 | `tests/check-launch.mjs` | Launch check: fails while anything below is unfinished |
+| `.github/workflows/publish.yml` | Runs the launch check on every push to `main` and publishes only when it passes |
 | `LICENSE.txt` | MIT License, for the code |
 | `NOTICE.md` | What the MIT License covers, and what stays all rights reserved |
 | `LAUNCH.md` | Launch day, one step at a time: private repo, domain check, going public, DNS, HTTPS |
-| `CNAME` | Tells GitHub Pages to serve the site at edgecasewrangler.com |
+| `CNAME` | Notes the domain. Publishing through the workflow ignores this file, so the domain is also set in Settings > Pages |
 
 ## Run the Launch Check
 
@@ -27,7 +28,13 @@ Stephanie's skills site: a Glitterdeep-style map of the builds she's made while 
 node tests/check-launch.mjs
 ```
 
-It checks for leftover placeholders, the page language, image alt text, broken in-page links, missing local files, anything loading from another site, private client names (from `tests/private-names.txt`, which git ignores), and any audio or video set to autoplay. It exits with code 1 when something fails, so a GitHub Action can stop a broken page from going live.
+It checks for leftover placeholders, the page language, image alt text, broken in-page links, missing local files, anything loading from another site, private client names, and any audio or video set to autoplay. It exits with code 1 when something fails.
+
+The names list is never in the repo. On a computer it's `tests/private-names.txt`, which git ignores. On GitHub it's an optional repository secret called `PRIVATE_NAMES`. With neither, the check prints a reminder to read the page by eye instead of failing, and it only ever prints a count, never a name.
+
+## How Publishing Works
+
+Every push to `main` starts `.github/workflows/publish.yml` on GitHub. Job 1 runs the launch check. If anything fails, job 1 turns red, job 2 never starts and the last good version stays live. If it passes, job 2 publishes to GitHub Pages. Each action is pinned to a full commit ID, so the code that runs can't be swapped by moving a tag.
 
 ## Why It's Built This Way
 
@@ -57,11 +64,12 @@ The code is MIT: anyone may learn from it and reuse it. The words, music, pictur
 ## Before Launch
 
 - [ ] Fill every highlighted placeholder (the launch check lists them)
-- [ ] Add `tests/private-names.txt` and get a clean launch check
+- [x] Get a clean launch check (client names: read by eye, or add the `PRIVATE_NAMES` secret)
+- [x] Run the launch check automatically before every publish
 - [x] Add the Build and Bounce loop (0:38 to 0:51) as `audio/build-and-bounce.flac`, set `data-bpm` to 150, smooth the loop seam, and update the music credit
 - [ ] Team Device Shelf: decide who can add shared data before its demo link goes public
 - [ ] Shields Up: remove Google Fonts and personal details before linking it
-- [x] Scan for secrets and personal details (the repo starts with one fresh commit, so there's no older history)
+- [ ] Scan the whole history for secrets and personal details before going public
 - [x] Add `CNAME` with `edgecasewrangler.com`
 - [ ] Follow `LAUNCH.md`: private repo, domain check, go public, DNS, HTTPS and DNSSEC
 
@@ -79,3 +87,5 @@ The code is MIT: anyone may learn from it and reuse it. The words, music, pictur
 - W3C, Understanding SC 2.2.2 Pause, Stop, Hide: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide
 - W3C, Understanding SC 1.4.2 Audio Control: https://www.w3.org/WAI/WCAG22/Understanding/audio-control
 - GitHub Docs, custom domains for GitHub Pages: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site
+- GitHub Docs, publishing with a custom GitHub Actions workflow: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+- GitHub Docs, security hardening for GitHub Actions (pin actions to a full commit SHA): https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions

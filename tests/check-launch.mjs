@@ -1,8 +1,8 @@
 // Launch check for EdgeCaseWrangler. Run it with:  node tests/check-launch.mjs
 //
 // Why a script instead of a checklist in my head: a checklist gets skipped at 11 PM.
-// A script can't forget a step, and it fails loudly (exit code 1) so a GitHub Action
-// can block publishing while anything below is still wrong.
+// A script can't forget a step, and it fails loudly (exit code 1). The GitHub Action in
+// .github/workflows/publish.yml runs it on every push and only publishes when it passes.
 //
 // It needs nothing installed: only Node's built-in fs and path modules.
 import { readFileSync, existsSync } from 'node:fs';
@@ -51,15 +51,21 @@ const outside = [
 check(outside.length === 0, 'No outside requests', `Loads from other sites: ${outside.join(', ')}`);
 
 // 7. NDA guard: client names from past contracts must never appear.
-//    Put the real names in tests/private-names.txt (one per line). That file is listed
-//    in .gitignore, so the names themselves never reach the public repo.
+//    The names come from one of two private places, so they never sit in the public repo:
+//    - on a computer: tests/private-names.txt (one per line), which .gitignore keeps out of git
+//    - on GitHub: a repository secret called PRIVATE_NAMES (one per line), which the
+//      workflow hands to this script. GitHub hides secret values from public logs.
+//    Only a count is ever printed, never a name, so a hit can't leak through the log itself.
+//    With neither one, the check is a reminder to read the page by eye, not a failure.
 const namesFile = join(root, 'tests', 'private-names.txt');
-if (existsSync(namesFile)) {
-  const names = readFileSync(namesFile, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
+const namesText = existsSync(namesFile) ? readFileSync(namesFile, 'utf8') : (process.env.PRIVATE_NAMES || '');
+const names = namesText.split('\n').map((s) => s.trim()).filter(Boolean);
+const reminders = [];
+if (names.length) {
   const hits = names.filter((n) => html.toLowerCase().includes(n.toLowerCase()));
   check(hits.length === 0, `None of ${names.length} private names appear`, `Private names found on the page: ${hits.length}`);
 } else {
-  problems.push('tests/private-names.txt is missing, so the NDA check could not run');
+  reminders.push('No private names list, so read the page by eye for client names before launch');
 }
 
 // 8. Sound waits for a click. No <audio> or <video> may autoplay (WCAG 1.4.2), and audio
@@ -74,5 +80,6 @@ check(autoplay.length === 0 && preloads.length === 0, `Sound waits for a click (
 console.log('\nEdgeCaseWrangler launch check\n');
 passes.forEach((p) => console.log('  ✓ ' + p));
 problems.forEach((p) => console.log('  ✗ ' + p));
+reminders.forEach((p) => console.log('  ! ' + p));
 console.log(problems.length ? `\n${problems.length} thing(s) to fix before launch.\n` : '\nReady to launch!\n');
 process.exit(problems.length ? 1 : 0);

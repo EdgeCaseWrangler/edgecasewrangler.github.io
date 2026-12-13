@@ -50,8 +50,9 @@ What Happened:
 
 Only after a clean launch check and your yes:
 
-- [ ] I make the repo public and turn on GitHub Pages from the `main` branch.
-- The repo has one fresh commit, scanned for secrets and personal details, so there's no old history to leak.
+- [ ] I scan the whole history for secrets and personal details.
+- [ ] I make the repo public and set GitHub Pages to publish with **GitHub Actions**. If my access can't change that setting, you do it: repo **Settings**, then **Pages** in the left sidebar, then under **Build and deployment** set **Source** to **GitHub Actions**.
+- From then on, every push runs the launch check first and publishes only when it passes. Watch it on the repo's **Actions** tab: green means live, red means the last good version is still up.
 
 What Happened:
 
@@ -76,7 +77,7 @@ What Happened:
 ## Step 6 · You · Turn On HTTPS
 
 1. On github.com, open the `EdgeCaseWrangler/edgecasewrangler.github.io` repo, click **Settings**, then **Pages** in the left sidebar.
-2. Check that **Custom domain** says `edgecasewrangler.com` (the `CNAME` file in the repo sets it).
+2. Under **Custom domain**, type `edgecasewrangler.com` and click **Save**. (Publishing through a workflow ignores the `CNAME` file, so the domain has to be set here.)
 3. Tick **Enforce HTTPS**. GitHub says this can take up to 24 hours to appear.
 
 - [ ] Done
@@ -100,3 +101,4 @@ What Happened:
 
 - GitHub Docs, managing a custom domain (record addresses, add the domain before DNS, CNAME file, Enforce HTTPS): https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 - GitHub Docs, verifying your custom domain (Settings, Pages, Add a domain, TXT record, Verify): https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages
+- GitHub Docs, publishing with a custom GitHub Actions workflow (Source: GitHub Actions): https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
