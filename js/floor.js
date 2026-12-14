@@ -20,6 +20,13 @@
     stops completely for calm motion (the device setting or the Comfort Settings switch).
   - Lights change at most 2.5 times a second, safely under WCAG 2.3.1's limit of 3 flashes
     a second, which protects people with photosensitive seizure disorders.
+  - The Volume slider is a plain <input type="range">, so arrow keys, Home/End and screen
+    readers work with no extra code. It works before sound is on too, so you can set it
+    quiet first and never get a loud surprise. Your level is saved in your own browser.
+  - Volume changes glide over a few hundredths of a second (setTargetAtTime). Jumping the
+    level instantly can make a tiny click, called zipper noise, as you drag.
+  - The analyser listens BEFORE the volume knob, so turning the music down never makes the
+    gem dance less. Even at 0 it still dances to the real bass.
   - Anything that moves for more than 5 seconds needs a way to stop it (WCAG 2.2.2), so
     Pause Dancing is always there. The animation also sleeps when the stage is off screen
     or the tab is hidden, which saves batteries.
@@ -49,6 +56,8 @@
     };
 
     let dancing = true, inView = false, soundOn = false;
+    const volIn = $('volume'), volOut = $('volume-out'), VOL_KEY = 'ecw-volume';
+    let gain = null;
     let ctx = null, analyser = null, bins = null, avg = 0, last = 0, nextBeat = 0, raf = 0, lit = -1;
 
     // One bass hit: light the next tile, thump the world, squash the dancer.
@@ -96,6 +105,23 @@
       soundState.textContent = soundOn ? 'Sound is on.' : 'Sound stays off until you turn it on.';
     };
 
+    // Volume: 0 to 100 on the slider, 0 to 1 for Web Audio.
+    const level = () => Number(volIn.value) / 100;
+    const showVolume = () => {
+      volOut.textContent = volIn.value + '%';
+      volIn.setAttribute('aria-valuetext', volIn.value + ' percent');
+    };
+    try {
+      const saved = localStorage.getItem(VOL_KEY);
+      if (saved !== null && saved >= 0 && saved <= 100) volIn.value = saved;
+    } catch (e) { /* storage blocked: start at 70 */ }
+    showVolume();
+    volIn.addEventListener('input', () => {
+      showVolume();
+      if (gain) gain.gain.setTargetAtTime(level(), ctx.currentTime, 0.03);
+      try { localStorage.setItem(VOL_KEY, volIn.value); } catch (e) { /* storage blocked: keep going */ }
+    });
+
     const SRC = stage.dataset.src;
     let buffer = null, loading = false;
 
@@ -117,8 +143,8 @@
           analyser = ctx.createAnalyser();
           analyser.fftSize = 1024;
           bins = new Uint8Array(analyser.frequencyBinCount);
-          const gain = ctx.createGain();
-          gain.gain.value = 0.7;
+          gain = ctx.createGain();
+          gain.gain.value = level();
           analyser.connect(gain);
           gain.connect(ctx.destination);
         }
