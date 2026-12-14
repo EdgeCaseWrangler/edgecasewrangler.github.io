@@ -48,7 +48,7 @@
   <section class="wrap hero" aria-label="Introduction and map">
     <div class="intro">
       <h1>Hi, I'm Stephanie.</h1>
-      <p class="kicker">AI Solutions Builder · QA Tester · The Edge Case Wrangler</p>
+      <p class="kicker">AI Solutions Builder · QA Tester · <span class="nowrap">The Edge Case Wrangler</span></p>
       <p>I've been testing software since 2012. I go looking for the bugs that hide at the edges: the date that slips a day in another time zone, the form field a screen reader can't name, the payment that declines halfway through.</p>
       <p>This map shows the builds I've made while learning, and the bugs each one taught me to find.</p>
       <div>
@@ -103,7 +103,7 @@
       <p class="lede">Each one taught me something, usually by breaking first.</p>
       <ol class="builds">
         <li><article class="build c-pink" id="b-a11y">
-          <header><a class="gem" href="#stop-1" tabindex="-1" aria-hidden="true" title="Back to stop 1 on the map">1</a><h3>A11y Crash Course</h3></header>
+          <header><a class="gem" href="#stop-1" tabindex="-1" aria-hidden="true" title="Back to stop 1 on the map">1</a><h3>A11y Crash Course</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-10">Oct 2026</time></p></header>
           <div class="body"><dl>
             <div class="row"><dt>What I built</dt><dd>An accessibility course I made for myself, rebuilt for my team at work, then remade as a crash course.</dd></div>
             <div class="row"><dt>How I tested it</dt><dd>56 axe scans across 14 views (light, dark, desktop and phone), 190 focus stops, 45 contrast pairs and 14 hands-on checks. Result: 0 real violations.</dd></div>
@@ -113,7 +113,7 @@
           </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-tang" id="b-moonday">
-          <header><a class="gem" href="#stop-2" tabindex="-1" aria-hidden="true" title="Back to stop 2 on the map">2</a><h3>Moonday</h3></header>
+          <header><a class="gem" href="#stop-2" tabindex="-1" aria-hidden="true" title="Back to stop 2 on the map">2</a><h3>Moonday</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
           <div class="body"><dl>
             <div class="row"><dt>What I built</dt><dd>A family calendar app in React Native, built on Windows and run in an Android emulator. Still growing.</dd></div>
             <div class="row"><dt>The bug that taught me</dt><dd><code>new Date('YYYY-MM-DD')</code> reads as midnight UTC, so in Central Time the calendar shows the day before. I logged it as a future Appium test case.</dd></div>
@@ -123,7 +123,7 @@
           </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-sun" id="b-shelf">
-          <header><a class="gem" href="#stop-3" tabindex="-1" aria-hidden="true" title="Back to stop 3 on the map">3</a><h3>Team Device Shelf</h3></header>
+          <header><a class="gem" href="#stop-3" tabindex="-1" aria-hidden="true" title="Back to stop 3 on the map">3</a><h3>Team Device Shelf</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-10">Oct 2026</time></p></header>
           <div class="body"><dl>
             <div class="row"><dt>What I built</dt><dd>A shared view of every test unit at my last QA job that grew into a debugging and recovery tool, with a bootloader rescue walkthrough and a recovery log.</dd></div>
             <div class="row"><dt>What it changed</dt><dd>I didn't write the bootloader recovery doc, but I saved it from getting lost when our files moved. Then I got it approved for customer service, and it became their unbricking procedure.</dd></div>
@@ -133,7 +133,7 @@
           </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-mint" id="b-console">
-          <header><a class="gem" href="#stop-4" tabindex="-1" aria-hidden="true" title="Back to stop 4 on the map">4</a><h3>Sparkle QA Console</h3></header>
+          <header><a class="gem" href="#stop-4" tabindex="-1" aria-hidden="true" title="Back to stop 4 on the map">4</a><h3>Sparkle QA Console</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-10">Oct 2026</time></p></header>
           <div class="body"><dl>
             <div class="row"><dt>What I built</dt><dd>My personal QA dashboard: sprint board, bug form, retests, achievements, an hour bank and release role points.</dd></div>
             <div class="row"><dt>The bug that taught me</dt><dd>The real one held coworker names and unreleased code names. The demo copy swaps in an invented company and team, and a scan for every original name came back empty.</dd></div>
@@ -142,7 +142,7 @@
           </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-sky" id="b-glitterdeep">
-          <header><a class="gem" href="#stop-5" tabindex="-1" aria-hidden="true" title="Back to stop 5 on the map">5</a><h3>The Glitterdeep</h3></header>
+          <header><a class="gem" href="#stop-5" tabindex="-1" aria-hidden="true" title="Back to stop 5 on the map">5</a><h3>The Glitterdeep</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
           <div class="body"><dl>
             <div class="row"><dt>What I built</dt><dd>A learning game, styled like a dungeon crawler, that teaches vibe coding (building apps by describing them to an AI). I taught myself AI by jumping in and figuring it out for about six months. Then I found Sabrina Ramonov, whose tutorials showed me what building with AI looks like when it's done responsibly, and whose community is full of people building amazing things. The game is based on her public tutorials. Its look grew into <a href="#style">the Glitterdeep Style</a> this site uses.</dd></div>
             <div class="row"><dt>The bug that taught me</dt><dd>A banned-word list for spotting AI slop (low-effort AI-written text) would have flagged my own words, like "delve" and "tapestry". The lesson teaches patterns instead of word bans.</dd></div>
@@ -151,7 +151,7 @@
           </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-lilac" id="b-shields">
-          <header><a class="gem" href="#stop-6" tabindex="-1" aria-hidden="true" title="Back to stop 6 on the map">6</a><h3>Shields Up</h3></header>
+          <header><a class="gem" href="#stop-6" tabindex="-1" aria-hidden="true" title="Back to stop 6 on the map">6</a><h3>Shields Up</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
           <div class="body"><dl>
             <div class="row"><dt>What I built</dt><dd>A security crash course set in a made-up world. Planet 1 of 5 teaches cross-site scripting, with a field test and a bug report step.</dd></div>
             <div class="row"><dt>The detail I'm proud of</dt><dd>It never uses <code>innerHTML</code>, the same safe habit it teaches.</dd></div>
