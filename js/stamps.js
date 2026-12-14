@@ -160,10 +160,17 @@
     g.fillStyle = cssVar('--glint') || 'rgba(192,168,255,.35)';
     for (let y = 18; y < H; y += 34) for (let x = (y / 34) % 2 ? 18 : 35; x < W; x += 34) { g.beginPath(); g.arc(x, y, 2, 0, Math.PI * 2); g.fill(); }
 
+    // Shrinks a line's font, a pixel at a time, until it fits inside maxW, so no word runs off the edge.
+    // The Bagel Fat One title is about 1,160px wide at 72px, wider than the 1,080px sheet.
+    const fit = (text, weight, size, family, maxW, min = 18) => {
+      do { g.font = weight + size + 'px ' + family; } while (g.measureText(text).width > maxW && --size > min);
+    };
+    const margin = 60;
+
     // Title and rainbow ribbon
     g.textAlign = 'center'; g.fillStyle = ink;
-    g.font = '72px ' + display; g.fillText('My EdgeCaseWrangler Stamp Book', W / 2, 140);
-    g.font = '700 34px ' + body; g.fillText('Stickers I found at EdgeCaseWrangler', W / 2, 200);
+    fit('My EdgeCaseWrangler Stamp Book', '', 72, display, W - margin * 2); g.fillText('My EdgeCaseWrangler Stamp Book', W / 2, 140);
+    fit('Stickers I found at EdgeCaseWrangler', '700 ', 34, body, W - margin * 2); g.fillText('Stickers I found at EdgeCaseWrangler', W / 2, 200);
     palette.forEach((col, i) => { g.fillStyle = col; g.fillRect(140 + i * 133, 236, 133, 16); });
 
     // Only the stickers this visitor found, packed three to a row.
@@ -183,13 +190,14 @@
       g.fillStyle = onBright; g.font = '64px ' + display; g.textBaseline = 'middle';
       g.fillText(s.glyph, 0, 4);
       g.restore();
-      g.fillStyle = ink; g.font = '800 30px ' + body; g.textBaseline = 'alphabetic';
+      g.fillStyle = ink; fit(s.name, '800 ', 30, body, cellW - 16); g.textBaseline = 'alphabetic';
       g.fillText(s.name, cx, cy + 128);
     });
 
-    g.font = '700 30px ' + body; g.fillStyle = ink;
+    g.fillStyle = ink;
     const day = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
-    g.fillText(mine.length + ' of ' + STAMPS.length + ' stickers  ·  ' + day + '  ·  edgecasewrangler.com', W / 2, H - 50);
+    const footer = mine.length + ' of ' + STAMPS.length + ' stickers  ·  ' + day + '  ·  edgecasewrangler.com';
+    fit(footer, '700 ', 30, body, W - margin * 2); g.fillText(footer, W / 2, H - 50);
     return c;
   };
 

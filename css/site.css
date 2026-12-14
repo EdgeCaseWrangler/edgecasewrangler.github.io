@@ -360,16 +360,55 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .style-list li { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .4rem 1.2rem .4rem; padding: .9rem 1.1rem; }
 .style-try { margin-top: 1.2rem; font-weight: 700; }
 
-/* Learning Path icons: a column wide enough for two icons keeps every line's words lined up.
-   Icons use the text color (currentColor), so every comfort setting recolors them too. */
-.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.lane ul { list-style: none; padding-left: 0; }
-.lane li { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: center; column-gap: .5rem; }
-.icos { display: flex; gap: .3rem; }
-.ico { width: 1.4rem; height: 1.4rem; flex: none; }
+/* ---------- Case study pages ---------- */
+.cs > .wrap { max-width: 48rem; padding-block: 2rem 3rem; display: grid; gap: 1.5rem; }
+.cs h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.cs section { display: grid; gap: .7rem; }
+.cs-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; }
+
+/* ---------- Flip cards: front has the pitch and buttons, back has the case study notes ---------- */
+.build .face { display: grid; gap: .9rem; align-content: start; }
+.build .face:focus-visible { border-radius: .8rem; }
+.build .face[hidden] { display: none; }
+.build .pitch { font-size: 1.05rem; font-weight: 600; max-width: none; }
+.card-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.card-actions [hidden] { display: none; }
+.soon { font-weight: 800; color: var(--soft); border: 2px dashed var(--soft); border-radius: 999px; padding: .2rem .9rem; }
+.flippable .face.side-back > .flip-btn { justify-self: start; }
+/* The turn: the card spins to edge-on, the sides swap, then it spins back. */
+.flippable { perspective: 1200px; }
+.flippable .body { transform-origin: 50% 50%; }
+.flippable.turn-out .body { animation: turn-out .18s ease-in forwards; }
+.flippable.turn-in .body { animation: turn-in .2s ease-out; }
+@keyframes turn-out { to { transform: rotateY(90deg); } }
+@keyframes turn-in { from { transform: rotateY(-90deg); } to { transform: rotateY(0); } }
+
+/* ---------- Demo tour popup ---------- */
+dialog.tour { width: min(46rem, calc(100vw - 2rem)); }
+dialog.tour.wide { width: min(76rem, calc(100vw - 2rem)); }
+.tour-step { display: grid; gap: .6rem; }
+.tour-step h3 { font-size: 1.3rem; }
+.shot { min-height: 12rem; display: grid; place-items: center; text-align: center; padding: 1rem; background: var(--surface); border: 3px solid var(--line); border-radius: 1rem .4rem 1rem .4rem; }
+.shot img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+.tour-count { font-weight: 800; color: var(--soft); }
+.tour-steps, .tour-demo { display: grid; gap: 1rem; }
+.tour-steps[hidden], .tour-demo[hidden] { display: none; }
+.demo-frame iframe { display: block; width: 100%; height: min(72vh, 52rem); border: 3px solid var(--line); border-radius: 1rem .4rem 1rem .4rem; background: var(--surface); }
+@media (max-width: 640px) {
+  dialog.tour, dialog.tour.wide { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; box-shadow: none; }
+  .demo-frame iframe { height: calc(100dvh - 12rem); }
+}
 
 /* Pause Dancing also stills the "This stop has music" bars. They hold at their different heights, so the cue stays readable. */
 .sound-cue.still .eq i { animation: none; }
+
+/* Learning Path icons: one icon per line, in a narrow column, keeps every line's words lined up and close to their icon.
+   Icons use the text color (currentColor), so every comfort setting recolors them too. */
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.lane ul { list-style: none; padding-left: 0; }
+.lane li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); align-items: center; column-gap: .9rem; }
+.icos { display: flex; gap: .3rem; }
+.ico { width: 1.4rem; height: 1.4rem; flex: none; }
 
 /* Back to Top pills. The big scroll-margin is a trick: the browser can't scroll above the page's top edge,
    so it stops at the very top, above the rainbow strip, instead of at the header's own edge. */
@@ -377,6 +416,16 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 #top:focus { outline: none; }
 .back .up { font-size: 1.25em; line-height: 1; }
 footer .back { margin-top: 1.2rem; }
+
+/* Buttons on a card back sit at their natural width, lined up on the left. */
+.flippable .face.side-back > .btn { justify-self: start; }
+
+/* Case study "At a Glance" box: the 60-second answer a hiring manager skims for first. */
+.cs .glance { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .5rem 1.2rem .5rem; padding: 1rem 1.2rem 1.2rem; box-shadow: 6px 6px 0 var(--pink); }
+.cs .glance dl { margin: 0; display: grid; gap: .6rem; }
+.cs .glance dt { font-weight: 800; }
+.cs .glance dd { margin: 0; }
+@media (min-width:40rem) { .cs .glance .row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1rem; } }
 
 /* Made-on stamp: a little postage stamp in each card's header */
 .build .stamp { margin: 0; padding: .25rem .55rem; background: var(--surface); color: var(--text); border: 2px dashed var(--line); border-radius: .35rem; font-weight: 800; font-size: .8rem; line-height: 1.2; white-space: nowrap; transform: rotate(-4deg); }

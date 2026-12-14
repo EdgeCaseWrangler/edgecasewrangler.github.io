@@ -104,60 +104,136 @@
       <ol class="builds">
         <li><article class="build c-pink" id="b-a11y">
           <header><a class="gem" href="#stop-1" tabindex="-1" aria-hidden="true" title="Back to stop 1 on the map">1</a><h3>A11y Crash Course</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-10">Oct 2026</time></p></header>
-          <div class="body"><dl>
-            <div class="row"><dt>What I built</dt><dd>An accessibility course I made for myself, rebuilt for my team at work, then remade as a crash course.</dd></div>
-            <div class="row"><dt>How I tested it</dt><dd>56 axe scans across 14 views (light, dark, desktop and phone), 190 focus stops, 45 contrast pairs and 14 hands-on checks. Result: 0 real violations.</dd></div>
-            <div class="row"><dt>The bug that taught me</dt><dd>I planted 6 bugs. axe caught 4 and missed 2: a removed focus ring and an email field labeled only by its placeholder. That's why I still test by hand.</dd></div>
-            <div class="row"><dt>Skills it proves</dt><dd><ul class="chips"><li>Accessibility</li><li>axe</li><li>Keyboard testing</li><li>Contrast</li></ul></dd></div>
-            <div class="row"><dt>See it</dt><dd>Coming Soon</dd></div>
-          </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
+          <div class="body">
+            <div class="face side-front" id="b-a11y-front">
+              <p class="pitch">An accessibility course I made for myself, rebuilt for my team at work, then remade as a crash course.</p>
+              <ul class="chips"><li>Accessibility</li><li>axe</li><li>Keyboard testing</li><li>Contrast</li></ul>
+              <div class="card-actions">
+                <button class="btn go js-only" type="button" data-tour="a11y" hidden><span aria-hidden="true">▶</span> Try the Demo</button>
+                <a class="btn go no-js" href="builds/a11y-crash-course/index.html"><span aria-hidden="true">▶</span> Try the Demo</a>
+                <button class="btn flip-btn js-only" type="button" aria-controls="b-a11y-back" aria-expanded="false" hidden><span aria-hidden="true">↻</span> Flip for the Case Study</button>
+              </div>
+            </div>
+            <div class="face side-back" id="b-a11y-back" role="group" aria-label="A11y Crash Course: case study notes" tabindex="-1">
+              <dl>
+              <div class="row"><dt>The Problem</dt><dd>My team was rebuilding our app with AI, and accessibility had been pushed aside for years. I asked that we build it in from the ground up. To test it well, I had to learn it myself first, so I built a course from public best-practice sources.</dd></div>
+              <div class="row"><dt>My Approach</dt><dd>I tested it the way it teaches: 56 axe scans across 14 views (light, dark, desktop and phone), 190 focus stops, 45 contrast pairs and 14 hands-on checks.</dd></div>
+              <div class="row"><dt>What I Found</dt><dd>I planted 6 bugs. axe caught 4 and missed 2: a removed focus ring and an email field labeled only by its placeholder.</dd></div>
+              <div class="row"><dt>The Result</dt><dd>0 real violations, and a course that tells learners why a scanner alone isn't enough. That's why I still test by hand.</dd></div>
+              </dl>
+              <a class="btn" href="builds/a11y-crash-course/case-study.html">Read the Full Case Study <span aria-hidden="true">→</span></a>
+              <button class="btn flip-btn js-only" type="button" aria-controls="b-a11y-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
+            </div>
+          <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-tang" id="b-moonday">
           <header><a class="gem" href="#stop-2" tabindex="-1" aria-hidden="true" title="Back to stop 2 on the map">2</a><h3>Moonday</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
-          <div class="body"><dl>
-            <div class="row"><dt>What I built</dt><dd>A family calendar app in React Native, built on Windows and run in an Android emulator. Still growing.</dd></div>
-            <div class="row"><dt>The bug that taught me</dt><dd><code>new Date('YYYY-MM-DD')</code> reads as midnight UTC, so in Central Time the calendar shows the day before. I logged it as a future Appium test case.</dd></div>
-            <div class="row"><dt>The other lesson</dt><dd><code>npm audit fix --force</code> raised vulnerabilities from 3 to 20. I started over and made a rule: no <code>--force</code>.</dd></div>
-            <div class="row"><dt>Skills it proves</dt><dd><ul class="chips"><li>React Native</li><li>Android</li><li>Date and time bugs</li></ul></dd></div>
-            <div class="row"><dt>See it</dt><dd>Coming Soon</dd></div>
-          </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
+          <div class="body">
+            <div class="face side-front" id="b-moonday-front">
+              <p class="pitch">A family calendar app in React Native, built on Windows and run in an Android emulator. Still growing.</p>
+              <ul class="chips"><li>React Native</li><li>Android</li><li>Date and time bugs</li></ul>
+              <div class="card-actions">
+                <p class="soon">Demo Coming Soon</p>
+                <button class="btn flip-btn js-only" type="button" aria-controls="b-moonday-back" aria-expanded="false" hidden><span aria-hidden="true">↻</span> Flip for the Case Study</button>
+              </div>
+            </div>
+            <div class="face side-back" id="b-moonday-back" role="group" aria-label="Moonday: case study notes" tabindex="-1">
+              <dl>
+              <div class="row"><dt>The Problem</dt><dd>I'd wanted my own calendar app for years. When I needed a mobile app to practice testing on, I finally built it.</dd></div>
+              <div class="row"><dt>My Approach</dt><dd>I build it on Windows and run it in an Android emulator. On each build, I walk through it by hand as my own user personas, to get a feel for whether it's what I want.</dd></div>
+              <div class="row"><dt>What I Found</dt><dd>new Date('YYYY-MM-DD') reads as midnight UTC, so in Central Time the calendar shows the day before. I logged it as a future Appium test case.</dd></div>
+              <div class="row"><dt>The Result</dt><dd>Still growing. npm audit fix --force raised vulnerabilities from 3 to 20, so I started over and made a rule: no --force.</dd></div>
+              </dl>
+              <button class="btn flip-btn js-only" type="button" aria-controls="b-moonday-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
+            </div>
+          <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-sun" id="b-shelf">
           <header><a class="gem" href="#stop-3" tabindex="-1" aria-hidden="true" title="Back to stop 3 on the map">3</a><h3>Team Device Shelf</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-10">Oct 2026</time></p></header>
-          <div class="body"><dl>
-            <div class="row"><dt>What I built</dt><dd>A shared view of every test unit at my last QA job that grew into a debugging and recovery tool, with a bootloader rescue walkthrough and a recovery log.</dd></div>
-            <div class="row"><dt>What it changed</dt><dd>I didn't write the bootloader recovery doc, but I saved it from getting lost when our files moved. Then I got it approved for customer service, and it became their unbricking procedure.</dd></div>
-            <div class="row"><dt>The bug that taught me</dt><dd>Spoken announcements were English only, even though the screens came in Polish and Chinese. I added the translations.</dd></div>
-            <div class="row"><dt>Skills it proves</dt><dd><ul class="chips"><li>Hardware QA</li><li>Localization</li><li>Recovery docs</li></ul></dd></div>
-            <div class="row"><dt>See it</dt><dd>Coming Soon</dd></div>
-          </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
+          <div class="body">
+            <div class="face side-front" id="b-shelf-front">
+              <p class="pitch">A shared view of every test unit at my last QA job that grew into a debugging and recovery tool, with a bootloader rescue walkthrough and a recovery log.</p>
+              <ul class="chips"><li>Hardware QA</li><li>Localization</li><li>Recovery docs</li></ul>
+              <div class="card-actions">
+                <p class="soon">Demo Coming Soon</p>
+                <button class="btn flip-btn js-only" type="button" aria-controls="b-shelf-back" aria-expanded="false" hidden><span aria-hidden="true">↻</span> Flip for the Case Study</button>
+              </div>
+            </div>
+            <div class="face side-back" id="b-shelf-back" role="group" aria-label="Team Device Shelf: case study notes" tabindex="-1">
+              <dl>
+              <div class="row"><dt>The Problem</dt><dd>There was no single source of truth. Everyone tracked their own devices, and since it wasn't required, many people kept their lists in their heads. Unsurprisingly, it didn't go well.</dd></div>
+              <div class="row"><dt>My Approach</dt><dd>I offered to make a tracker and spent an afternoon on it. I got so excited it grew into a full app. My demo was planned for half an hour, but the questions kept coming, so I called a break at an hour and a half.</dd></div>
+              <div class="row"><dt>What I Found</dt><dd>Spoken announcements were English only, even though the screens came in Polish and Chinese. I added the translations.</dd></div>
+              <div class="row"><dt>The Result</dt><dd>I didn't write the bootloader recovery doc, but I saved it from getting lost when our files moved. Then I got it approved for customer service, and it became their unbricking procedure.</dd></div>
+              </dl>
+              <button class="btn flip-btn js-only" type="button" aria-controls="b-shelf-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
+            </div>
+          <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-mint" id="b-console">
           <header><a class="gem" href="#stop-4" tabindex="-1" aria-hidden="true" title="Back to stop 4 on the map">4</a><h3>Sparkle QA Console</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-10">Oct 2026</time></p></header>
-          <div class="body"><dl>
-            <div class="row"><dt>What I built</dt><dd>My personal QA dashboard: sprint board, bug form, retests, achievements, an hour bank and release role points.</dd></div>
-            <div class="row"><dt>The bug that taught me</dt><dd>The real one held coworker names and unreleased code names. The demo copy swaps in an invented company and team, and a scan for every original name came back empty.</dd></div>
-            <div class="row"><dt>Skills it proves</dt><dd><ul class="chips"><li>Test data privacy</li><li>Dashboards</li><li>Release tracking</li></ul></dd></div>
-            <div class="row"><dt>See it</dt><dd>Coming Soon</dd></div>
-          </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
+          <div class="body">
+            <div class="face side-front" id="b-console-front">
+              <p class="pitch">My personal QA dashboard: sprint board, bug form, retests, achievements, an hour bank and release role points.</p>
+              <ul class="chips"><li>Test data privacy</li><li>Dashboards</li><li>Release tracking</li></ul>
+              <div class="card-actions">
+                <p class="soon">Demo Coming Soon</p>
+                <button class="btn flip-btn js-only" type="button" aria-controls="b-console-back" aria-expanded="false" hidden><span aria-hidden="true">↻</span> Flip for the Case Study</button>
+              </div>
+            </div>
+            <div class="face side-back" id="b-console-back" role="group" aria-label="Sparkle QA Console: case study notes" tabindex="-1">
+              <dl>
+              <div class="row"><dt>The Problem</dt><dd>I'd always wished for one dashboard with all my pertinent info in one place, so it was the first thing I built. It pulled in my Outlook calendar, my Asana inbox and my Asana mentions, so I'd never miss a question, and it gave me XP for meetings and answers.</dd></div>
+              <div class="row"><dt>My Approach</dt><dd>The real one held coworker names and unreleased code names, so the demo copy swaps in an invented company and team.</dd></div>
+              <div class="row"><dt>What I Found</dt><dd>A scan for every original name in the demo copy came back empty.</dd></div>
+              <div class="row"><dt>The Result</dt><dd>A cat pet leveled up with me, growing up and unlocking outfits, so my mornings turned into a game and I challenged myself to keep my streaks. This demo is my newest version, so it's still early in its testing, but its new features are ones I'm excited to keep iterating on.</dd></div>
+              </dl>
+              <button class="btn flip-btn js-only" type="button" aria-controls="b-console-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
+            </div>
+          <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-sky" id="b-glitterdeep">
           <header><a class="gem" href="#stop-5" tabindex="-1" aria-hidden="true" title="Back to stop 5 on the map">5</a><h3>The Glitterdeep</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
-          <div class="body"><dl>
-            <div class="row"><dt>What I built</dt><dd>A learning game, styled like a dungeon crawler, that teaches vibe coding (building apps by describing them to an AI). I taught myself AI by jumping in and figuring it out for about six months. Then I found Sabrina Ramonov, whose tutorials showed me what building with AI looks like when it's done responsibly, and whose community is full of people building amazing things. The game is based on her public tutorials. Its look grew into <a href="#style">the Glitterdeep Style</a> this site uses.</dd></div>
-            <div class="row"><dt>The bug that taught me</dt><dd>A banned-word list for spotting AI slop (low-effort AI-written text) would have flagged my own words, like "delve" and "tapestry". The lesson teaches patterns instead of word bans.</dd></div>
-            <div class="row"><dt>Skills it proves</dt><dd><ul class="chips"><li>Inclusive design</li><li>Gamified learning</li><li>AI tools</li></ul></dd></div>
-            <div class="row"><dt>See it</dt><dd>Coming Soon</dd></div>
-          </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
+          <div class="body">
+            <div class="face side-front" id="b-glitterdeep-front">
+              <p class="pitch">A learning game, styled like a dungeon crawler, that teaches vibe coding (building apps by describing them to an AI). I taught myself AI by jumping in and figuring it out for about six months. Then I found Sabrina Ramonov, whose tutorials showed me what building with AI looks like when it's done responsibly, and whose community is full of people building amazing things. The game is based on her public tutorials. Its look grew into <a href="#style">the Glitterdeep Style</a> this site uses.</p>
+              <ul class="chips"><li>Inclusive design</li><li>Gamified learning</li><li>AI tools</li></ul>
+              <div class="card-actions">
+                <p class="soon">Demo Coming Soon</p>
+                <button class="btn flip-btn js-only" type="button" aria-controls="b-glitterdeep-back" aria-expanded="false" hidden><span aria-hidden="true">↻</span> Flip for the Case Study</button>
+              </div>
+            </div>
+            <div class="face side-back" id="b-glitterdeep-back" role="group" aria-label="The Glitterdeep: case study notes" tabindex="-1">
+              <dl>
+              <div class="row"><dt>The Problem</dt><dd>After about six months of teaching myself AI, I found Sabrina Ramonov's public tutorials and her community. I wanted a fun way to work through everything she teaches, so I built one.</dd></div>
+              <div class="row"><dt>My Approach</dt><dd>I set the plan and the house rules (warm, never punishing, accessible), and Claude built a floor for each topic, many in overnight shifts while I slept. Each floor puts Sabrina's posts in its own words and cites them. Where she doesn't cover a topic, outside sources are labeled. Before a floor went live, automated checks made sure the code ran, every lesson pointed to a listed source and nothing was left as a placeholder.</dd></div>
+              <div class="row"><dt>What I Found</dt><dd>A banned-word list for spotting AI slop (low-effort AI-written text) would have flagged my own words, like "delve" and "tapestry".</dd></div>
+              <div class="row"><dt>The Result</dt><dd>The lesson teaches patterns instead of word bans.</dd></div>
+              </dl>
+              <button class="btn flip-btn js-only" type="button" aria-controls="b-glitterdeep-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
+            </div>
+          <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-lilac" id="b-shields">
           <header><a class="gem" href="#stop-6" tabindex="-1" aria-hidden="true" title="Back to stop 6 on the map">6</a><h3>Shields Up</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
-          <div class="body"><dl>
-            <div class="row"><dt>What I built</dt><dd>A security crash course set in a made-up world. Planet 1 of 5 teaches cross-site scripting, with a field test and a bug report step.</dd></div>
-            <div class="row"><dt>The detail I'm proud of</dt><dd>It never uses <code>innerHTML</code>, the same safe habit it teaches.</dd></div>
-            <div class="row"><dt>Skills it proves</dt><dd><ul class="chips"><li>Security basics</li><li>XSS</li><li>Bug reports</li></ul></dd></div>
-            <div class="row"><dt>See it</dt><dd>Coming Soon</dd></div>
-          </dl><a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
+          <div class="body">
+            <div class="face side-front" id="b-shields-front">
+              <p class="pitch">A security crash course set in a made-up world. Planet 1 of 5 teaches cross-site scripting, with a field test and a bug report step.</p>
+              <ul class="chips"><li>Security basics</li><li>XSS</li><li>Bug reports</li></ul>
+              <div class="card-actions">
+                <p class="soon">Demo Coming Soon</p>
+                <button class="btn flip-btn js-only" type="button" aria-controls="b-shields-back" aria-expanded="false" hidden><span aria-hidden="true">↻</span> Flip for the Case Study</button>
+              </div>
+            </div>
+            <div class="face side-back" id="b-shields-back" role="group" aria-label="Shields Up: case study notes" tabindex="-1">
+              <dl>
+              <div class="row"><dt>The Problem</dt><dd>I knew I'd need to learn more about cybersecurity eventually, so I just decided to start now. I built myself a crash course in security best practices and gave it a space theme to make it a game.</dd></div>
+              <div class="row"><dt>My Approach</dt><dd>It never uses innerHTML, the same safe habit it teaches.</dd></div>
+              <div class="row"><dt>Where It Stands</dt><dd>Planet 1 of 5 is built. Testing comes next, and I'll add what I find.</dd></div>
+              </dl>
+              <button class="btn flip-btn js-only" type="button" aria-controls="b-shields-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
+            </div>
+          <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
       </ol>
     </div>
@@ -239,7 +315,7 @@
       <p class="lede">What I use, what I'm learning and where the trail goes next.</p>
       <div class="path">
         <div class="lane"><h3><span class="dot c-mint" aria-hidden="true"></span>Using Now</h3>
-          <ul role="list"><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-explore"/></svg></span><span>Manual and exploratory testing</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-a11y"/></svg></span><span>Accessibility testing with axe and by keyboard</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-android"/></svg></span><span>Mobile testing on Android</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span>Writing Playwright tests</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-react"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-javascript"/></svg></span><span>React and JavaScript</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-claude"/></svg></span><span>Claude</span></li></ul></div>
+          <ul role="list"><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-explore"/></svg></span><span>Manual and exploratory testing</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-a11y"/></svg></span><span>Accessibility testing with axe and by keyboard</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-android"/></svg></span><span>Mobile testing on Android</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span>Writing Playwright tests</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-react"/></svg></span><span>React</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-javascript"/></svg></span><span>JavaScript</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-claude"/></svg></span><span>Claude</span></li></ul></div>
         <div class="lane"><h3><span class="dot c-sun" aria-hidden="true"></span>Learning Now</h3>
           <ul role="list"><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-react"/></svg></span><span>React Native</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-appium"/></svg></span><span>Appium for mobile automation</span></li><li><span class="icos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><span>Security basics</span></li></ul></div>
         <div class="lane"><h3><span class="dot c-lilac" aria-hidden="true"></span>Up Next</h3>
@@ -305,10 +381,49 @@
   </div>
 </dialog>
 
+<dialog id="tour" class="tour" aria-labelledby="tour-title">
+  <div class="dlg-head"><h2 id="tour-title">Quick Tour</h2><button class="btn" type="button" id="tour-close">Close</button></div>
+  <div class="dlg-body">
+    <div class="tour-steps" id="tour-steps">
+      <div id="tour-stage"></div>
+      <p class="tour-count" id="tour-count" aria-live="polite"></p>
+      <div class="dlg-actions">
+        <button class="btn" type="button" id="tour-prev">Back</button>
+        <button class="btn go" type="button" id="tour-next">Next</button>
+      </div>
+    </div>
+    <div class="tour-demo" id="tour-demo" hidden>
+      <div class="dlg-actions">
+        <button class="btn" type="button" id="tour-again">Back to the Tour</button>
+        <a class="btn" id="tour-tab" href="#" target="_blank" rel="noopener">Open in Its Own Tab <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="demo-frame" id="tour-frame"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Tour content, one template per demo. Templates never show on the page by themselves;
+     js/cards.js copies one step at a time into the tour popup. -->
+<template id="tour-a11y" data-name="A11y Crash Course" data-demo="builds/a11y-crash-course/index.html">
+  <section class="tour-step" data-title="Pick Your Route">
+    <h3>Pick Your Route</h3>
+    <p>Tell it how much time you have, and the route map lays out the stations to fit.</p>
+  </section>
+  <section class="tour-step" data-title="Hunt the Bugs">
+    <h3>Hunt the Bugs</h3>
+    <p>A made-up store page hides 6 planted accessibility bugs. An automated scanner finds only 4. The other 2 need a human tester.</p>
+  </section>
+  <section class="tour-step" data-title="Write It Up">
+    <h3>Write It Up</h3>
+    <p>Turn a bug into a report developers can act on, in a classic QA bug template.</p>
+  </section>
+</template>
+
 <div class="toast" id="toast" role="status" aria-atomic="true"></div>
 
 <script src="js/stamps.js"></script>
 <script src="js/comfort.js"></script>
 <script src="js/floor.js"></script>
+<script src="js/cards.js"></script>
 </body>
 </html>

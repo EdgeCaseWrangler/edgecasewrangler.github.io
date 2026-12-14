@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="day" data-font="playful" data-patterns="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study: A11y Crash Course · EdgeCaseWrangler</title>
+<meta name="description" content="How I built and tested the A11y Crash Course: 56 automated scans, 14 hands-on checks, and the 2 bugs a scanner couldn't see.">
+<link rel="stylesheet" href="../../css/site.css">
+<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here. -->
+<script>
+  try {
+    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
+    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
+    if (s.scale) r.style.setProperty('--scale', s.scale);
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
+  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case study</a>
+<div class="rainbow" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="brand" href="../../index.html">EdgeCaseWrangler</a>
+  <nav aria-label="Case study">
+    <ul>
+      <li><a href="../../index.html#b-a11y">Back to the Map</a></li>
+      <li><a href="index.html">Try the Course</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" class="cs">
+  <div class="wrap">
+    <p class="kicker">Case study · stop 1 on the map</p>
+    <h1>A11y Crash Course</h1>
+    <p class="lede">A seven-stop accessibility course that teaches people to test like a QA pro. I tested it the way it teaches: a scanner first, then by hand for everything a scanner can't see.</p>
+    <ul class="chips" aria-label="Skills it proves"><li>Accessibility</li><li>axe</li><li>Keyboard testing</li><li>Contrast</li><li>Playwright</li></ul>
+
+    <section class="glance" aria-labelledby="cs-glance">
+      <h2 id="cs-glance">At a Glance</h2>
+      <dl>
+        <div class="row"><dt>My Role</dt><dd>Everything: I planned, wrote, built and tested it, with Claude as my coding partner.</dd></div>
+        <div class="row"><dt>Built With</dt><dd>HTML, CSS and JavaScript, in one file</dd></div>
+        <div class="row"><dt>Tested With</dt><dd>Playwright, axe-core, a keyboard and hands-on checks</dd></div>
+        <div class="row"><dt>Time</dt><dd>A few hours per version, across 3 versions</dd></div>
+        <div class="row"><dt>Result</dt><dd>0 real violations in 56 scans, and 2 of 6 planted bugs that only a human caught</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="cs-problem">
+      <h2 id="cs-problem">The Problem</h2>
+      <p>I made an accessibility course for myself, rebuilt it for my team at work, then remade it as this crash course. My team was rebuilding our app with AI, and accessibility had been pushed aside for years. I asked that we build it in from the ground up, and to test it well, I had to learn it myself first.</p>
+      <p>Most of the web still fails: the 2026 WebAIM Million found accessibility failures on 95.9% of home pages, and the same six bugs have topped the list for seven years. A course about that has to pass its own test.</p>
+    </section>
+
+    <section aria-labelledby="cs-built">
+      <h2 id="cs-built">What I Built</h2>
+      <ul class="cs-list">
+        <li><b>A transit map of 7 stations:</b> from "why accessibility matters" to testing with Playwright, each with a short lesson and a station check quiz.</li>
+        <li><b>A time picker:</b> filters stations by effort (low, medium or high), so a tired brain can still pick a stop.</li>
+        <li><b>Hands-on demos:</b> a contrast checker, and Hear the Difference, which flips broken code to fixed and shows what a screen reader says.</li>
+        <li><b>A Bug Hunt:</b> a made-up store page, Nebula Keys, with 6 bugs planted on purpose, plus a bug report template to write them up.</li>
+        <li><b>Ask Sparks:</b> questions for an AI conductor. On this site it packs your question to paste into any Claude chat, since live answers only run inside Claude.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-calls">
+      <h2 id="cs-calls">My Decisions</h2>
+      <p>What I chose, and what I chose against.</p>
+      <ul class="cs-list">
+        <li><b>Motion stays calm:</b> with reduced motion on in your device settings, every animation starts paused, and every animated piece has its own Pause button.</li>
+        <li><b>The map is also a list:</b> keyboards and screen readers can switch the route to a plain list of the same 7 stations.</li>
+        <li><b>AI text is only ever text:</b> Sparks's answers go on the page with <code>textContent</code>, never as HTML, so an odd answer can't inject code or links.</li>
+        <li><b>Honest privacy wording:</b> "This page doesn't save your questions," not "nothing is saved," because questions do go to Claude.</li>
+        <li><b>Color is never the only signal:</b> I tested every view as a colorblind user, and the course teaches the same rule.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-tested">
+      <h2 id="cs-tested">How I Tested It</h2>
+      <ul class="cs-list">
+        <li><b>Automated:</b> 56 axe-core scans through Playwright, across 14 views, both themes, desktop and a 320px phone width, against WCAG 2.2 A and AA. Result: 0 real violations.</li>
+        <li><b>Keyboard:</b> 190 focus stops across 12 views. Every one showed a visible ring except the Bug Hunt's planted bug, and none hid under other content.</li>
+        <li><b>Hands-on:</b> 14 checks for what scanners can't judge, like reflow at 320px, extra text spacing, the Pause button and Windows high-contrast mode. All passed.</li>
+        <li><b>Color:</b> 45 text and background pairs per theme, checked by hand where text sits on gradients.</li>
+        <li><b>Facts:</b> every statistic and deadline checked against primary sources (WebAIM, W3C and the Justice Department's ADA rule).</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-broke">
+      <h2 id="cs-broke">What I Found and Fixed</h2>
+      <ul class="cs-list">
+        <li><b>The scanner missed 2 of my 6 planted bugs:</b> a removed focus ring, and an email field labeled only by its placeholder. axe accepts a placeholder as a name and can't see focus. Fix: the course now tells learners a scanner finds only 4 of the 6, which is why I still test by hand.</li>
+        <li><b>One fact went stale:</b> W3C published a newer WCAG 3.0 draft in September 2026. Fix: updated the timeline and its flashcard.</li>
+        <li><b>A chart left out the #2 bug:</b> missing alt text, on 53.1% of home pages. Fix: added the bar, so the chart matches its heading, "The six bugs."</li>
+        <li><b>A promise was too broad:</b> "Nothing you ask is saved" wasn't something the page could guarantee. Fix: reworded, and Ask Sparks now says it runs on the visitor's own Claude account.</li>
+        <li><b>The saved file had a page inside a page:</b> an empty outer document with no language wrapped the real one, so a screen reader could have read the course in the wrong language. My site's Quality Gate now checks every page for exactly one document with a language, and this version has the wrapper removed.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-result">
+      <h2 id="cs-result">The Result</h2>
+      <p>The course passes its own test: 0 real violations across 56 scans. It also teaches the lesson its scanner missed, so learners know a tool finds only 4 of the 6 bugs and the rest takes a human.</p>
+    </section>
+
+    <section aria-labelledby="cs-next">
+      <h2 id="cs-next">What I Learned and What's Next</h2>
+      <ul class="cs-list">
+        <li><b>What I learned:</b> When something doesn't make sense, move toward the question instead of away from it, and puzzle it out until you understand it well enough to teach it.</li>
+        <li><b>A real screen reader pass:</b> NVDA on Windows. No automated tool can stand in for it, and neither can my scripts.</li>
+        <li><b>Polish:</b> darker button borders (3:1), 44px tap targets on the last two small controls, and the chart rebuilt as a real list.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-work">
+      <h2 id="cs-work">See the Work</h2>
+      <ul class="cs-list">
+        <li><a href="index.html">Try the course</a></li>
+      </ul>
+      <p><a class="back" href="../../index.html#b-a11y"><span aria-hidden="true">↑</span> Back to stop 1 on the map</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>The Fine Print</h2>
+    <p>Words © 2026 EdgeCaseWrangler. Code on this site is MIT licensed; see the <a href="../../LICENSE.txt">License</a>.</p>
+    <p>Sources: <a href="https://webaim.org/projects/million/">The WebAIM Million</a> · <a href="https://www.w3.org/TR/wcag-3.0/">WCAG 3.0 Working Draft</a> · <a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG 2.2 Quick Reference</a></p>
+  </div>
+</footer>
+</body>
+</html>
