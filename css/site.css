@@ -96,7 +96,7 @@ mark.ph {
 }
 .draft-note { background: var(--deep); color: var(--deep-text); font-weight: 800; text-align: center; padding: .5rem 1rem; }
 .draft-note mark.ph { text-decoration: none; }
-.live-note { margin: 0; background: var(--deep); color: var(--deep-text); font-weight: 800; text-align: center; padding: .5rem 1rem; }
+.live-note { margin: 0; max-width: none; background: var(--deep); color: var(--deep-text); font-weight: 800; text-align: center; padding: .5rem 1rem; }
 
 /* ---------- Buttons: stickers with a hard shadow ---------- */
 .btn {
