@@ -1,8 +1,6 @@
 # EdgeCaseWrangler
 
-Stephanie's skills site: an illustrated treasure map of the builds she's made while learning QA, and the bugs each one taught her to find. Its look is the Glitterdeep Style, her own design system: bright colors with accessibility built in. The site explains it in its own section. It will live at edgecasewrangler.com on GitHub Pages.
-
-**Status:** private draft. Highlighted text on the page is a placeholder to fill in before launch.
+Stephanie's skills site: an illustrated treasure map of the builds she's made while learning AI, and the bugs each one taught her to find. Its look is the Glitterdeep Style, her own design system: bright colors with accessibility built in. The site explains it in its own section. It will live at edgecasewrangler.com on GitHub Pages.
 
 ## What's in Here
 
@@ -59,18 +57,6 @@ Each choice below has a reason, and a way it goes wrong if you skip it.
 ## License
 
 The code is MIT: anyone may learn from it and reuse it. The words, music, pictures, EdgeCaseWrangler name and the Glitterdeep Style are © 2026 EdgeCaseWrangler, all rights reserved. See `NOTICE.md`.
-
-## Before Launch
-
-- [ ] Fill every highlighted placeholder (the Quality Gate lists them)
-- [x] Get a clean Quality Gate run (client names: read by eye, or add the `PRIVATE_NAMES` secret)
-- [x] Run the Quality Gate automatically before every publish
-- [x] Add the Build and Bounce loop (0:38 to 0:51) as `audio/build-and-bounce.flac`, set `data-bpm` to 150, smooth the loop seam, and update the music credit
-- [ ] Team Device Shelf: decide who can add shared data before its demo link goes public
-- [ ] Shields Up: remove Google Fonts and personal details before linking it
-- [ ] Scan the whole history for secrets and personal details before going public
-- [x] Add `CNAME` with `edgecasewrangler.com`
-- [ ] Go public, then point the domain, turn on HTTPS and DNSSEC
 
 ## Sources
 
