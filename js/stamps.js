@@ -157,19 +157,29 @@
 
   // Clearing takes two presses, so one slip doesn't wipe a full book. A native confirm()
   // box would also work, but it freezes the page and can't be styled to be readable.
-  let armed = 0;
+  // The second press has no time limit: a 5-second window was too short for some
+  // screen reader and switch users (WCAG 2.2.1 Timing Adjustable). Closing the Stamp
+  // Book is the way to back out, and it puts the button back as it was.
+  let armed = false;
+  const disarm = () => {
+    if (!armed) return;
+    armed = false;
+    clearBtn.textContent = 'Clear My Stamps';
+    note.textContent = '';
+  };
   clearBtn.addEventListener('click', () => {
     if (!armed) {
+      armed = true;
       clearBtn.textContent = 'Press Again to Clear';
-      note.textContent = 'Press Clear again within 5 seconds to empty your Stamp Book.';
-      armed = setTimeout(() => { armed = 0; clearBtn.textContent = 'Clear My Stamps'; note.textContent = ''; }, 5000);
+      note.textContent = 'Press Clear again to empty your Stamp Book, or press Done to keep your stamps.';
       return;
     }
-    clearTimeout(armed); armed = 0;
+    armed = false;
     found = new Set(); save(); render();
     clearBtn.textContent = 'Clear My Stamps';
     note.textContent = 'Your Stamp Book is empty again. Happy hunting!';
   });
+  dlg.addEventListener('close', disarm);
 
   // ---------- The downloadable stamp picture ----------
   // Colors come from the live CSS variables, so a visitor using a colorblind palette or
