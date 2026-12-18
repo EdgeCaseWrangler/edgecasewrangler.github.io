@@ -16,13 +16,15 @@
 */
 {
   const KEY = 'ecw-stamps';
+  // The six stop stamps follow the map's order and gem colors (index.html, the .stops list),
+  // so "Visit stop 1" leads to the stop drawn as 1. Reorder both together.
   const STAMPS = [
-    { id: 'a11y', name: 'A11y Crash Course', secret: false, color: 'pink', glyph: '1', hint: 'Visit stop 1 on the map.' },
+    { id: 'glitterdeep', name: 'The Glitterdeep', secret: false, color: 'pink', glyph: '1', hint: 'Visit stop 1 on the map.' },
     { id: 'moonday', name: 'Moonday', secret: false, color: 'tang', glyph: '2', hint: 'Visit stop 2 on the map.' },
-    { id: 'shelf', name: 'Team Device Shelf', secret: false, color: 'sun', glyph: '3', hint: 'Visit stop 3 on the map.' },
-    { id: 'console', name: 'Sparkle QA Console', secret: false, color: 'mint', glyph: '4', hint: 'Visit stop 4 on the map.' },
-    { id: 'glitterdeep', name: 'The Glitterdeep', secret: false, color: 'sky', glyph: '5', hint: 'Visit stop 5 on the map.' },
-    { id: 'shields', name: 'Shields Up', secret: false, color: 'lilac', glyph: '6', hint: 'Visit stop 6 on the map.' },
+    { id: 'shields', name: 'Shields Up', secret: false, color: 'sun', glyph: '3', hint: 'Visit stop 3 on the map.' },
+    { id: 'shelf', name: 'Team Device Shelf', secret: false, color: 'mint', glyph: '4', hint: 'Visit stop 4 on the map.' },
+    { id: 'a11y', name: 'A11y Crash Course', secret: false, color: 'sky', glyph: '5', hint: 'Visit stop 5 on the map.' },
+    { id: 'console', name: 'Sparkle QA Console', secret: false, color: 'lilac', glyph: '6', hint: 'Visit stop 6 on the map.' },
     { id: 'dance', name: 'The Dance Floor', secret: false, color: 'rainbow', glyph: '♪', hint: 'Visit the bonus stop.' },
     { id: 'sparkle', name: 'Stray Sparkle', secret: true, color: 'sun', glyph: '✦', hint: "One sparkle on the map isn't like the others." },
     { id: 'comfort', name: 'Comfort Keeper', secret: true, color: 'mint', glyph: '☾', hint: 'Make this site comfy for you.' },
