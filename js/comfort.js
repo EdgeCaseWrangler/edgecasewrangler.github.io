@@ -47,8 +47,13 @@
     ['cvd', 'patterns', 'font', 'space'].forEach((k) => root.setAttribute('data-' + k, state[k]));
     if (state.rm === 'auto') root.removeAttribute('data-rm'); else root.setAttribute('data-rm', state.rm);
     root.style.setProperty('--scale', state.scale);
+    // The slider's raw value is 0.9 to 1.5, so screen readers said "1". aria-valuetext
+    // makes them say "100%", the same as the number shown beside the slider.
+    const pct = Math.round(state.scale * 100) + '%';
     const out = document.getElementById('scale-out');
-    if (out) out.textContent = Math.round(state.scale * 100) + '%';
+    if (out) out.textContent = pct;
+    const slider = document.getElementById('scale');
+    if (slider) slider.setAttribute('aria-valuetext', pct);
   };
 
   // Changing any setting earns the Comfort Keeper stamp. A custom event keeps this file
