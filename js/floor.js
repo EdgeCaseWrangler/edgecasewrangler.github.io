@@ -172,7 +172,12 @@
       }
     });
 
-    danceBtn.addEventListener('click', () => { dancing = !dancing; setState(); });
+    // The button's label changes too, but not every screen reader reads a new label on the
+    // button you're on, so the status line says what happened, like the sound button does.
+    danceBtn.addEventListener('click', () => {
+      dancing = !dancing; setState();
+      status.textContent = dancing ? 'Dancing again.' : 'Dancing paused.';
+    });
 
     sprite.addEventListener('click', () => {
       document.dispatchEvent(new CustomEvent('ecw:stamp', { detail: 'boop' }));
