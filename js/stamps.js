@@ -60,7 +60,8 @@
     total.textContent = n + ' of ' + STAMPS.length + ' found';
     dl.disabled = n === 0;
     if (n === 0) note.textContent = 'Find a stamp first, then your picture is ready to download.';
-    else if (note.textContent.startsWith('Find a stamp')) note.textContent = '';
+    // Clear an old note once it stops being true, such as "empty again" after a new find.
+    else if (/^(Find a stamp|Your Stamp Book is empty)/.test(note.textContent)) note.textContent = '';
     grid.replaceChildren(...STAMPS.map((s) => {
       const have = found.has(s.id);
       const li = document.createElement('li');
@@ -80,13 +81,29 @@
     }));
   };
 
-  const award = (id) => {
+  // Finds that land together (say, a click that earns a stop and a secret) are gathered for
+  // a moment and announced in one message. Writing two messages back to back makes screen
+  // readers skip the first, so a visitor would never hear about one of their stamps.
+  let fresh = [], extras = [], announceTimer = 0;
+  const announce = () => {
+    const n = found.size, names = fresh.map((s) => s.name);
+    const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+    const kind = fresh.every((s) => s.secret) ? 'Secret stamp' : 'Stamp';
+    const more = extras.join(' ');
+    fresh = []; extras = [];
+    say(kind + (names.length > 1 ? 's' : '') + ' found: ' + list + '. ' +
+      (n === STAMPS.length ? 'That\'s all 12, your Stamp Book is complete!' : n + ' of 12 in your Stamp Book.') +
+      (more ? ' ' + more : ''));
+  };
+  // extra: a line to read after the find, in the same message.
+  const award = (id, extra) => {
     const s = byId[id];
     if (!s || found.has(id)) return;
     found.add(id); save(); render();
-    const n = found.size;
-    say((s.secret ? 'Secret stamp found: ' : 'Stamp found: ') + s.name + '. ' +
-      (n === STAMPS.length ? 'That\'s all 12, your Stamp Book is complete!' : n + ' of 12 in your Stamp Book.'));
+    fresh.push(s);
+    if (extra) extras.push(extra);
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(announce, 150);
   };
   document.addEventListener('ecw:stamp', (e) => award(e.detail));
 
@@ -126,8 +143,8 @@
   if (sparkle) sparkle.addEventListener('click', () => award('sparkle'));
   const bug = $('planted-bug');
   if (bug) bug.addEventListener('click', () => {
-    award('bug');
-    if (found.has('bug')) say('Bug report filed: "reqeusts" should be "requests". Nice catch, it stays as a souvenir.');
+    const report = 'Bug report filed: "reqeusts" should be "requests". Nice catch, it stays as a souvenir.';
+    if (found.has('bug')) say(report); else award('bug', report);
   });
   const blueprint = $('blueprint');
   if (blueprint) blueprint.addEventListener('toggle', () => { if (blueprint.open) award('blueprint'); });
