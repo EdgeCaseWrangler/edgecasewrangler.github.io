@@ -16,13 +16,15 @@
 */
 {
   const KEY = 'ecw-stamps';
+  // The six stop stamps follow the map's order and gem colors (index.html, the .stops list),
+  // so "Visit stop 1" leads to the stop drawn as 1. Reorder both together.
   const STAMPS = [
-    { id: 'a11y', name: 'A11y Crash Course', secret: false, color: 'pink', glyph: '1', hint: 'Visit stop 1 on the map.' },
+    { id: 'glitterdeep', name: 'The Glitterdeep', secret: false, color: 'pink', glyph: '1', hint: 'Visit stop 1 on the map.' },
     { id: 'moonday', name: 'Moonday', secret: false, color: 'tang', glyph: '2', hint: 'Visit stop 2 on the map.' },
-    { id: 'shelf', name: 'Team Device Shelf', secret: false, color: 'sun', glyph: '3', hint: 'Visit stop 3 on the map.' },
-    { id: 'console', name: 'Sparkle QA Console', secret: false, color: 'mint', glyph: '4', hint: 'Visit stop 4 on the map.' },
-    { id: 'glitterdeep', name: 'The Glitterdeep', secret: false, color: 'sky', glyph: '5', hint: 'Visit stop 5 on the map.' },
-    { id: 'shields', name: 'Shields Up', secret: false, color: 'lilac', glyph: '6', hint: 'Visit stop 6 on the map.' },
+    { id: 'shields', name: 'Shields Up', secret: false, color: 'sun', glyph: '3', hint: 'Visit stop 3 on the map.' },
+    { id: 'shelf', name: 'Team Device Shelf', secret: false, color: 'mint', glyph: '4', hint: 'Visit stop 4 on the map.' },
+    { id: 'a11y', name: 'A11y Crash Course', secret: false, color: 'sky', glyph: '5', hint: 'Visit stop 5 on the map.' },
+    { id: 'console', name: 'Sparkle QA Console', secret: false, color: 'lilac', glyph: '6', hint: 'Visit stop 6 on the map.' },
     { id: 'dance', name: 'The Dance Floor', secret: false, color: 'rainbow', glyph: '♪', hint: 'Visit the bonus stop.' },
     { id: 'sparkle', name: 'Stray Sparkle', secret: true, color: 'sun', glyph: '✦', hint: "One sparkle on the map isn't like the others." },
     { id: 'comfort', name: 'Comfort Keeper', secret: true, color: 'mint', glyph: '☾', hint: 'Make this site comfy for you.' },
@@ -58,7 +60,8 @@
     total.textContent = n + ' of ' + STAMPS.length + ' found';
     dl.disabled = n === 0;
     if (n === 0) note.textContent = 'Find a stamp first, then your picture is ready to download.';
-    else if (note.textContent.startsWith('Find a stamp')) note.textContent = '';
+    // Clear an old note once it stops being true, such as "empty again" after a new find.
+    else if (/^(Find a stamp|Your Stamp Book is empty)/.test(note.textContent)) note.textContent = '';
     grid.replaceChildren(...STAMPS.map((s) => {
       const have = found.has(s.id);
       const li = document.createElement('li');
@@ -78,31 +81,61 @@
     }));
   };
 
-  const award = (id) => {
+  // Finds that land together (say, a click that earns a stop and a secret) are gathered for
+  // a moment and announced in one message. Writing two messages back to back makes screen
+  // readers skip the first, so a visitor would never hear about one of their stamps.
+  let fresh = [], extras = [], announceTimer = 0;
+  const announce = () => {
+    const n = found.size, names = fresh.map((s) => s.name);
+    const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+    const kind = fresh.every((s) => s.secret) ? 'Secret stamp' : 'Stamp';
+    const more = extras.join(' ');
+    fresh = []; extras = [];
+    say(kind + (names.length > 1 ? 's' : '') + ' found: ' + list + '. ' +
+      (n === STAMPS.length ? 'That\'s all 12, your Stamp Book is complete!' : n + ' of 12 in your Stamp Book.') +
+      (more ? ' ' + more : ''));
+  };
+  // extra: a line to read after the find, in the same message.
+  const award = (id, extra) => {
     const s = byId[id];
     if (!s || found.has(id)) return;
     found.add(id); save(); render();
-    const n = found.size;
-    say((s.secret ? 'Secret stamp found: ' : 'Stamp found: ') + s.name + '. ' +
-      (n === STAMPS.length ? 'That\'s all 12, your Stamp Book is complete!' : n + ' of 12 in your Stamp Book.'));
+    fresh.push(s);
+    if (extra) extras.push(extra);
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(announce, 150);
   };
   document.addEventListener('ecw:stamp', (e) => award(e.detail));
 
-  // Stop stamps: earned when a build card (or the dance floor) stays on screen for a
-  // moment. The short wait means scrolling past at speed doesn't count as a visit.
-  const visits = { 'b-a11y': 'a11y', 'b-moonday': 'moonday', 'b-shelf': 'shelf', 'b-console': 'console',
-    'b-glitterdeep': 'glitterdeep', 'b-shields': 'shields', 'dance-floor': 'dance' };
-  if ('IntersectionObserver' in window) {
-    const timers = new Map();
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      const id = visits[e.target.id];
-      if (e.isIntersecting && !timers.has(id)) timers.set(id, setTimeout(() => award(id), 1200));
-      if (!e.isIntersecting) { clearTimeout(timers.get(id)); timers.delete(id); }
-    }), { threshold: 0.35 });
-    Object.keys(visits).forEach((el) => { if ($(el)) io.observe($(el)); });
-  } else {
-    // Very old browsers: following a map link counts as the visit.
-    window.addEventListener('hashchange', () => award(visits[location.hash.slice(1)]));
+  // Stop stamps: earned by picking that stop on the map, or by using its card (a click
+  // or keyboard focus inside it). Each stamp is tied to one card, so it can't be earned
+  // by a different card that happens to be on screen.
+  // Why not "the card scrolled into view": the cards sit two or three to a row, so a jump
+  // to stop 1 also showed stop 2 and stamped it (bug QA-02 in the QA test run).
+  const visits = { 'b-glitterdeep': 'glitterdeep', 'b-moonday': 'moonday', 'b-shields': 'shields',
+    'b-shelf': 'shelf', 'b-a11y': 'a11y', 'b-console': 'console', 'dance-floor': 'dance' };
+  const fromHash = (hash) => visits[(hash || '').slice(1)];
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link && fromHash(link.getAttribute('href'))) award(fromHash(link.getAttribute('href')));
+  });
+  award(fromHash(location.hash));   // arriving from a link such as the case study's "Back to stop 5"
+  Object.keys(visits).forEach((cardId) => {
+    const card = $(cardId);
+    if (!card) return;
+    const visit = () => award(visits[cardId]);
+    card.addEventListener('click', visit);
+    card.addEventListener('focusin', visit);
+  });
+  // The Dance Floor is one wide stage with nothing beside it, so staying on screen for a
+  // moment still counts as a visit there. The short wait means scrolling past doesn't.
+  const floor = $('dance-floor');
+  if (floor && 'IntersectionObserver' in window) {
+    let timer = 0;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer) timer = setTimeout(() => award('dance'), 1200);
+      if (!e.isIntersecting) { clearTimeout(timer); timer = 0; }
+    }, { threshold: 0.35 }).observe(floor);
   }
 
   // The secrets.
@@ -110,8 +143,8 @@
   if (sparkle) sparkle.addEventListener('click', () => award('sparkle'));
   const bug = $('planted-bug');
   if (bug) bug.addEventListener('click', () => {
-    award('bug');
-    if (found.has('bug')) say('Bug report filed: "reqeusts" should be "requests". Nice catch, it stays as a souvenir.');
+    const report = 'Bug report filed: "reqeusts" should be "requests". Nice catch, it stays as a souvenir.';
+    if (found.has('bug')) say(report); else award('bug', report);
   });
   const blueprint = $('blueprint');
   if (blueprint) blueprint.addEventListener('toggle', () => { if (blueprint.open) award('blueprint'); });
@@ -124,19 +157,29 @@
 
   // Clearing takes two presses, so one slip doesn't wipe a full book. A native confirm()
   // box would also work, but it freezes the page and can't be styled to be readable.
-  let armed = 0;
+  // The second press has no time limit: a 5-second window was too short for some
+  // screen reader and switch users (WCAG 2.2.1 Timing Adjustable). Closing the Stamp
+  // Book is the way to back out, and it puts the button back as it was.
+  let armed = false;
+  const disarm = () => {
+    if (!armed) return;
+    armed = false;
+    clearBtn.textContent = 'Clear My Stamps';
+    note.textContent = '';
+  };
   clearBtn.addEventListener('click', () => {
     if (!armed) {
+      armed = true;
       clearBtn.textContent = 'Press Again to Clear';
-      note.textContent = 'Press Clear again within 5 seconds to empty your Stamp Book.';
-      armed = setTimeout(() => { armed = 0; clearBtn.textContent = 'Clear My Stamps'; note.textContent = ''; }, 5000);
+      note.textContent = 'Press Clear again to empty your Stamp Book, or press Done to keep your stamps.';
       return;
     }
-    clearTimeout(armed); armed = 0;
+    armed = false;
     found = new Set(); save(); render();
     clearBtn.textContent = 'Clear My Stamps';
     note.textContent = 'Your Stamp Book is empty again. Happy hunting!';
   });
+  dlg.addEventListener('close', disarm);
 
   // ---------- The downloadable stamp picture ----------
   // Colors come from the live CSS variables, so a visitor using a colorblind palette or

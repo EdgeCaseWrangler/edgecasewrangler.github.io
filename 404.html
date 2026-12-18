@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="day" data-font="playful" data-patterns="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found · EdgeCaseWrangler</title>
+<meta name="robots" content="noindex">
+<!-- GitHub Pages shows this page for any address that doesn't exist, at that address.
+     So every link here starts with "/", from the site's root. A link like "css/site.css"
+     would break on an address such as /builds/oops/page, and the page would lose its look. -->
+<link rel="stylesheet" href="/css/site.css">
+<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here. -->
+<script>
+  try {
+    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
+    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
+    if (s.scale) r.style.setProperty('--scale', s.scale);
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
+  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="rainbow" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="brand" href="/">EdgeCaseWrangler</a>
+</header>
+
+<main id="main" tabindex="-1" class="cs">
+  <div class="wrap">
+    <p class="kicker">Error 404</p>
+    <h1>This Trail Goes Nowhere</h1>
+    <p>There's no page at this address. It may have moved, or the link may have a typo in it. Broken links are my favorite kind of bug to find, so thanks for finding this one.</p>
+    <p><a class="btn go" href="/#map-title">Back to the Map</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>The Fine Print</h2>
+    <p>Words © 2026 EdgeCaseWrangler. Code on this site is MIT licensed; see the <a href="/LICENSE.txt">License</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
