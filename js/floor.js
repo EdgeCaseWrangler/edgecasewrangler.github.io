@@ -14,19 +14,25 @@
   - Browsers block sound that starts without a tap anyway, Web Audio included (MDN's
     autoplay guide), so the AudioContext is created in the click handler, not at load.
   - With sound off, the floor still dances to a steady tempo, so visitors browsing muted
-    still see the beat. With sound on, an AnalyserNode listens to the low notes (about
-    45 to 140 Hz) and bumps the floor on real bass hits.
+    still see the beat. With sound on, the floor follows the music's own clock
+    (ctx.currentTime): the loop is exactly 150 BPM, so every beat lands on a known time.
+    Turning sound off pauses that clock too, so the lights stay in step when it comes back.
+  - Why the clock and not a bass detector: the first version listened for bass hits with an
+    AnalyserNode. This loop's bass is so loud it maxes out the analyser's 0 to 255 scale, so
+    "25% louder than average" stopped being possible a few beats in. How far the bass
+    dipped between hits depended on the screen's frame rate, so it kept working on fast
+    desktop screens but froze on phones and iPads running at 60 frames a second.
   - The shake is a 6 pixel nudge on the stage only, never the text you're reading, and it
     stops completely for calm motion (the device setting or the Comfort Settings switch).
-  - Lights change at most 2.5 times a second, safely under WCAG 2.3.1's limit of 3 flashes
-    a second, which protects people with photosensitive seizure disorders.
+  - Lights change about 2.5 times a second (one per beat), safely under WCAG 2.3.1's limit
+    of 3 flashes a second, which protects people with photosensitive seizure disorders.
   - The Volume slider is a plain <input type="range">, so arrow keys, Home/End and screen
     readers work with no extra code. It works before sound is on too, so you can set it
     quiet first and never get a loud surprise. Your level is saved in your own browser.
   - Volume changes glide over a few hundredths of a second (setTargetAtTime). Jumping the
     level instantly can make a tiny click, called zipper noise, as you drag.
-  - The analyser listens BEFORE the volume knob, so turning the music down never makes the
-    gem dance less. Even at 0 it still dances to the real bass.
+  - The beat comes from the music's clock, not its loudness, so turning the music down never
+    makes the gem dance less. Even at 0 it still dances on the beat.
   - Anything that moves for more than 5 seconds needs a way to stop it (WCAG 2.2.2), so
     Pause Dancing is always there. The animation also sleeps when the stage is off screen
     or the tab is hidden, which saves batteries.
@@ -58,11 +64,10 @@
     let dancing = true, inView = false, soundOn = false;
     const volIn = $('volume'), volOut = $('volume-out'), VOL_KEY = 'ecw-volume';
     let gain = null;
-    let ctx = null, analyser = null, bins = null, avg = 0, last = 0, nextBeat = 0, raf = 0, lit = -1;
+    let ctx = null, startAt = 0, lastBeat = -1, nextBeat = 0, raf = 0, lit = -1;
 
-    // One bass hit: light the next tile, thump the world, squash the dancer.
-    const bump = (now) => {
-      last = now;
+    // One beat: light the next tile, thump the world, squash the dancer.
+    const bump = () => {
       lit = (lit + 1) % tiles.length;
       tiles.forEach((t, i) => t.classList.toggle('lit', i === lit));
       if (!motionOK() || !world.animate) return;
@@ -75,13 +80,13 @@
     const tick = (now) => {
       raf = 0;
       if (!(dancing && inView && motionOK() && !document.hidden)) return;
-      if (soundOn && analyser) {
-        analyser.getByteFrequencyData(bins);
-        const bass = (bins[1] + bins[2] + bins[3]) / 3;
-        avg = avg * 0.92 + bass * 0.08;              // a slow running average of the bass
-        if (bass > avg * 1.25 && bass > 140 && now - last > MIN_GAP) bump(now);
+      if (soundOn && ctx) {
+        // Which beat of the music are we on? The music's clock is the same on every device,
+        // whatever the screen's frame rate, so the lights can't drift or stall.
+        const beat = Math.floor((ctx.currentTime - startAt) * BPM / 60);
+        if (beat !== lastBeat) { lastBeat = beat; bump(); }
       } else if (now >= nextBeat) {
-        bump(now);
+        bump();
         nextBeat = now + Math.max(beatMs, MIN_GAP);
       }
       raf = requestAnimationFrame(tick);
@@ -140,12 +145,8 @@
         if (!AC) throw new Error('No Web Audio');
         if (!ctx) {
           ctx = new AC();                            // created on a tap, so the browser allows it
-          analyser = ctx.createAnalyser();
-          analyser.fftSize = 1024;
-          bins = new Uint8Array(analyser.frequencyBinCount);
           gain = ctx.createGain();
           gain.gain.value = level();
-          analyser.connect(gain);
           gain.connect(ctx.destination);
         }
         if (!buffer) {
@@ -159,8 +160,9 @@
           const loop = ctx.createBufferSource();
           loop.buffer = buffer;
           loop.loop = true;                          // sample-exact looping, no gap at the seam
-          loop.connect(analyser);
-          loop.start();
+          loop.connect(gain);
+          startAt = ctx.currentTime;                 // beat 0 of the loop starts now
+          loop.start(startAt);
         }
         if (ctx.state === 'suspended') await ctx.resume();
         setSound(true);
