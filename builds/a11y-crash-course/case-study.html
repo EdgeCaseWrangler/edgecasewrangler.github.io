@@ -29,6 +29,9 @@
       <li><a href="https://edgecasewrangler.github.io/team-a11y-crash-course/">Try the Course</a></li>
     </ul>
   </nav>
+  <div class="tools">
+    <button class="btn go" type="button" id="comfort-open" aria-haspopup="dialog">Comfort Settings</button>
+  </div>
 </header>
 
 <main id="main" tabindex="-1" class="cs">
@@ -137,5 +140,28 @@
     <p>Sources: <a href="https://webaim.org/projects/million/">The WebAIM Million</a> · <a href="https://www.w3.org/TR/wcag-3.0/">WCAG 3.0 Working Draft</a> · <a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG 2.2 Quick Reference</a></p>
   </div>
 </footer>
+
+<!-- The same Comfort Settings window as the homepage, so a visitor can change the look here too.
+     Keep it in step with the copy in index.html. -->
+<dialog id="comfort" aria-labelledby="comfort-title">
+  <div class="dlg-head"><h2 id="comfort-title">Comfort Settings</h2><button class="btn" type="button" id="comfort-close">Done</button></div>
+  <form class="dlg-body" id="comfort-form">
+    <p class="help">Saved in this browser only. Change anything, anytime.</p>
+    <fieldset><legend>Look</legend><div class="opts" data-key="skin"></div></fieldset>
+    <fieldset><legend>Colors for Color Vision</legend><div class="opts" data-key="cvd"></div>
+      <p class="help">Red-weak, green-weak and blue-yellow palettes swap the six gem colors for ones that stay easy to tell apart.</p></fieldset>
+    <fieldset><legend>Patterns on Colors</legend><div class="opts" data-key="patterns"></div></fieldset>
+    <fieldset><legend>Typeface</legend><div class="opts" data-key="font"></div>
+      <p class="help">Lexend and Atkinson Hyperlegible were designed for easier reading, including for dyslexia and low vision.</p></fieldset>
+    <fieldset><legend>Spacing</legend><div class="opts" data-key="space"></div></fieldset>
+    <fieldset><legend>Motion</legend><div class="opts" data-key="rm"></div></fieldset>
+    <fieldset><legend>Text Size</legend>
+      <div><label for="scale">Text size<span aria-hidden="true">:</span></label> <output id="scale-out" for="scale">100%</output></div>
+      <input type="range" id="scale" min="0.9" max="1.5" step="0.1" value="1"></fieldset>
+    <div><button class="btn" type="button" id="comfort-reset">Reset to Defaults</button></div>
+  </form>
+</dialog>
+
+<script src="../../js/comfort.js"></script>
 </body>
 </html>
