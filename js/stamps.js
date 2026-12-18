@@ -90,21 +90,35 @@
   };
   document.addEventListener('ecw:stamp', (e) => award(e.detail));
 
-  // Stop stamps: earned when a build card (or the dance floor) stays on screen for a
-  // moment. The short wait means scrolling past at speed doesn't count as a visit.
-  const visits = { 'b-a11y': 'a11y', 'b-moonday': 'moonday', 'b-shelf': 'shelf', 'b-console': 'console',
-    'b-glitterdeep': 'glitterdeep', 'b-shields': 'shields', 'dance-floor': 'dance' };
-  if ('IntersectionObserver' in window) {
-    const timers = new Map();
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      const id = visits[e.target.id];
-      if (e.isIntersecting && !timers.has(id)) timers.set(id, setTimeout(() => award(id), 1200));
-      if (!e.isIntersecting) { clearTimeout(timers.get(id)); timers.delete(id); }
-    }), { threshold: 0.35 });
-    Object.keys(visits).forEach((el) => { if ($(el)) io.observe($(el)); });
-  } else {
-    // Very old browsers: following a map link counts as the visit.
-    window.addEventListener('hashchange', () => award(visits[location.hash.slice(1)]));
+  // Stop stamps: earned by picking that stop on the map, or by using its card (a click
+  // or keyboard focus inside it). Each stamp is tied to one card, so it can't be earned
+  // by a different card that happens to be on screen.
+  // Why not "the card scrolled into view": the cards sit two or three to a row, so a jump
+  // to stop 1 also showed stop 2 and stamped it (bug QA-02 in the QA test run).
+  const visits = { 'b-glitterdeep': 'glitterdeep', 'b-moonday': 'moonday', 'b-shields': 'shields',
+    'b-shelf': 'shelf', 'b-a11y': 'a11y', 'b-console': 'console', 'dance-floor': 'dance' };
+  const fromHash = (hash) => visits[(hash || '').slice(1)];
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link && fromHash(link.getAttribute('href'))) award(fromHash(link.getAttribute('href')));
+  });
+  award(fromHash(location.hash));   // arriving from a link such as the case study's "Back to stop 5"
+  Object.keys(visits).forEach((cardId) => {
+    const card = $(cardId);
+    if (!card) return;
+    const visit = () => award(visits[cardId]);
+    card.addEventListener('click', visit);
+    card.addEventListener('focusin', visit);
+  });
+  // The Dance Floor is one wide stage with nothing beside it, so staying on screen for a
+  // moment still counts as a visit there. The short wait means scrolling past doesn't.
+  const floor = $('dance-floor');
+  if (floor && 'IntersectionObserver' in window) {
+    let timer = 0;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer) timer = setTimeout(() => award('dance'), 1200);
+      if (!e.isIntersecting) { clearTimeout(timer); timer = 0; }
+    }, { threshold: 0.35 }).observe(floor);
   }
 
   // The secrets.
