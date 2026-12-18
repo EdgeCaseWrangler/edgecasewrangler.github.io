@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="day" data-font="playful" data-patterns="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study: Shields Up · EdgeCaseWrangler</title>
+<meta name="description" content="How I built and tested Shields Up, a space-themed security lesson on cross-site scripting: a code-level test pass, 3 bugs found and fixed, and a lesson that follows its own advice.">
+<link rel="stylesheet" href="../../css/site.css">
+<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here. -->
+<script>
+  try {
+    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
+    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
+    if (s.scale) r.style.setProperty('--scale', s.scale);
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
+  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case study</a>
+<div class="rainbow" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="brand" href="../../index.html">EdgeCaseWrangler</a>
+  <nav aria-label="Case study">
+    <ul>
+      <li><a href="../../index.html#b-shields">Back to the Map</a></li>
+      <li><a href="https://edgecasewrangler.github.io/shields-up/">Try the Lesson</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" class="cs">
+  <div class="wrap">
+    <p class="kicker">Case study · stop 3 on the map</p>
+    <h1>Shields Up</h1>
+    <p class="lede">A security crash course set in a made-up world. Planet 1 teaches cross-site scripting in six steps: spot the weak spot, patch it, field test the fix, then write the bug report. Before I shared it, I tested it, found 3 bugs and fixed them.</p>
+    <ul class="chips" aria-label="Skills it proves"><li>Security basics</li><li>XSS</li><li>Bug reports</li><li>Keyboard testing</li><li>axe</li></ul>
+
+    <section class="glance" aria-labelledby="cs-glance">
+      <h2 id="cs-glance">At a Glance</h2>
+      <dl>
+        <div class="row"><dt>My Role</dt><dd>Everything: I planned, wrote, built and tested it, with Claude as my coding partner.</dd></div>
+        <div class="row"><dt>Built With</dt><dd>HTML, CSS and JavaScript, in one page</dd></div>
+        <div class="row"><dt>Tested With</dt><dd>axe-core 4.14.1, a scripted keyboard and focus pass, contrast math and my site's Quality Gate</dd></div>
+        <div class="row"><dt>Time</dt><dd>An afternoon</dd></div>
+        <div class="row"><dt>Result</dt><dd>3 bugs found and fixed, and every text color at 7:1 contrast or better</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="cs-problem">
+      <h2 id="cs-problem">The Problem</h2>
+      <p>I knew I'd need to learn more about cybersecurity eventually, so I just decided to start now.</p>
+    </section>
+
+    <section aria-labelledby="cs-built">
+      <h2 id="cs-built">What I Built</h2>
+      <p>I built myself a crash course in security best practices and gave it a space theme to make it a game, with one planet per topic.</p>
+      <p>Planet 1, Shields, has one big idea: if you didn't write it, don't trust it. A made-up app lets players share lighting profiles as files, and the lesson shows why a shared file can be dangerous.</p>
+      <ul class="cs-list">
+        <li><b>Flight school:</b> the same line of code shown as text, then followed as instructions, so you can see the difference.</li>
+        <li><b>Spot the untrusted cargo:</b> sort inputs into ones you control and ones a stranger could have written.</li>
+        <li><b>Find the weak spot:</b> five lines of real-looking code, each with a plain-English translation. Pick the line an attacker could use.</li>
+        <li><b>Patch the hull:</b> three teammates suggest fixes, and only one truly closes the hole.</li>
+        <li><b>Field test:</b> load a sample attack and import it with shields off, then on. Then check that a friendly name still works and the 32-character limit holds. Nothing on the page ever actually runs.</li>
+        <li><b>Report it:</b> the bug written up as a classic QA bug report, and a question about which field makes a developer drop everything.</li>
+        <li><b>Shield repairs:</b> a wrong answer turns into a repair to finish before the shield generator comes back online.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-calls">
+      <h2 id="cs-calls">My Decisions</h2>
+      <p>What I chose, and what I chose against.</p>
+      <ul class="cs-list">
+        <li><b>A made-up company keeps it safe to share:</b> every company and device name comes from a made-up world, so no real company, product or private detail ends up in a public lesson.</li>
+        <li><b>It follows its own advice:</b> it never uses <code>innerHTML</code>, the same safe habit it teaches.</li>
+        <li><b>Planet 1 stands on its own:</b> the map still shows five planets, but the progress bar fills when Planet 1 is done, so finishing it feels finished.</li>
+        <li><b>Nothing leaves the page:</b> the fonts are stored with the lesson, so opening it sends no requests anywhere, and it saves nothing about you.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-tested">
+      <h2 id="cs-tested">How I Tested It</h2>
+      <ul class="cs-list">
+        <li><b>Every path:</b> a script played all six steps and all four repairs, and checked for script errors, outside requests and stored data. It found none.</li>
+        <li><b>Keyboard and focus:</b> after every answer, the script checked where keyboard focus landed.</li>
+        <li><b>Automated:</b> axe-core 4.14.1 on every step.</li>
+        <li><b>Edge cases:</b> the field test with an empty name, only spaces, exactly 32 and 33 characters, mixed-case attacks, emoji, a <code>javascript:</code> link and a sneaky drawing.</li>
+        <li><b>Contrast:</b> every text color checked against every background it sits on.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-broke">
+      <h2 id="cs-broke">What I Found and Fixed</h2>
+      <ul class="cs-list">
+        <li><b>Keyboard focus got lost in 9 places:</b> a right answer switched off the button you'd just pressed, so focus jumped back to the top of the page. Fix: the button now locks in place instead, so focus stays put and extra clicks are ignored.</li>
+        <li><b>Emoji counted double:</b> a name of 17 hearts was turned away as 34 characters, because the limit counted pieces of characters, not characters. Fix: it now counts real characters, and the lesson's code shows the same fix.</li>
+        <li><b>The progress bar sat outside the page's landmarks:</b> axe flagged it, since screen reader users jump between landmarks. Fix: it's now its own labeled section, "Your progress."</li>
+        <li><b>Finishing looked unfinished:</b> the bar read 30 of 150 at the end, counting all five planets. Fix: it now fills at 30.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-result">
+      <h2 id="cs-result">The Result</h2>
+      <p>A lesson you can finish in one sitting that takes you from "what is HTML?" to explaining, spotting, fixing and reporting XSS. It passed its own test pass with no axe issues left, and it never does the unsafe thing it warns against.</p>
+    </section>
+
+    <section aria-labelledby="cs-next">
+      <h2 id="cs-next">What I Learned and What's Next</h2>
+      <ul class="cs-list">
+        <li><b>What I learned:</b> Security is a tester's job too. Spotting unsafe code is part of QA, not only a developer's worry.</li>
+        <li><b>A real browser pass:</b> 200% zoom, high-contrast mode and button sizes, checked on screen, not by script.</li>
+        <li><b>A real screen reader pass:</b> NVDA on Windows. No script can stand in for it.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-work">
+      <h2 id="cs-work">See the Work</h2>
+      <ul class="cs-list">
+        <li><a href="https://edgecasewrangler.github.io/shields-up/">Try the lesson</a></li>
+      </ul>
+      <p><a class="back" href="../../index.html#b-shields"><span aria-hidden="true">↑</span> Back to stop 3 on the map</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>The Fine Print</h2>
+    <p>Words © 2026 EdgeCaseWrangler. Code on this site is MIT licensed; see the <a href="../../LICENSE.txt">License</a>.</p>
+    <p>Sources: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">OWASP XSS Prevention Cheat Sheet</a></p>
+  </div>
+</footer>
+</body>
+</html>
