@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="day" data-font="playful" data-patterns="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study: Team Device Shelf · EdgeCaseWrangler</title>
+<meta name="description" content="How a QA tester spotted a gap across the product team and built the fix with Claude in an afternoon: a shared tracker for every test device, with a bootloader rescue walkthrough.">
+<link rel="stylesheet" href="../../css/site.css">
+<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here. -->
+<script>
+  try {
+    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
+    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
+    if (s.scale) r.style.setProperty('--scale', s.scale);
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
+  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case study</a>
+<div class="rainbow" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="brand" href="../../index.html">EdgeCaseWrangler</a>
+  <nav aria-label="Case study">
+    <ul>
+      <li><a href="../../index.html#b-shelf">Back to the Map</a></li>
+      <li><a href="https://edgecasewrangler.github.io/team-device-shelf/">Try the Demo</a></li>
+    </ul>
+  </nav>
+  <div class="tools">
+    <button class="btn go" type="button" id="comfort-open" aria-haspopup="dialog">Comfort Settings</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="cs">
+  <div class="wrap">
+    <p class="kicker">Case study · stop 4 on the map</p>
+    <h1>Team Device Shelf</h1>
+    <p class="lede">A shared shelf for every test device on the product team. I offered to make a simple tracker, spent an afternoon building with Claude, and came out with a full app.</p>
+    <ul class="chips" aria-label="Skills it proves"><li>Hardware QA</li><li>Localization</li><li>Recovery docs</li><li>Accessibility</li></ul>
+
+    <section class="glance" aria-labelledby="cs-glance">
+      <h2 id="cs-glance">At a Glance</h2>
+      <dl>
+        <div class="row"><dt>My Role</dt><dd>I spotted the gap, then designed, built and tested the app myself.</dd></div>
+        <div class="row"><dt>Built With</dt><dd>Claude, as a single-page web app</dd></div>
+        <div class="row"><dt>Tested With</dt><dd>Headless browser checks, axe accessibility scans and contrast checks</dd></div>
+        <div class="row"><dt>Time</dt><dd>One afternoon for the first working version, then three versions through Nov 29, 2026</dd></div>
+        <div class="row"><dt>Size</dt><dd>About 3,850 lines of code, with 111 made-up demo devices in the portfolio copy</dd></div>
+        <div class="row"><dt>Result</dt><dd>A half-hour demo that ran an hour and a half on questions</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="cs-problem">
+      <h2 id="cs-problem">The Problem</h2>
+      <p>My QA team already tracked its own test devices. We knew what we had, who had it and what shape it was in. That's part of the job when you test hardware.</p>
+      <p>Then the company got much smaller, and engineering was folded into the product team. Suddenly a lot more people shared the same pile of devices, and most of them had no system at all. Tracking wasn't required, so many people kept the list in their heads. That didn't go well.</p>
+      <p>Everyone had to guess or remember what everyone else had. We spent a lot of time tracking down what people should have, instead of what they actually had. I knew documenting it would help.</p>
+      <p>Here's one example. Every new report from the public had to be validated, and the person doing that had few devices himself. So he had to go asking around. On a remote team that worked at different times, that took real time.</p>
+      <p>A tester sees this kind of gap before anyone else does. We're the people who ask "where is it, who has it, and does it still work?" So I offered to make a tracker.</p>
+    </section>
+
+    <section aria-labelledby="cs-built">
+      <h2 id="cs-built">What I Built</h2>
+      <p>I planned to spend an afternoon on a simple list. I got excited and built a full app instead. The Team Device Shelf is one page that anyone on the team can open. I'm proudest of the detailed device tracking and the device walkthrough.</p>
+      <ul class="cs-list">
+        <li><b>Two status strips at the top:</b> one shows your own to-dos, and one shows the whole team's device health at a glance.</li>
+        <li><b>Search and filters:</b> find a device by name, type, owner or status in a few keystrokes.</li>
+        <li><b>Open the box:</b> click any device and its "box" opens, with its health, a what-works checklist and sticky notes from whoever touched it last.</li>
+        <li><b>A bootloader rescue walkthrough:</b> step-by-step help for bringing a stuck device back to life, right inside the device's box. It also has tools I'd always wanted, like a PID/VID lookup.</li>
+        <li><b>A recovery log:</b> a record of what went wrong with a device and what fixed it, so nobody solves the same problem twice.</li>
+        <li><b>Three languages:</b> English, Polish and Chinese, including the spoken announcements for screen reader users. Several teammates spoke Polish and Chinese as their native languages, and I wanted them to know I was thinking of them while I built it.</li>
+        <li><b>Light and dark themes:</b> both checked for contrast, with a skip link for keyboard users.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-calls">
+      <h2 id="cs-calls">My Decisions</h2>
+      <ul class="cs-list">
+        <li><b>I built it with Claude, and I stayed the tester:</b> Claude wrote code fast. My job was to know what "working" meant for real people on a busy team, and to keep checking until it did.</li>
+        <li><b>Accessibility came first, not last:</b> the page uses Atkinson Hyperlegible, a font made for easy reading. I chose colors by their contrast numbers. Our brand orange measured 1.99:1 behind white text, so it never sits behind white text anywhere in the app.</li>
+        <li><b>Calm layout, playful words:</b> a device tracker gets opened in a hurry. So the layout stays simple and predictable, and the fun lives in the wording, like opening a device's "box" and leaving it a sticky note.</li>
+        <li><b>Help where the trouble happens:</b> the rescue walkthrough lives inside each device's box. When a device is stuck, nobody has to go hunting for a separate doc.</li>
+        <li><b>Owners edit, everyone sees:</b> only a device's owner can edit it, so nobody accidentally overwrites someone else's entry. Everyone can still see what everybody has. Drawer spots stay private, because everybody's spots are different.</li>
+        <li><b>A safe copy for my portfolio:</b> the version I can show you uses made-up device names, placeholder owners and my own Glitterdeep colors. Nothing from the real company's devices, people or plans is in it.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-tested">
+      <h2 id="cs-tested">How I Tested It</h2>
+      <p>I did all of the testing myself.</p>
+      <p>For the portfolio copy, I ran the page in a headless browser, which is a browser with no screen that scripts can drive. I checked for script errors, ran an axe accessibility scan and checked color contrast in both themes.</p>
+    </section>
+
+    <section aria-labelledby="cs-broke">
+      <h2 id="cs-broke">What I Found and Fixed</h2>
+      <ul class="cs-list">
+        <li><b>The old brand was hiding in the corners:</b> my first portfolio copy still used the company's orange in 10 places. I made a fresh copy in my Glitterdeep theme on Nov 29.</li>
+        <li><b>Two languages were missing new words:</b> the new name and license line had no Polish or Chinese. I added them, plus spoken announcements that were English-only even in the original app.</li>
+        <li><b>My test browser couldn't open the page:</b> instead of giving up, I switched to headless testing. It found 0 script errors, and contrast passed.</li>
+        <li><b>One scan result wasn't a real bug:</b> axe flagged one item that also shows up in the original. Since the original has it too, it isn't something the new copy broke, so I logged it as a false positive.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cs-result">
+      <h2 id="cs-result">The Result</h2>
+      <p>I booked 30 minutes to demo the shelf to the product team. The questions kept coming, and I finally called a break at an hour and a half. Afterward, a developer asked to meet later so we could talk about it more. It was such a fun experience.</p>
+      <p>I later recorded a full 1 hour 40 minute walkthrough for the product team on Oct 16.</p>
+      <p>The shelf kept working after the demo. I didn't write the bootloader recovery doc, but I saved it from getting lost when our files moved. Then I got it approved for Customer Service, and it became their unbricking procedure. Leadership also adopted ideas from the shelf for product planning.</p>
+    </section>
+
+    <section aria-labelledby="cs-next">
+      <h2 id="cs-next">What I Learned and What's Next</h2>
+      <p>I wanted a tool that took my teammates' native languages into account. When I demoed it, one of the developers' first questions was about the limits of that choice. They asked what happens if someone's computer is already set to Polish or Chinese. I told them I hadn't considered that, and that it was a great question. It's exactly the kind of edge case I love to wrangle. It was a really fun exercise to get to do.</p>
+      <p>Next, I'm adding screenshots of the shelf in action to this page.</p>
+    </section>
+
+    <section aria-labelledby="cs-work">
+      <h2 id="cs-work">See the Work</h2>
+      <ul class="cs-list">
+        <li><a href="https://edgecasewrangler.github.io/team-device-shelf/">Try the demo</a></li>
+      </ul>
+      <p><a class="back" href="../../index.html#b-shelf"><span aria-hidden="true">↑</span> Back to stop 4 on the map</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>The Fine Print</h2>
+    <p>Words © 2026 EdgeCaseWrangler. Code on this site is MIT licensed; see the <a href="../../LICENSE.txt">License</a>.</p>
+    <p>Device names and owners in the demo are made up.</p>
+  </div>
+</footer>
+
+<!-- The same Comfort Settings window as the homepage, so a visitor can change the look here too.
+     Keep it in step with the copy in index.html. -->
+<dialog id="comfort" aria-labelledby="comfort-title">
+  <div class="dlg-head"><h2 id="comfort-title">Comfort Settings</h2><button class="btn" type="button" id="comfort-close">Done</button></div>
+  <form class="dlg-body" id="comfort-form">
+    <p class="help">Saved in this browser only. Change anything, anytime.</p>
+    <fieldset><legend>Look</legend><div class="opts" data-key="skin"></div></fieldset>
+    <fieldset><legend>Colors for Color Vision</legend><div class="opts" data-key="cvd"></div>
+      <p class="help">Red-weak, green-weak and blue-yellow palettes swap the six gem colors for ones that stay easy to tell apart.</p></fieldset>
+    <fieldset><legend>Patterns on Colors</legend><div class="opts" data-key="patterns"></div></fieldset>
+    <fieldset><legend>Typeface</legend><div class="opts" data-key="font"></div>
+      <p class="help">Lexend and Atkinson Hyperlegible were designed for easier reading, including for dyslexia and low vision.</p></fieldset>
+    <fieldset><legend>Spacing</legend><div class="opts" data-key="space"></div></fieldset>
+    <fieldset><legend>Motion</legend><div class="opts" data-key="rm"></div></fieldset>
+    <fieldset><legend>Text Size</legend>
+      <div><label for="scale">Text size<span aria-hidden="true">:</span></label> <output id="scale-out" for="scale">100%</output></div>
+      <input type="range" id="scale" min="0.9" max="1.5" step="0.1" value="1"></fieldset>
+    <div><button class="btn" type="button" id="comfort-reset">Reset to Defaults</button></div>
+  </form>
+</dialog>
+
+<script src="../../js/comfort.js"></script>
+</body>
+</html>
