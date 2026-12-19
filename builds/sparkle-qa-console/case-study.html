@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="day" data-font="playful" data-patterns="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study: Sparkle QA Console · EdgeCaseWrangler</title>
+<meta name="description" content="How I built my Sparkle QA Console, a gamified QA dashboard that put my testing day on one screen, and how I made a safe demo copy with invented data.">
+<link rel="stylesheet" href="../../css/site.css">
+<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here. -->
+<script>
+  try {
+    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
+    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
+    if (s.scale) r.style.setProperty('--scale', s.scale);
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
+  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case study</a>
+<div class="rainbow" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="brand" href="../../index.html">EdgeCaseWrangler</a>
+  <nav aria-label="Case study">
+    <ul>
+      <li><a href="../../index.html#b-console">Back to the Map</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" class="cs">
+  <div class="wrap">
+    <p class="kicker">Case study · stop 6 on the map</p>
+    <h1>Sparkle QA Console</h1>
+    <p class="lede">My personal QA dashboard. It puts my testing day on one screen: what changed since I last looked, the cards waiting at my testing gate and the fixes that need a recheck. A cat familiar, achievements and streaks turn it into a game.</p>
+    <ul class="chips" aria-label="Skills it proves"><li>Test data privacy</li><li>Dashboards</li><li>Release tracking</li><li>Gamification</li><li>Accessibility</li></ul>
+
+    <section class="glance" aria-labelledby="cs-glance">
+      <h2 id="cs-glance">At a Glance</h2>
+      <dl>
+        <div class="row"><dt>My Role</dt><dd>Designer, builder and tester</dd></div>
+        <div class="row"><dt>Built With</dt><dd>HTML, CSS and JavaScript in one file, made with Claude</dd></div>
+        <div class="row"><dt>Tested With</dt><dd>My own use at work, plus demo checks for load errors, sample data and real names</dd></div>
+        <div class="row"><dt>Time</dt><dd>A few months</dd></div>
+        <div class="row"><dt>Result</dt><dd>One dashboard for my QA day, now a shareable demo with two layouts</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="cs-problem">
+      <h2 id="cs-problem">The Problem</h2>
+      <p>I always wished for one dashboard with all my important info in one place. My calendar, task board and chat lived in separate apps, and questions people asked me were easy to miss. I also wanted my mornings to feel like a game, with streaks to keep me going. So the Console was the first thing I built at work. This demo is my latest version, with features I'm still excited to keep growing.</p>
+    </section>
+
+    <section aria-labelledby="cs-built">
+      <h2 id="cs-built">What I Built</h2>
+      <p>The Console puts my QA day on one screen. It shows what changed since I last looked, the cards waiting at my testing gate, and the fixes that need a recheck on the next release candidate. It also keeps my own to-do list, a bank of my hours, a device rotation, a lost-and-found for wireless dongles, and a Bug Forge that helps me write clean bug reports. A cat familiar, achievements and the Build Crystal turn the work into a game. This demo also brings back my earlier Daily Command Center layout as a Classic switch in Settings.</p>
+    </section>
+
+    <section aria-labelledby="cs-calls">
+      <h2 id="cs-calls">My Decisions</h2>
+      <p>I kept the Console's own look as the default and made every extra optional. A new Settings panel holds Calm mode, a Glitterdeep skin I added just for fun, and a Classic switch that brings back my earlier Daily Command Center layout. To keep work details private, I swapped in an invented company called Lantern, with made-up products and version numbers, and kept app names general. I chose an All Rights Reserved license, so people can look and learn but not copy it.</p>
+    </section>
+
+    <section aria-labelledby="cs-tested">
+      <h2 id="cs-tested">How I Tested It</h2>
+      <p>I used it a few days a week when I didn't have other priorities, sort of like my own personal work backlog to pull from. I tested each change when I made it. For this demo version, I checked that it loads with no errors, that its sample data holds together, and that no real names or work details are left in it.</p>
+    </section>
+
+    <section aria-labelledby="cs-broke">
+      <h2 id="cs-broke">What I Found and Fixed</h2>
+      <p>Getting the demo ready to share was its own round of testing. I found seven real work details still in my copy and swapped each one for an invented one. The version numbers and update titles also followed real product naming, so I gave Lantern its own made-up versions and new titles. And I missed the layout of my earlier Daily Command Center, so I brought it back as a switch.</p>
+    </section>
+
+    <section aria-labelledby="cs-result">
+      <h2 id="cs-result">The Result</h2>
+      <p>At work, the Console gave me one place to start my day and became my own personal backlog to pull from when I didn't have other priorities. This demo version runs right in the browser with invented sample data and no real names, and you can switch between the Console and my Classic layout in Settings.</p>
+    </section>
+
+    <section aria-labelledby="cs-next">
+      <h2 id="cs-next">What I Learned and What's Next</h2>
+      <p>Building the Console taught me that small daily pain points are worth building a fix for. Switching between apps is too much context switching on my worst days and slows me down. Having everything on one dashboard keeps me focused on exactly what I want to be doing and takes me straight there. Game touches like streaks and rewards help me keep showing up for the work. Next, I want to keep growing the Console with new features, because it's still a project I'm excited about.</p>
+    </section>
+
+    <section aria-labelledby="cs-work">
+      <h2 id="cs-work">See the Work</h2>
+      <ul class="cs-list">
+        <li><a href="../../index.html#b-console">Take the screenshot tour on the map</a></li>
+      </ul>
+      <p><a class="back" href="../../index.html#b-console"><span aria-hidden="true">↑</span> Back to stop 6 on the map</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>The Fine Print</h2>
+    <p>Words © 2026 EdgeCaseWrangler. Code on this site is MIT licensed; see the <a href="../../LICENSE.txt">License</a>. The Sparkle QA Console demo itself is all rights reserved.</p>
+    <p>Every company, product, teammate and version name in the demo is invented.</p>
+  </div>
+</footer>
+</body>
+</html>
