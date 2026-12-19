@@ -169,7 +169,8 @@
               <p class="pitch">A security crash course set in a made-up world. Planet 1 of 5 teaches cross-site scripting, with a field test and a bug report step.</p>
               <ul class="chips"><li>Security basics</li><li>XSS</li><li>Bug reports</li></ul>
               <div class="card-actions">
-                <p class="soon">Demo Coming Soon</p>
+                <button class="btn go js-only" type="button" data-tour="shields" aria-label="See It in Action: Shields Up" hidden><span aria-hidden="true">▶</span> See It in Action</button>
+                <a class="btn go no-js" href="https://edgecasewrangler.github.io/shields-up/" aria-label="See It in Action: Shields Up"><span aria-hidden="true">▶</span> See It in Action</a>
                 <button class="btn flip-btn js-only" type="button" aria-controls="b-shields-back" aria-expanded="false" hidden><span aria-hidden="true">↻</span> Flip for the Case Study</button>
               </div>
             </div>
@@ -463,6 +464,24 @@
     <div class="shot"><img src="img/tour/shelf-share.webp" width="714" height="630" alt="A shelf feedback report: the bootloader rescue walkthrough only lets you pick one upgrade that worked. The answer below says it's likely fixable, explains why, and lists the pros and costs of fixing it." loading="lazy"></div>
     <h3>Share What You Find</h3>
     <p>Teammates report anything broken or confusing on the shelf, and each report gets a written answer: can it be fixed, and what would fixing it cost?</p>
+  </section>
+</template>
+
+<template id="tour-shields" data-name="Shields Up" data-demo="https://edgecasewrangler.github.io/shields-up/">
+  <section class="tour-step" data-title="Find the Weak Spot">
+    <div class="shot"><img src="img/tour/shields-weak-spot.webp" width="750" height="610" alt="Five numbered lines of code that import a shared profile, each with a plain-English translation under it. Line 3, profileNameEl.innerHTML = data.name, is picked, and a note says innerHTML follows any instructions inside data.name, which came straight from a stranger's file." loading="lazy"></div>
+    <h3>Find the Weak Spot</h3>
+    <p>Read real code one line at a time, with a plain-English translation under each line, and pick the line that trusts a stranger's file.</p>
+  </section>
+  <section class="tour-step" data-title="Run a Field Test">
+    <div class="shot"><img src="img/tour/shields-field-test.webp" width="750" height="610" alt="The field test: the sample attack, an image tag with onerror=alert(1), sits in the profile name box with Shields on unticked. The Zoomie training mouse shows a warning that the name was followed as instructions, under a simulated breach note." loading="lazy"></div>
+    <h3>Run a Field Test</h3>
+    <p>Load a sample attack and import it with shields off, then on. You watch the bug happen, then watch the fix hold.</p>
+  </section>
+  <section class="tour-step" data-title="Report It">
+    <div class="shot"><img src="img/tour/shields-bug-report.webp" width="750" height="610" alt="A bug report for the made-up Lumen app, with app version, OS, device, a description of the XSS bug, three steps to reproduce it, the actual result and the expected result." loading="lazy"></div>
+    <h3>Report It</h3>
+    <p>Write it up as a QA bug report, with the steps, the actual result and the expected result a developer needs.</p>
   </section>
 </template>
 
