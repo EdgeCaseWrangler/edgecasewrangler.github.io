@@ -75,3 +75,4 @@ The code is MIT: anyone may learn from it and reuse it. The words, music, pictur
 - GitHub Docs, custom domains for GitHub Pages: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site
 - GitHub Docs, publishing with a custom GitHub Actions workflow: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 - GitHub Docs, security hardening for GitHub Actions (pin actions to a full commit SHA): https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+- GitHub Docs, about pull request reviews: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
