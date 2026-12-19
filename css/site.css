@@ -400,6 +400,9 @@ dialog.tour.wide { width: min(76rem, calc(100vw - 2rem)); }
 .tour-step h3 { font-size: 1.3rem; }
 .shot { min-height: 12rem; display: grid; place-items: center; text-align: center; padding: 1rem; background: var(--surface); border: 3px solid var(--line); border-radius: 1rem .4rem 1rem .4rem; }
 .shot img { display: block; width: 100%; height: auto; border-radius: .6rem; }
+/* Screenshots inside a case study: no default figure margin, and a caption under the picture. */
+.cs figure.shot { margin: 0; gap: .6rem; }
+.cs figure.shot figcaption { font-size: .95rem; }
 .tour-count { font-weight: 800; color: var(--soft); }
 .tour-steps, .tour-demo { display: grid; gap: 1rem; }
 .tour-steps[hidden], .tour-demo[hidden] { display: none; }
