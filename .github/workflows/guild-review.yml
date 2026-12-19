@@ -101,8 +101,14 @@ jobs:
         id: review
         if: steps.keys.outputs.ready == 'true'
         uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        env:
+          # Make the review wait for every reviewer. Without this, the reviewers start in the
+          # background and the run ends before any of them reports back, so nothing gets posted.
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Settings live in the kit, so a later fix there reaches every project without a new pull request.
+          settings: ${{ runner.temp }}/guild-kit/templates/review-settings.json
           claude_args: |
             --plugin-dir ${{ runner.temp }}/guild-kit/plugins/guild-kit
             --allowedTools "Agent,Task,Read,Grep,Glob,Bash(git diff:*),Bash(node ${{ runner.temp }}/guild-kit/plugins/guild-kit/scripts/:*),Bash(node \"${{ runner.temp }}/guild-kit/plugins/guild-kit/scripts/:*),Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),mcp__github_inline_comment__create_inline_comment"
@@ -112,7 +118,7 @@ jobs:
             The pull request's files are the ones `git diff --name-only HEAD^1` lists. GUILD_BASE is already set, so every Guild script looks at exactly these files.
 
             1. Look at the file list first. Lark, the copy reviewer, joins when the pull request changes words people read: pages and components (.html, .md, .mdx, .txt, .jsx, .tsx, .vue, .svelte, .astro), README and docs, or button, label and error text inside scripts. Lark skips changes that are only config, tests, workflows, lockfiles, images or styles.
-            2. Start the reviewers as subagents, all at the same time: guild-kit:thorne, guild-kit:wren, guild-kit:lumen and guild-kit:atlas, plus guild-kit:lark when step 1 says Lark joins. Tell each one that this is a pull request review on GitHub, that nothing may be edited, and to find the changed files with `git diff --name-only HEAD^1` and the changes with `git diff HEAD^1`. Tell Lark the owner turned Lark on for pull request reviews, so this is a requested review. If the GUILD_BUILD_DIR environment variable is not empty, tell Wren and Lumen the app is already built into that folder and to test the built pages there with --root. Don't start Opal: Opal only works when the owner asks.
+            2. Start the reviewers as subagents, all at the same time: guild-kit:thorne, guild-kit:wren, guild-kit:lumen and guild-kit:atlas, plus guild-kit:lark when step 1 says Lark joins. Tell each one that this is a pull request review on GitHub, that nothing may be edited, and to find the changed files with `git diff --name-only HEAD^1` and the changes with `git diff HEAD^1`. Tell Lark the owner turned Lark on for pull request reviews, so this is a requested review. Wait for every reviewer's full report before you go on: never end your turn while a reviewer is still working. If the GUILD_BUILD_DIR environment variable is not empty, tell Wren and Lumen the app is already built into that folder and to test the built pages there with --root. Don't start Opal: Opal only works when the owner asks.
             3. Thorne, Wren, Lumen and Atlas each end with a line like "THORNE VERDICT: PASS" or "THORNE VERDICT: FAIL". Thorne's FAIL blocks the merge. A FAIL from Wren, Lumen or Atlas is a heads-up, not a block. Lark ends with "LARK'S TAKE: READY" or "LARK'S TAKE: ANOTHER PASS", which is advice and never a block.
             4. For each must-fix problem, you may add an inline comment on the exact line.
             5. Post one summary comment with: gh pr comment ${{ github.event.pull_request.number }} --edit-last --create-if-none --body "<the comment>"
