@@ -239,7 +239,8 @@
               <p class="pitch">My personal QA dashboard: sprint board, bug form, retests, achievements, an hour bank and release role points.</p>
               <ul class="chips"><li>Test data privacy</li><li>Dashboards</li><li>Release tracking</li></ul>
               <div class="card-actions">
-                <p class="soon">Demo Coming Soon</p>
+                <button class="btn go js-only" type="button" data-tour="console" aria-label="See It in Action: Sparkle QA Console" hidden><span aria-hidden="true">▶</span> See It in Action</button>
+                <a class="btn go no-js" href="https://edgecasewrangler.github.io/sparkle-qa-console-demo/" aria-label="See It in Action: Sparkle QA Console"><span aria-hidden="true">▶</span> See It in Action</a>
                 <button class="btn flip-btn js-only" type="button" aria-controls="b-console-back" aria-expanded="false" hidden><span aria-hidden="true">↻</span> Flip for the Case Study</button>
               </div>
             </div>
@@ -462,6 +463,29 @@
     <div class="shot"><img src="img/tour/shelf-share.webp" width="714" height="630" alt="A shelf feedback report: the bootloader rescue walkthrough only lets you pick one upgrade that worked. The answer below says it's likely fixable, explains why, and lists the pros and costs of fixing it." loading="lazy"></div>
     <h3>Share What You Find</h3>
     <p>Teammates report anything broken or confusing on the shelf, and each report gets a written answer: can it be fixed, and what would fixing it cost?</p>
+  </section>
+</template>
+
+<template id="tour-console" data-name="Sparkle QA Console" data-demo="https://edgecasewrangler.github.io/sparkle-qa-console-demo/">
+  <section class="tour-step" data-title="What Changed">
+    <div class="shot"><img src="img/tour/console-what-changed.webp" width="750" height="575" alt="The Since You Were Last Here panel: a list of cards that moved, like Pack every profile into one shareable bundle, now in Ready to Test, plus chat messages from teammates such as Devon posting the Lantern 26.4 RC installer." loading="lazy"></div>
+    <h3>What Changed</h3>
+    <p>Start the day with everything that moved since your last visit: cards that changed lanes and messages from the team, all in one list.</p>
+  </section>
+  <section class="tour-step" data-title="The Testing Gate">
+    <div class="shot"><img src="img/tour/console-testing-gate.webp" width="750" height="363" alt="The Ready to Test panel, marked 3 waiting: cards grouped by device, two under Lantern and one under Quill, each with its priority, days idle, developer and test build, like P0, 0 days idle, Dev Devon, 26.4-b3." loading="lazy"></div>
+    <h3>The Testing Gate</h3>
+    <p>Every card waiting on QA, grouped by device so one bench setup clears a whole group.</p>
+  </section>
+  <section class="tour-step" data-title="Retest Radar">
+    <div class="shot"><img src="img/tour/console-retest-radar.webp" width="750" height="715" alt="The Retest Radar for the Lantern 26.4 release candidate, 17 cards in scope: a colored bar splits them into done, needing a recheck, rechecked, in testing and still with devs, above a checklist of fixes grouped by device, two already ticked." loading="lazy"></div>
+    <h3>Retest Radar</h3>
+    <p>When a release candidate lands, tick off each fix as you recheck it, so nothing slips into the release untested.</p>
+  </section>
+  <section class="tour-step" data-title="Bug Report Builder">
+    <div class="shot"><img src="img/tour/console-bug-forge.webp" width="750" height="650" alt="The Bug Forge: messy notes at the top, then fields for version, operating system, device, summary, steps, actual and expected result. The preview on the right shows the finished report and says it's complete." loading="lazy"></div>
+    <h3>Bug Report Builder</h3>
+    <p>Type your messy notes first, then fill the fields. The preview builds a clean report and lists anything a developer would still need.</p>
   </section>
 </template>
 
