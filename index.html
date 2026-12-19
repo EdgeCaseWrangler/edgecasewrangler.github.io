@@ -48,6 +48,7 @@
       <li><a href="#links-title">Find Me</a></li>
       <li><a href="#map-title">The Map</a></li>
       <li><a href="#builds-title">Builds</a></li>
+      <li><a href="#workshop-title">Workshop</a></li>
       <li><a href="#dance-title">Dance Floor</a></li>
       <li><a href="#style-title">The Style</a></li>
       <li><a href="#path-title">Learning Path</a></li>
@@ -254,6 +255,37 @@
               </dl>
               <a class="btn" href="builds/sparkle-qa-console/case-study.html">Read the Full Case Study <span aria-hidden="true">→</span></a>
               <button class="btn flip-btn js-only" type="button" aria-controls="b-console-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
+            </div>
+          <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
+        </article></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="workshop" aria-labelledby="workshop-title">
+    <div class="wrap">
+      <h2 id="workshop-title">In the Workshop</h2>
+      <p class="lede">Builds still on the workbench. They aren't on the map yet, and their demos aren't public.</p>
+      <ol class="builds workshop">
+        <li><article class="build c-mint" id="b-shapeshift-v2">
+          <header><span class="gem" aria-hidden="true">✦</span><h3>Shapeshift V2</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-12">Dec 2026</time></p></header>
+          <div class="body">
+            <div class="face side-front" id="b-shapeshift-v2-front">
+              <p class="pitch">A privacy scrub for testers' screenshots. Drop one in, and it reads the text right on your device, then suggests black boxes over emails, phone numbers, card numbers, API keys and secrets in links. You check every box before you save a clean copy, and nothing is uploaded.</p>
+              <ul class="chips"><li>Privacy</li><li>On-device text reading</li><li>Accessible review</li></ul>
+              <div class="card-actions">
+                <p class="soon">Demo Coming Soon</p>
+                <button class="btn flip-btn js-only" type="button" aria-controls="b-shapeshift-v2-back" aria-expanded="false" hidden><span aria-hidden="true">↻</span> Flip for the Case Study</button>
+              </div>
+            </div>
+            <div class="face side-back" id="b-shapeshift-v2-back" role="group" aria-label="Shapeshift V2: case study notes" tabindex="-1">
+              <dl>
+              <div class="row"><dt>The Problem</dt><dd>Bug reports need screenshots, and screenshots catch things that should never leave a test account, like emails, card numbers and keys.</dd></div>
+              <div class="row"><dt>My Approach</dt><dd>I turned my own HEIC converter, Shapeshift, into a tool for testers. The text reader runs in the browser, so screenshots never leave the device. Every suggested box shows up in a list a screen reader can use, and it can be switched off or moved with the arrow keys. Covers are solid black, never blur, because blurred text can sometimes be sharpened back.</dd></div>
+              <div class="row"><dt>What I Found</dt><dd>Small screenshot text reads badly. Reading the picture at twice its size caught every planted detail in my test screenshot.</dd></div>
+              <div class="row"><dt>Where It Stands</dt><dd>The first feature is built and merged, with 53 automated checks passing. Repro steps and a bug report export come next.</dd></div>
+              </dl>
+              <button class="btn flip-btn js-only" type="button" aria-controls="b-shapeshift-v2-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
             </div>
           <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
