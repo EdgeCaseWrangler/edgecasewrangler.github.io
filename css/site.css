@@ -206,6 +206,15 @@ dialog::backdrop { background: rgba(26, 7, 48, .72); }
 .dlg-head { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.3rem; border-bottom: 3px solid var(--line); }
 .dlg-head h2 { font-size: 1.4rem; }
 .dlg-body { padding: 1.2rem 1.3rem 1.5rem; display: grid; gap: 1.1rem; }
+/* Round corners, every pop-up: the dialog is the rounded box and trims what's inside it
+   (overflow: hidden), and only .dlg-body scrolls. When one element is both the rounded box
+   AND the thing that scrolls, browsers can paint its scroll strip square over the curved
+   corners, so the white inside looks square while the outline is round. Splitting the two
+   jobs between two elements fixes every pop-up that uses .dlg-head and .dlg-body at once.
+   [open] matters: a closed dialog has to keep the browser's display: none. */
+dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+.dlg-head { flex: none; }
+.dlg-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 fieldset { border: 3px solid var(--line); border-radius: 1.1rem; padding: .8rem 1rem 1rem; margin: 0; display: grid; gap: .6rem; }
 legend { font-weight: 900; padding: 0 .4rem; }
 .opts { display: flex; flex-wrap: wrap; gap: .5rem; }
