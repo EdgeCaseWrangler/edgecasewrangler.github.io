@@ -328,9 +328,11 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .treasure h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
 .treasure > p { font-weight: 700; }
 .addr { overflow-wrap: anywhere; user-select: all; }
-/* The music controls: a bar along the bottom of the panel. */
-.deck { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; align-items: center; padding-top: 1.4rem; border-top: 3px dashed var(--line); }
-.deck > p:not(.sound-cue) { flex-basis: 100%; }
+/* The music controls: a bar along the bottom of the panel. The "This stop has music" line gets a row
+   to itself, because its words get shorter when sound turns on. Sharing a row, that change slid the
+   buttons out from under the pointer that had just pressed one. */
+.deck { grid-column: 1 / -1; position: relative; display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; align-items: center; padding-top: 1.4rem; border-top: 3px dashed var(--line); }
+.deck > p { flex-basis: 100%; max-width: none; }
 /* An empty status line steps out of the row so it leaves no gap. It isn't display: none, because
    some screen readers skip a live region that only appears at the moment it changes. */
 #floor-status:empty { position: absolute; }
@@ -349,8 +351,8 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .credit { font-weight: 700; }
 /* Volume slider: a native range input, so keyboard and screen readers just work.
    accent-color tints the browser's own control; the 2rem height keeps the target big. */
-.volume { flex: 1 1 14rem; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; font-weight: 700; }
-.volume input { flex: 1 1 10rem; max-width: 16rem; height: 2rem; accent-color: var(--pink); cursor: pointer; }
+.volume { flex: 0 1 26rem; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; font-weight: 700; }
+.volume input { flex: 1 1 6rem; max-width: 16rem; height: 2rem; accent-color: var(--pink); cursor: pointer; }
 .volume output { min-width: 3.5ch; font-variant-numeric: tabular-nums; }
 
 /* ---------- Secrets in the footer ---------- */
