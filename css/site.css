@@ -236,8 +236,9 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 
 /* ---------- Bonus stop 7: a third row under the snake, outside the dotted trail ---------- */
 .stops { grid-template-rows: repeat(2, minmax(10.5rem, auto)) auto; }
-.trail { inset: 0 0 auto 0; height: 26rem; } /* The drawing is 473 tall, stretched to fit 26rem, and its path ends at the X. */
+.trail { inset: 0 0 auto 0; height: 26rem; } /* The drawing is 473 tall, stretched to fit 26rem, and its path ends at the Dance Floor. */
 .stops li.bonus { grid-column: 1 / -1; grid-row: 3; padding-top: .4rem; }
+.bonus-gem svg { width: 1.9rem; height: 1.9rem; }
 .bonus-gem { background: linear-gradient(135deg, var(--pink), var(--sun), var(--mint), var(--sky), var(--lilac)); }
 /* The stray sparkle is a secret button. It is 28px wide, above the 24px minimum target
    size in WCAG 2.5.8, even though the star drawn inside it is smaller. */
