@@ -1,5 +1,5 @@
 /*
-  The Dance Floor, bonus stop 7.
+  The Dance Floor, the X at the end of the map.
 
   Why it's written this way:
   - Sound never starts by itself (WCAG 1.4.2, Audio Control). The music file is only
