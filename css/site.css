@@ -236,7 +236,7 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 
 /* ---------- Bonus stop 7: a third row under the snake, outside the dotted trail ---------- */
 .stops { grid-template-rows: repeat(2, minmax(10.5rem, auto)) auto; }
-.trail { inset: 0 0 auto 0; height: 26rem; } /* 26rem is 473 units of the drawing's viewBox, so the trail reaches the X */
+.trail { inset: 0 0 auto 0; height: 26rem; } /* The drawing is 473 tall, stretched to fit 26rem, and its path ends at the X. */
 .stops li.bonus { grid-column: 1 / -1; grid-row: 3; padding-top: .4rem; }
 .bonus-gem { background: linear-gradient(135deg, var(--pink), var(--sun), var(--mint), var(--sky), var(--lilac)); }
 /* The stray sparkle is a secret button. It is 28px wide, above the 24px minimum target
@@ -270,6 +270,7 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .arm path, .leg path { fill: none; stroke: var(--deep-text); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .arm circle { fill: var(--pink); stroke: var(--deep-text); stroke-width: 2; }
 /* The dance: SVG parts swing on the beat. --beat is set from the song's tempo in floor.js. */
+/* Only the left arm waves: the right hand holds the lasso, so it has to stay put. */
 .arm-l { transform-origin: 26px 72px; } .arm-r { transform-origin: 94px 72px; }
 .leg-l { transform-origin: 46px 122px; } .leg-r { transform-origin: 74px 122px; }
 .dancing .bob { animation: bob var(--beat, 500ms) ease-in-out infinite; }
@@ -293,11 +294,12 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .bug-body, .bug-head { fill: var(--c); stroke: var(--deep-text); stroke-width: 2; }
 .bug-legs { fill: none; stroke: var(--deep-text); stroke-width: 2; stroke-linecap: round; }
 .bug-spot { fill: var(--deep); }
-.dancing .lasso { animation: lasso-aim calc(var(--beat, 500ms) * 8) ease-in-out infinite; }
-.dancing .rope { animation: lasso-rope calc(var(--beat, 500ms) * 8) ease-in-out infinite; }
-.dancing .loop { animation: lasso-loop calc(var(--beat, 500ms) * 8) ease-in-out infinite; }
-.dancing .noose { animation: lasso-noose calc(var(--beat, 500ms) * 8) ease-in-out infinite; }
-.dancing .roped { animation: bug-roped calc(var(--beat, 500ms) * 8) ease-in-out infinite; }
+.dancing { --round: calc(var(--beat, 500ms) * 8); } /* one full throw */
+.dancing .lasso { animation: lasso-aim var(--round) ease-in-out infinite; }
+.dancing .rope { animation: lasso-rope var(--round) ease-in-out infinite; }
+.dancing .loop { animation: lasso-loop var(--round) ease-in-out infinite; }
+.dancing .noose { animation: lasso-noose var(--round) ease-in-out infinite; }
+.dancing .roped { animation: bug-roped var(--round) ease-in-out infinite; }
 .dancing .hop-a { animation: bug-hop calc(var(--beat, 500ms) * 2) ease-in-out infinite; }
 .dancing .hop-b { animation: bug-hop calc(var(--beat, 500ms) * 2) ease-in-out calc(var(--beat, 500ms) * -1) infinite; }
 @keyframes lasso-aim { 0%, 50%, 100% { transform: rotate(-90deg); } 12.5%, 37.5% { transform: rotate(-104deg); } 25% { transform: rotate(-76deg); } 62.5%, 70% { transform: rotate(58deg); } 87.5% { transform: rotate(78deg); } }
