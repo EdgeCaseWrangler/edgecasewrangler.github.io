@@ -10,7 +10,7 @@ Stephanie's skills site: an illustrated treasure map of the builds she's made wh
 | `404.html` | The page GitHub Pages shows for an address that does not exist. Its links start with `/`, because it can show at any depth |
 | `css/site.css` | Colors, layout and the Comfort Settings variations (the Glitterdeep Style) |
 | `js/comfort.js` | Comfort Settings panel (look, colorblind palettes, patterns, fonts, spacing, motion, text size) |
-| `js/floor.js` | The Dance Floor: sound button, beat, bass bump and the dancing gem character |
+| `js/floor.js` | The Dance Floor: sound button, beat, bass bump and the dancing gem character (the lasso and bugs are drawn in `index.html` and moved in `css/site.css`) |
 | `js/stamps.js` | Stamp Book, a sticker-collecting game: 12 stamps, the find announcements and a downloadable picture of the stamps you found |
 | `audio/build-and-bounce.flac` | The Dance Floor music: a 12.8-second loop (8 bars at 150 BPM), lossless so it loops without a gap |
 | `fonts/` | Self-hosted fonts with their SIL Open Font License files |
@@ -54,6 +54,9 @@ Each choice below has a reason, and a way it goes wrong if you skip it.
 14. **Lights change at most 2.5 times a second.** *Goes wrong:* more than 3 flashes a second can trigger seizures in people with photosensitive epilepsy (WCAG 2.3.1).
 15. **Every stamp can be found without a mouse.** Secrets are real buttons, settings and links, and each find is announced in a polite live region instead of a pop-up. *Goes wrong:* a hover-only secret locks out keyboard and screen reader users, and a pop-up that grabs focus loses a keyboard user's place.
 16. **Stamps stay on the visitor's device.** They live in `localStorage`, and the downloadable stamp picture is drawn on a `<canvas>` in the browser. *Goes wrong:* sending finds to a server would mean tracking visitors, plus a privacy policy and a server to secure.
+17. **Hire the Wrangler is a link that looks like a button.** It jumps to the treasure on the Dance Floor, so it's an `<a href>`, not a `<button>` with a script. *Goes wrong:* a scripted button does nothing if the script fails, and a screen reader says "button" for something that moves you around the page.
+18. **The email address is written out beside Email Me.** *Goes wrong:* a `mailto:` link opens the visitor's mail app, and on a computer with none set up, nothing happens at all, so a hiring manager would think it's broken. The trade-off: a public address can collect spam.
+19. **The lasso's parts are nested, not timed by hand.** One group aims, the rope stretches inside it and the loop rides on the rope's end. *Goes wrong:* three separate animations drift apart, and the loop floats away from its rope.
 
 ## License
 

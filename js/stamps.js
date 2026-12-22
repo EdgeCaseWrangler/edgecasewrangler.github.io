@@ -25,7 +25,7 @@
     { id: 'shelf', name: 'Team Device Shelf', secret: false, color: 'mint', glyph: '4', hint: 'Visit stop 4 on the map.' },
     { id: 'a11y', name: 'A11y Crash Course', secret: false, color: 'sky', glyph: '5', hint: 'Visit stop 5 on the map.' },
     { id: 'console', name: 'Sparkle QA Console', secret: false, color: 'lilac', glyph: '6', hint: 'Visit stop 6 on the map.' },
-    { id: 'dance', name: 'The Dance Floor', secret: false, color: 'rainbow', glyph: '♪', hint: 'Visit the bonus stop.' },
+    { id: 'dance', name: 'The Dance Floor', secret: false, color: 'rainbow', glyph: '♪', hint: 'Find the X on the map.' },
     { id: 'sparkle', name: 'Stray Sparkle', secret: true, color: 'sun', glyph: '✦', hint: "One sparkle on the map isn't like the others." },
     { id: 'comfort', name: 'Comfort Keeper', secret: true, color: 'mint', glyph: '☾', hint: 'Make this site comfy for you.' },
     { id: 'boop', name: 'Gem Boop', secret: true, color: 'sky', glyph: '◆', hint: 'The dancer loves a friendly boop.' },

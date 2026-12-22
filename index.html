@@ -67,6 +67,10 @@
       <p class="kicker">AI Solutions Builder · QA Tester · <span class="nowrap">The Edge Case Wrangler</span></p>
       <p>I've been testing software since 2012. I go looking for the bugs that hide at the edges: the date that slips a day in another time zone, the form field a screen reader can't name, the payment that declines halfway through.</p>
       <p>This map shows the builds I've made while learning, and the bugs each one taught me to find.</p>
+      <!-- A link, not a button: it moves you to a place on the page. Screen readers say "link",
+           and it still works if the scripts fail. It looks like a button because it's the one
+           thing a hiring manager should notice first. -->
+      <p><a class="btn go hire" href="#dance-floor">Hire the Wrangler <span aria-hidden="true">→</span></a></p>
       <div>
         <h2 id="links-title" class="sr">Find Me</h2>
         <ul class="links">
@@ -78,18 +82,18 @@
 
     <nav class="map-card" aria-labelledby="map-title">
       <h2 id="map-title" tabindex="-1">The Map</h2>
-      <p>Six builds and a bonus stop on one glittering trail, newest first. Pick a stop to read its story.</p>
+      <p>Six builds on one glittering trail, newest first, and an X where the treasure is. Pick a stop to read its story.</p>
       <div class="map">
         <!-- The trail is decoration only (aria-hidden): the numbered list below carries
              the meaning, so nothing is lost for screen readers or if the SVG fails. -->
-        <svg class="trail" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <svg class="trail" viewBox="0 0 600 473" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="rb" x1="0" x2="1" y1="0" y2="1">
               <stop offset="0" style="stop-color:var(--pink)"/><stop offset=".25" style="stop-color:var(--tang)"/><stop offset=".45" style="stop-color:var(--sun)"/>
               <stop offset=".65" style="stop-color:var(--mint)"/><stop offset=".85" style="stop-color:var(--sky)"/><stop offset="1" style="stop-color:var(--lilac)"/>
             </linearGradient>
           </defs>
-          <path d="M100 95 C 180 30, 220 160, 300 95 S 420 30, 500 95 C 600 160, 600 240, 500 305 S 380 370, 300 305 S 180 240, 100 305"
+          <path d="M100 95 C 180 30, 220 160, 300 95 S 420 30, 500 95 C 600 160, 600 240, 500 305 S 380 370, 300 305 S 180 240, 100 305 C 5 340, 10 440, 130 448 S 240 440, 300 447"
                 fill="none" stroke="url(#rb)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke"/>
         </svg>
         <span class="spark" style="top:6%;left:44%" aria-hidden="true"></span>
@@ -104,7 +108,7 @@
           <li id="stop-4"><a class="stop" href="#b-shelf"><span class="gem c-mint pat-3" aria-hidden="true">4</span><span class="nm">Team Device Shelf</span><span class="tag">Hardware QA Tooling</span></a></li>
           <li id="stop-5"><a class="stop" href="#b-a11y"><span class="gem c-sky pat-4" aria-hidden="true">5</span><span class="nm">A11y Crash Course</span><span class="tag">Accessibility Testing</span></a></li>
           <li id="stop-6"><a class="stop" href="#b-console"><span class="gem c-lilac pat-5" aria-hidden="true">6</span><span class="nm">Sparkle QA Console</span><span class="tag">Safe Test Data</span></a></li>
-          <li class="bonus" id="stop-7"><a class="stop" href="#dance-floor"><span class="gem bonus-gem" aria-hidden="true">★</span><span class="nm">The Dance Floor</span><span class="tag">Bonus Stop, With Music</span></a></li>
+          <li class="bonus" id="stop-7"><a class="stop" href="#dance-floor"><span class="gem bonus-gem" aria-hidden="true">X</span><span class="nm">The Dance Floor</span><span class="tag">X Marks the Treasure</span></a></li>
         </ol>
         <!-- A secret stamp. It's a real button, so keyboards reach it with Tab and screen
              readers hear its name; a secret only mouse users can find isn't fair. -->
@@ -296,7 +300,30 @@
   <section class="band" id="dance-floor" aria-labelledby="dance-title">
     <div class="wrap">
       <h2 id="dance-title">The Dance Floor</h2>
-      <p class="lede">Bonus stop 7. Turn on my music and a little gem character dances, while the whole scene bounces to the bass.</p>
+      <p class="lede">Bonus stop 7, where X marks the spot. Turn on my music and a little gem wrangler ropes dancing bugs, while the whole scene bounces to the bass.</p>
+      <!-- The treasure comes before the stage, so Hire the Wrangler lands right on it, even on a phone. -->
+      <div class="treasure" role="group" aria-labelledby="treasure-title">
+        <svg class="chest" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+          <path class="wood" d="M14 40 L22 14 H98 L106 40 Z"/>
+          <path class="band-gold" d="M52 14 H68 L69 40 H51 Z"/>
+          <rect class="wood" x="12" y="54" width="96" height="40" rx="6"/>
+          <polygon class="jewel c-pink" points="24,54 30,40 44,40 50,54"/>
+          <polygon class="jewel c-mint" points="70,54 76,38 92,38 98,54"/>
+          <polygon class="jewel c-sky" points="46,54 52,34 68,34 74,54"/>
+          <rect class="band-gold" x="52" y="54" width="16" height="40"/>
+          <rect class="lock" x="54" y="62" width="12" height="14" rx="3"/>
+        </svg>
+        <div class="treasure-words">
+          <h3 id="treasure-title">The Real Treasure Is Teamwork</h3>
+          <p>Let's dance, then wrangle bugs together. I'm open to AI solutions and QA roles.</p>
+          <div class="card-actions">
+            <a class="btn go" href="https://www.linkedin.com/in/edgecasewrangler">Find Me on LinkedIn</a>
+            <a class="btn" href="mailto:EdgeCaseWrangler@gmail.com?subject=Let%27s%20Wrangle%20Bugs%20Together">Email Me</a>
+          </div>
+          <!-- The address is written out too: Email Me does nothing on a computer with no mail app set up. -->
+          <p class="help">Or copy my address: <span class="addr">EdgeCaseWrangler@gmail.com</span></p>
+        </div>
+      </div>
       <div class="floor">
         <div class="stage" id="stage" data-bpm="150" data-src="audio/build-and-bounce.flac">
           <div class="world" id="world">
@@ -311,11 +338,32 @@
               <button class="sprite" type="button" id="sprite">
                 <span class="sr">Boop the dancing gem</span>
                 <svg viewBox="0 0 120 170" aria-hidden="true" focusable="false">
+                  <!-- One bug, drawn once and reused, like the icon sprite at the top of the page. -->
+                  <defs>
+                    <g id="dance-bug">
+                      <path class="bug-legs" d="M-7 5 L-11 11 M0 6 L0 12 M7 5 L11 11 M11 -7 Q14 -13 19 -13 M8 -8 Q9 -15 13 -17"/>
+                      <circle class="bug-head" cx="11" cy="-1" r="6.5"/>
+                      <ellipse class="bug-body" cx="-2" cy="-1" rx="12" ry="9"/>
+                      <circle class="bug-spot" cx="-7" cy="-3" r="2.2"/><circle class="bug-spot" cx="0" cy="-5" r="2.2"/><circle class="bug-spot" cx="1" cy="3" r="2.2"/>
+                      <circle class="bug-spot" cx="13" cy="-2" r="1.6"/>
+                    </g>
+                  </defs>
+                  <g class="bugs">
+                    <g transform="translate(-52 160)"><g class="bug hop-a c-mint"><use href="#dance-bug"/></g></g>
+                    <g transform="translate(-14 172)"><g class="bug hop-b c-pink"><use href="#dance-bug"/></g></g>
+                    <g transform="translate(180 158) scale(-1 1)"><g class="bug roped c-tang"><use href="#dance-bug"/></g></g>
+                  </g>
                   <g class="bob">
                     <g class="leg leg-l"><path d="M46 122 L40 156 L28 158"/></g>
                     <g class="leg leg-r"><path d="M74 122 L80 156 L92 158"/></g>
                     <g class="arm arm-l"><path d="M26 72 L8 52"/><circle cx="7" cy="50" r="5"/></g>
                     <g class="arm arm-r"><path d="M94 72 L112 52"/><circle cx="113" cy="50" r="5"/></g>
+                    <!-- The lasso hangs off the raised hand. The outer group aims it, the rope stretches and
+                         the loop rides on the rope's end, so the three can't drift apart. -->
+                    <g transform="translate(113 50)"><g class="lasso">
+                      <line class="rope" x1="0" y1="0" x2="100" y2="0" vector-effect="non-scaling-stroke"/>
+                      <g class="loop"><ellipse class="noose" cx="9" cy="0" rx="9" ry="28" vector-effect="non-scaling-stroke"/></g>
+                    </g></g>
                     <polygon class="gem-body" points="60,10 102,48 88,124 32,124 18,48"/>
                     <polyline class="facet" points="18,48 44,48 60,10 76,48 102,48"/>
                     <polyline class="facet" points="44,48 60,124 76,48"/>
