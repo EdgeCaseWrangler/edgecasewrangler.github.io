@@ -6,7 +6,7 @@ Stephanie's skills site: an illustrated treasure map of the builds she's made wh
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: intro, the map, six build cards, the Workshop (builds still in progress, not on the map yet), the Dance Floor, the learning path and the fine print |
+| `index.html` | The whole site: intro, the map, six build cards, My Process (how I build and test), the Workshop (builds still in progress, not on the map yet), the Dance Floor, the learning path and the fine print |
 | `404.html` | The page GitHub Pages shows for an address that does not exist. Its links start with `/`, because it can show at any depth |
 | `css/site.css` | Colors, layout and the Comfort Settings variations (the Glitterdeep Style) |
 | `js/comfort.js` | Comfort Settings panel (look, colorblind palettes, patterns, fonts, spacing, motion, text size) |
