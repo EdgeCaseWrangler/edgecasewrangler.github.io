@@ -57,6 +57,7 @@ Each choice below has a reason, and a way it goes wrong if you skip it.
 17. **Hire the Wrangler is a link that looks like a button.** It jumps to the treasure on the Dance Floor, so it's an `<a href>`, not a `<button>` with a script. *Goes wrong:* a scripted button does nothing if the script fails, and a screen reader says "button" for something that moves you around the page.
 18. **The email address is written out beside Email Me.** *Goes wrong:* a `mailto:` link opens the visitor's mail app, and on a computer with none set up, nothing happens at all, so a hiring manager would think it's broken. The trade-off: a public address can collect spam.
 19. **The lasso's parts are nested, not timed by hand.** One group aims, the rope stretches inside it and the loop rides on the rope's end. *Goes wrong:* three separate animations drift apart, and the loop floats away from its rope.
+20. **The Dance Floor is one panel, in reading order.** The treasure words, the stage and the music controls sit in the page in the order you see them, so Tab follows your eyes and a phone simply stacks them. *Goes wrong:* moving pieces around with CSS alone can send keyboard focus jumping back and forth across the screen.
 
 ## License
 

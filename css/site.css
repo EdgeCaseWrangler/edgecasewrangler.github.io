@@ -246,8 +246,10 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .spark-btn:focus-visible { outline-color: var(--deep-text); }
 
 /* ---------- The Dance Floor ---------- */
-.floor { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.6rem; margin-top: 1.5rem; align-items: center; }
-.stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--deep); border: 3px solid var(--line); border-radius: 2rem .7rem 2rem .7rem; box-shadow: 10px 10px 0 var(--lilac);
+/* One panel holds the treasure words, the stage and the music controls. They sit in the page in
+   reading order, so Tab moves the same way your eyes do and a phone just stacks them. */
+.floor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.6rem; margin-top: 1.5rem; align-items: center; padding: clamp(1rem, 2.5vw, 1.6rem); background: var(--surface); border: 3px solid var(--line); border-radius: 2rem .7rem 2rem .7rem; box-shadow: 10px 10px 0 var(--lilac); }
+.stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--deep); border: 3px solid var(--line); border-radius: 1.4rem .5rem 1.4rem .5rem;
   background-image: radial-gradient(var(--glint) 1.5px, transparent 2px); background-size: 30px 30px; }
 .world { position: absolute; inset: 0; }
 .lights { position: absolute; inset: 0 0 auto 0; height: 45%; display: flex; justify-content: space-around; }
@@ -311,17 +313,23 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 @keyframes bug-hop { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-9px) rotate(6deg); } }
 
 /* ---------- The treasure: how to hire me ---------- */
-.treasure { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.4rem; align-items: center; margin-top: 1.4rem; padding: 1.2rem 1.4rem; background: var(--surface); border: 3px solid var(--line); border-radius: 1.6rem .5rem 1.6rem .5rem; box-shadow: 8px 8px 0 var(--sun); }
-.treasure-words { display: grid; gap: .8rem; }
+.treasure { display: grid; gap: .9rem; }
 .treasure h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
-.treasure-words > p { font-weight: 700; }
+.treasure > p { font-weight: 700; }
 .addr { overflow-wrap: anywhere; user-select: all; }
-.chest { display: block; width: 100%; height: auto; overflow: visible; }
+/* The chest sits on the dance floor tiles, clear of the bugs. Its lid hops with the music. */
+.chest { position: absolute; left: 1.5%; bottom: 3%; width: 17%; height: auto; overflow: visible; }
 .chest .wood { fill: var(--tang); } .chest .band-gold { fill: var(--sun); } .chest .lock { fill: var(--deep); } .chest .jewel { fill: var(--c); }
-.chest :is(.wood, .band-gold, .jewel) { stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.chest :is(.wood, .band-gold, .jewel) { stroke: var(--deep-text); stroke-width: 3; stroke-linejoin: round; }
+.dancing .lid { animation: bob calc(var(--beat, 500ms) * 2) ease-in-out infinite; }
 
-.deck { display: grid; gap: .9rem; align-content: start; }
-.sound-cue { display: flex; gap: .8rem; align-items: center; background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem; padding: .8rem 1rem; font-weight: 700; box-shadow: 5px 5px 0 var(--pink); }
+/* The music controls: a bar along the bottom of the panel. */
+.deck { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; align-items: center; padding-top: 1.4rem; border-top: 3px dashed var(--line); }
+.deck > p:not(.sound-cue) { flex-basis: 100%; }
+/* An empty status line steps out of the row so it leaves no gap. It isn't display: none, because
+   some screen readers skip a live region that only appears at the moment it changes. */
+#floor-status:empty { position: absolute; }
+.sound-cue { display: flex; gap: .8rem; align-items: center; font-weight: 700; }
 /* Bouncing equalizer bars: the "there's sound here" cue for people browsing muted.
    Under calm motion they hold still at different heights, so the cue stays visible. */
 .eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 1.8rem; flex: none; }
@@ -329,15 +337,14 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .eq i:nth-child(1) { height: 45%; } .eq i:nth-child(2) { height: 90%; animation-delay: .2s; } .eq i:nth-child(3) { height: 60%; animation-delay: .4s; } .eq i:nth-child(4) { height: 100%; animation-delay: .1s; }
 @keyframes eq { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
 .eq i { transform-origin: bottom; }
-.btn.sound { font-size: 1.15rem; min-height: 3.4rem; justify-self: start; }
+.btn.sound { font-size: 1.15rem; min-height: 3.4rem; }
 .spk { width: 1.5em; height: 1.5em; flex: none; }
 .spk .waves, .spk .mute { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .sound[data-on="false"] .waves, .sound[data-on="true"] .mute { display: none; }
-.deck > .btn:not(.sound) { justify-self: start; }
 .credit { font-weight: 700; }
 /* Volume slider: a native range input, so keyboard and screen readers just work.
    accent-color tints the browser's own control; the 2rem height keeps the target big. */
-.volume { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; font-weight: 700; }
+.volume { flex: 1 1 14rem; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; font-weight: 700; }
 .volume input { flex: 1 1 10rem; max-width: 16rem; height: 2rem; accent-color: var(--pink); cursor: pointer; }
 .volume output { min-width: 3.5ch; font-variant-numeric: tabular-nums; }
 
@@ -374,9 +381,6 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
   .links li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .stops li.bonus { grid-row: auto; grid-column: auto; padding-top: 0; }
   .spark-btn { position: static; margin: .8rem 0 0 .4rem; }
-  .floor { grid-template-columns: minmax(0, 1fr); }
-  .treasure { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
-  .chest { width: 6.5rem; }
 }
 
 /* ---------- Motion: twinkles and hops stop for anyone who asks ---------- */

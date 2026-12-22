@@ -301,21 +301,12 @@
     <div class="wrap">
       <h2 id="dance-title">The Dance Floor</h2>
       <p class="lede">The last stop, where X marks the spot. Turn on my music and a little gem wrangler ropes dancing bugs while the whole scene bounces to the bass.</p>
-      <!-- The treasure comes before the stage, so Hire the Wrangler lands right on it, even on a phone. -->
-      <div class="treasure" role="group" aria-labelledby="treasure-title">
-        <svg class="chest" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
-          <path class="wood" d="M14 40 L22 14 H98 L106 40 Z"/>
-          <path class="band-gold" d="M52 14 H68 L69 40 H51 Z"/>
-          <rect class="wood" x="12" y="54" width="96" height="40" rx="6"/>
-          <polygon class="jewel c-pink" points="24,54 30,40 44,40 50,54"/>
-          <polygon class="jewel c-mint" points="70,54 76,38 92,38 98,54"/>
-          <polygon class="jewel c-sky" points="46,54 52,34 68,34 74,54"/>
-          <rect class="band-gold" x="52" y="54" width="16" height="40"/>
-          <rect class="lock" x="54" y="62" width="12" height="14" rx="3"/>
-        </svg>
-        <div class="treasure-words">
+      <!-- One panel, in reading order: the treasure, the stage, then the music controls. The words come
+           first, so Hire the Wrangler lands right on them, even on a phone. -->
+      <div class="floor">
+        <div class="treasure" role="group" aria-labelledby="treasure-title">
           <h3 id="treasure-title">The Real Treasure Is Teamwork</h3>
-          <p>Let's dance, then wrangle bugs together. I'm open to AI solutions builder and QA tester roles.</p>
+          <p>Let's dance, then wrangle bugs together. I'm open to AI Solutions Builder and QA Tester roles.</p>
           <div class="card-actions">
             <a class="btn go" href="https://www.linkedin.com/in/edgecasewrangler">Find Me on LinkedIn</a>
             <a class="btn" href="mailto:EdgeCaseWrangler@gmail.com?subject=Let%27s%20Wrangle%20Bugs%20Together">Email Me</a>
@@ -323,8 +314,6 @@
           <!-- The address is written out too: Email Me does nothing on a computer with no mail app set up. -->
           <p class="help">Or copy my email address: <span class="addr">EdgeCaseWrangler@gmail.com</span></p>
         </div>
-      </div>
-      <div class="floor">
         <div class="stage" id="stage" data-bpm="150" data-src="audio/build-and-bounce.flac">
           <div class="world" id="world">
             <div class="lights" aria-hidden="true"><span class="c-pink"></span><span class="c-sky"></span><span class="c-sun"></span></div>
@@ -334,6 +323,15 @@
               <i class="c-pink"></i><i class="c-tang"></i><i class="c-sun"></i><i class="c-mint"></i><i class="c-sky"></i><i class="c-lilac"></i>
               <i class="c-lilac"></i><i class="c-sky"></i><i class="c-mint"></i><i class="c-sun"></i><i class="c-tang"></i><i class="c-pink"></i>
             </div>
+            <svg class="chest" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+              <g class="lid"><path class="wood" d="M14 40 L22 14 H98 L106 40 Z"/><path class="band-gold" d="M52 14 H68 L69 40 H51 Z"/></g>
+              <polygon class="jewel c-pink" points="24,54 30,40 44,40 50,54"/>
+              <polygon class="jewel c-mint" points="70,54 76,38 92,38 98,54"/>
+              <polygon class="jewel c-sky" points="46,54 52,34 68,34 74,54"/>
+              <rect class="wood" x="12" y="54" width="96" height="40" rx="6"/>
+              <rect class="band-gold" x="52" y="54" width="16" height="40"/>
+              <rect class="lock" x="54" y="62" width="12" height="14" rx="3"/>
+            </svg>
             <div class="sprite-spot">
               <button class="sprite" type="button" id="sprite">
                 <span class="sr">Boop the dancing gem</span>
