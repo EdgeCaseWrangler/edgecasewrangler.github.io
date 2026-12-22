@@ -249,8 +249,19 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 /* One panel holds the treasure words, the stage and the music controls. They sit in the page in
    reading order, so Tab moves the same way your eyes do and a phone just stacks them. */
 .floor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.6rem; margin-top: 1.5rem; align-items: center; padding: clamp(1rem, 2.5vw, 1.6rem); background: var(--surface); border: 3px solid var(--line); border-radius: 2rem .7rem 2rem .7rem; box-shadow: 10px 10px 0 var(--lilac); }
-.stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--deep); border: 3px solid var(--line); border-radius: 1.4rem .5rem 1.4rem .5rem;
+.stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--deep); border: 3px solid var(--line); border-radius: 1.4rem .5rem 1.4rem .5rem; }
+/* The cave: far rock, near rock and glowing crystals. The rock is mixed from the theme's own plum
+   and lilac, so it changes with every Comfort Settings look. */
+.cave { position: absolute; inset: 0; width: 100%; height: 100%; background: color-mix(in srgb, var(--lilac) 30%, var(--deep));
   background-image: radial-gradient(var(--glint) 1.5px, transparent 2px); background-size: 30px 30px; }
+.cave-far { fill: color-mix(in srgb, var(--lilac) 16%, var(--deep)); }
+.cave-near { fill: var(--deep); stroke: color-mix(in srgb, var(--lilac) 55%, var(--deep)); stroke-width: 2.5; stroke-linejoin: round; }
+.cave use { fill: var(--c); stroke: var(--deep-text); stroke-width: 2; stroke-linejoin: round; }
+.shard-facet { fill: none; stroke: var(--deep); stroke-width: 1.5; opacity: .45; }
+/* The crystals glow in turns, one slow fade every 4 beats, far below WCAG 2.3.1's 3 flashes a second. */
+.dancing .glow-a { animation: crystal-glow calc(var(--beat, 500ms) * 4) ease-in-out infinite; }
+.dancing .glow-b { animation: crystal-glow calc(var(--beat, 500ms) * 4) ease-in-out calc(var(--beat, 500ms) * -2) infinite; }
+@keyframes crystal-glow { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
 .world { position: absolute; inset: 0; }
 .lights { position: absolute; inset: 0 0 auto 0; height: 45%; display: flex; justify-content: space-around; }
 .lights span { width: 30%; aspect-ratio: 1; margin-top: -8%; border-radius: 50%; background: radial-gradient(circle, var(--c) 0, transparent 68%); opacity: .45; }
@@ -317,12 +328,6 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .treasure h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
 .treasure > p { font-weight: 700; }
 .addr { overflow-wrap: anywhere; user-select: all; }
-/* The chest sits on the dance floor tiles, clear of the bugs. Its lid hops with the music. */
-.chest { position: absolute; left: 1.5%; bottom: 3%; width: 17%; height: auto; overflow: visible; }
-.chest .wood { fill: var(--tang); } .chest .band-gold { fill: var(--sun); } .chest .lock { fill: var(--deep); } .chest .jewel { fill: var(--c); }
-.chest :is(.wood, .band-gold, .jewel) { stroke: var(--deep-text); stroke-width: 3; stroke-linejoin: round; }
-.dancing .lid { animation: bob calc(var(--beat, 500ms) * 2) ease-in-out infinite; }
-
 /* The music controls: a bar along the bottom of the panel. */
 .deck { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; align-items: center; padding-top: 1.4rem; border-top: 3px dashed var(--line); }
 .deck > p:not(.sound-cue) { flex-basis: 100%; }

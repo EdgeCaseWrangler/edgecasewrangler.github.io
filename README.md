@@ -10,7 +10,7 @@ Stephanie's skills site: an illustrated treasure map of the builds she's made wh
 | `404.html` | The page GitHub Pages shows for an address that does not exist. Its links start with `/`, because it can show at any depth |
 | `css/site.css` | Colors, layout and the Comfort Settings variations (the Glitterdeep Style) |
 | `js/comfort.js` | Comfort Settings panel (look, colorblind palettes, patterns, fonts, spacing, motion, text size) |
-| `js/floor.js` | The Dance Floor: sound button, beat, bass bump and the dancing gem character (the lasso and bugs are drawn in `index.html` and moved in `css/site.css`) |
+| `js/floor.js` | The Dance Floor: sound button, beat, bass bump and the dancing gem character (the cave, lasso and bugs are drawn in `index.html` and moved in `css/site.css`) |
 | `js/stamps.js` | Stamp Book, a sticker-collecting game: 12 stamps, the find announcements and a downloadable picture of the stamps you found |
 | `audio/build-and-bounce.flac` | The Dance Floor music: a 12.8-second loop (8 bars at 150 BPM), lossless so it loops without a gap |
 | `fonts/` | Self-hosted fonts with their SIL Open Font License files |
@@ -58,6 +58,7 @@ Each choice below has a reason, and a way it goes wrong if you skip it.
 18. **The email address is written out beside Email Me.** *Goes wrong:* a `mailto:` link opens the visitor's mail app, and on a computer with none set up, nothing happens at all, so a hiring manager would think it's broken. The trade-off: a public address can collect spam.
 19. **The lasso's parts are nested, not timed by hand.** One group aims, the rope stretches inside it and the loop rides on the rope's end. *Goes wrong:* three separate animations drift apart, and the loop floats away from its rope.
 20. **The Dance Floor is one panel, in reading order.** The treasure words, the stage and the music controls sit in the page in the order you see them, so Tab follows your eyes and a phone simply stacks them. *Goes wrong:* moving pieces around with CSS alone can send keyboard focus jumping back and forth across the screen.
+21. **The cave stands still while the dancers bounce.** The cave drawing sits behind the part of the scene that shakes on the beat, and its rock color is mixed from the theme's own plum and lilac. *Goes wrong:* if the walls shook too, a gap would flash at the stage's edges, and fixed colors would ignore the visitor's Comfort Settings.
 
 ## License
 

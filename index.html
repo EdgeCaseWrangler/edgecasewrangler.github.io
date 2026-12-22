@@ -300,7 +300,7 @@
   <section class="band" id="dance-floor" aria-labelledby="dance-title">
     <div class="wrap">
       <h2 id="dance-title">The Dance Floor</h2>
-      <p class="lede">The last stop, where X marks the spot. Turn on my music and a little gem wrangler ropes dancing bugs while the whole scene bounces to the bass.</p>
+      <p class="lede">The last stop, where X marks the spot. Turn on my music and a little gem wrangler ropes dancing bugs down in the Glitterdeep while the whole scene bounces to the bass.</p>
       <!-- One panel, in reading order: the treasure, the stage, then the music controls. The words come
            first, so Hire the Wrangler lands right on them, even on a phone. -->
       <div class="floor">
@@ -315,6 +315,20 @@
           <p class="help">Or copy my email address: <span class="addr">EdgeCaseWrangler@gmail.com</span></p>
         </div>
         <div class="stage" id="stage" data-bpm="150" data-src="audio/build-and-bounce.flac">
+          <!-- The Glitterdeep: a crystal cave behind the dancers. It's outside .world, so when the bass
+               nudges the scene the cave walls stay still and no gap shows at the edges. -->
+          <svg class="cave" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs><g id="shard"><polygon points="-9,2 -11,-36 0,-54 11,-36 9,2"/><path class="shard-facet" d="M-11 -36 L3 -33 L11 -36 M0 -54 L3 -33 L2 2"/></g></defs>
+            <path class="cave-far" d="M0 0 H400 V300 H0 Z M70 300 V150 Q74 96 100 70 L112 104 L126 58 Q142 44 156 42 L166 86 L178 38 L196 36 L206 64 L216 37 L232 40 L244 92 L256 45 Q276 52 288 64 L298 110 L308 82 Q328 108 330 150 V300 Z" fill-rule="evenodd"/>
+            <path class="cave-near" d="M0 0 H400 V300 H378 Q388 240 372 196 Q386 150 366 112 Q362 78 340 58 L332 92 L320 40 Q306 28 290 24 L280 58 L268 20 L236 16 L226 40 L216 15 L176 15 L164 50 L152 17 L126 21 L118 66 L104 28 Q84 34 74 46 L66 90 L54 62 Q36 84 34 112 Q14 150 28 196 Q12 240 22 300 H0 Z"/>
+            <path class="cave-near" d="M-4 304 V226 L404 226 V304 Z"/>
+            <g class="glow-a"><use href="#shard" class="c-lilac" transform="translate(98 232) rotate(-22) scale(0.8)"/><use href="#shard" class="c-sun" transform="translate(126 232) rotate(20) scale(0.62)"/><use href="#shard" class="c-pink" transform="translate(111 234) rotate(0) scale(1.15)"/>
+              <use href="#shard" class="c-sun" transform="translate(400 96) rotate(-118) scale(0.75)"/><use href="#shard" class="c-mint" transform="translate(402 72) rotate(-98) scale(1)"/><use href="#shard" class="c-lilac" transform="translate(396 46) rotate(-128) scale(0.7)"/>
+              <use href="#shard" class="c-sky" transform="translate(196 -4) rotate(172) scale(0.62)"/><use href="#shard" class="c-pink" transform="translate(212 -4) rotate(190) scale(0.5)"/></g>
+            <g class="glow-b"><use href="#shard" class="c-mint" transform="translate(278 232) rotate(-20) scale(0.62)"/><use href="#shard" class="c-tang" transform="translate(306 232) rotate(22) scale(0.8)"/><use href="#shard" class="c-lilac" transform="translate(292 234) rotate(0) scale(1.1)"/>
+              <use href="#shard" class="c-tang" transform="translate(0 100) rotate(118) scale(0.75)"/><use href="#shard" class="c-sky" transform="translate(-2 76) rotate(98) scale(1)"/><use href="#shard" class="c-pink" transform="translate(4 50) rotate(128) scale(0.7)"/>
+              <use href="#shard" class="c-sun" transform="translate(104 -4) rotate(168) scale(0.55)"/><use href="#shard" class="c-lilac" transform="translate(300 -4) rotate(186) scale(0.6)"/></g>
+          </svg>
           <div class="world" id="world">
             <div class="lights" aria-hidden="true"><span class="c-pink"></span><span class="c-sky"></span><span class="c-sun"></span></div>
             <div class="speaker left" aria-hidden="true"></div>
@@ -323,15 +337,6 @@
               <i class="c-pink"></i><i class="c-tang"></i><i class="c-sun"></i><i class="c-mint"></i><i class="c-sky"></i><i class="c-lilac"></i>
               <i class="c-lilac"></i><i class="c-sky"></i><i class="c-mint"></i><i class="c-sun"></i><i class="c-tang"></i><i class="c-pink"></i>
             </div>
-            <svg class="chest" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
-              <g class="lid"><path class="wood" d="M14 40 L22 14 H98 L106 40 Z"/><path class="band-gold" d="M52 14 H68 L69 40 H51 Z"/></g>
-              <polygon class="jewel c-pink" points="24,54 30,40 44,40 50,54"/>
-              <polygon class="jewel c-mint" points="70,54 76,38 92,38 98,54"/>
-              <polygon class="jewel c-sky" points="46,54 52,34 68,34 74,54"/>
-              <rect class="wood" x="12" y="54" width="96" height="40" rx="6"/>
-              <rect class="band-gold" x="52" y="54" width="16" height="40"/>
-              <rect class="lock" x="54" y="62" width="12" height="14" rx="3"/>
-            </svg>
             <div class="sprite-spot">
               <button class="sprite" type="button" id="sprite">
                 <span class="sr">Boop the dancing gem</span>
