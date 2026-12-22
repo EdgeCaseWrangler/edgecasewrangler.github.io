@@ -522,7 +522,8 @@ footer .back { margin-top: 1.2rem; }
 .step .gem::after { content: ""; position: absolute; left: calc(50% - 9px); bottom: calc(100% + 4px); border: 9px solid transparent; border-top: 12px solid var(--deep-text); border-bottom: 0; }
 .step:first-child .gem::after { left: auto; right: calc(100% + 4px); bottom: calc(50% - 9px); border: 9px solid transparent; border-left: 12px solid var(--deep-text); border-right: 0; }
 @media (min-width: 60rem) {
-  /* Wide screens: 1, 2, 3 go left to right, 4, 5, 6 come back right to left, and the left side
+  /* Built for exactly six steps: with more or fewer, the placement and turns below need changing.
+     Wide screens: 1, 2, 3 go left to right, 4, 5, 6 come back right to left, and the left side
      closes the loop. Only the picture turns. The HTML stays in order for screen readers. */
   .process-card { --gap: 2.2rem; }
   .steps { padding: 0 .8rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -544,4 +545,9 @@ footer .back { margin-top: 1.2rem; }
 .courses { display: grid; gap: .8rem; margin-top: 1.8rem; padding: 1.2rem 1.4rem 1.4rem; background: var(--surface); border: 3px solid var(--line); border-radius: 1.6rem .5rem 1.6rem .5rem; box-shadow: 8px 8px 0 var(--lilac); }
 .courses h3 { font-size: clamp(1.3rem, 2.6vw, 1.6rem); }
 .traits { margin: 0; padding-left: 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .5rem 2.2rem; }
-@media print { .process-card { background: #fff; color: #000; box-shadow: none; } }
+/* On paper the panel turns white, so its light color flips to black. Changing the variable
+   fixes the gem outlines and arrows at once, and the dots go black so pale ones still show. */
+@media print {
+  .process-card { --deep: #fff; --deep-text: #000; box-shadow: none; }
+  .step::before, .step::after, .process-card::before { border-color: #000 !important; }
+}
