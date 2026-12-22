@@ -91,8 +91,13 @@
   // <dialog> with showModal() traps focus, closes on Escape and hides the page behind it
   // from screen readers, all built into the browser instead of hand-rolled.
   const dlg = document.getElementById('comfort');
-  const opener = document.getElementById('comfort-open');
-  opener.addEventListener('click', () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+  // More than one button can open it, so remember which one did. Closing then puts you back
+  // where you were instead of always jumping to the button at the top of the page.
+  let opener = document.getElementById('comfort-open');
+  document.querySelectorAll('#comfort-open, [data-comfort-open]').forEach((button) => button.addEventListener('click', () => {
+    opener = button;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }));
   document.getElementById('comfort-close').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
   dlg.addEventListener('close', () => opener.focus());
 
