@@ -236,7 +236,7 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 
 /* ---------- Bonus stop 7: a third row under the snake, outside the dotted trail ---------- */
 .stops { grid-template-rows: repeat(2, minmax(10.5rem, auto)) auto; }
-.trail { inset: 0 0 auto 0; height: 22rem; }
+.trail { inset: 0 0 auto 0; height: 26rem; } /* The drawing is 473 tall, stretched to fit 26rem, and its path ends at the X. */
 .stops li.bonus { grid-column: 1 / -1; grid-row: 3; padding-top: .4rem; }
 .bonus-gem { background: linear-gradient(135deg, var(--pink), var(--sun), var(--mint), var(--sky), var(--lilac)); }
 /* The stray sparkle is a secret button. It is 28px wide, above the 24px minimum target
@@ -270,18 +270,55 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 .arm path, .leg path { fill: none; stroke: var(--deep-text); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .arm circle { fill: var(--pink); stroke: var(--deep-text); stroke-width: 2; }
 /* The dance: SVG parts swing on the beat. --beat is set from the song's tempo in floor.js. */
+/* Only the left arm waves: the right hand holds the lasso, so it has to stay put. */
 .arm-l { transform-origin: 26px 72px; } .arm-r { transform-origin: 94px 72px; }
 .leg-l { transform-origin: 46px 122px; } .leg-r { transform-origin: 74px 122px; }
 .dancing .bob { animation: bob var(--beat, 500ms) ease-in-out infinite; }
 .dancing .arm-l { animation: wave-l calc(var(--beat, 500ms) * 2) ease-in-out infinite alternate; }
-.dancing .arm-r { animation: wave-r calc(var(--beat, 500ms) * 2) ease-in-out infinite alternate; }
 .dancing .leg-l { animation: step-l calc(var(--beat, 500ms) * 2) ease-in-out infinite alternate; }
 .dancing .leg-r { animation: step-r calc(var(--beat, 500ms) * 2) ease-in-out infinite alternate; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes wave-l { from { transform: rotate(30deg); } to { transform: rotate(-40deg); } }
-@keyframes wave-r { from { transform: rotate(40deg); } to { transform: rotate(-30deg); } }
 @keyframes step-l { from { transform: rotate(-8deg); } to { transform: rotate(6deg); } }
 @keyframes step-r { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+
+/* The lasso: twirl overhead, throw, tighten, reel the bug in, let it go. One round is 8 beats.
+   All of it is moved with transform, which browsers animate smoothly, and every part shares
+   the same percentages, so the loop always meets the bug. Change one, change the others.
+   The plain transform on each part is the resting pose for Pause Dancing and calm motion. */
+.lasso, .bugs { pointer-events: none; }
+.rope, .noose { fill: none; stroke: var(--sun); stroke-width: 3.5; stroke-linecap: round; }
+.lasso { transform: rotate(-90deg); }
+.rope { transform: scaleX(.3); }
+.loop { transform: translateX(30px); }
+.bug-body, .bug-head { fill: var(--c); stroke: var(--deep-text); stroke-width: 2; }
+.bug-legs { fill: none; stroke: var(--deep-text); stroke-width: 2; stroke-linecap: round; }
+.bug-spot { fill: var(--deep); }
+.dancing { --round: calc(var(--beat, 500ms) * 8); } /* one full throw */
+.dancing .lasso { animation: lasso-aim var(--round) ease-in-out infinite; }
+.dancing .rope { animation: lasso-rope var(--round) ease-in-out infinite; }
+.dancing .loop { animation: lasso-loop var(--round) ease-in-out infinite; }
+.dancing .noose { animation: lasso-noose var(--round) ease-in-out infinite; }
+.dancing .roped { animation: bug-roped var(--round) ease-in-out infinite; }
+.dancing .hop-a { animation: bug-hop calc(var(--beat, 500ms) * 2) ease-in-out infinite; }
+.dancing .hop-b { animation: bug-hop calc(var(--beat, 500ms) * 2) ease-in-out calc(var(--beat, 500ms) * -1) infinite; }
+@keyframes lasso-aim { 0%, 50%, 100% { transform: rotate(-90deg); } 12.5%, 37.5% { transform: rotate(-104deg); } 25% { transform: rotate(-76deg); } 62.5%, 70% { transform: rotate(58deg); } 87.5% { transform: rotate(78deg); } }
+@keyframes lasso-rope { 0%, 50%, 100% { transform: scaleX(.3); } 62.5%, 70% { transform: scaleX(1.18); } 87.5% { transform: scaleX(.88); } }
+@keyframes lasso-loop { 0%, 50%, 100% { transform: translateX(30px); } 62.5%, 70% { transform: translateX(118px); } 87.5% { transform: translateX(88px); } }
+@keyframes lasso-noose { 0%, 25%, 50%, 62.5%, 100% { transform: scaleY(1); } 12.5%, 37.5% { transform: scaleY(.55); } 70%, 87.5% { transform: scaleY(.6); } }
+/* The roped bug faces left (its group is flipped), so a positive X here moves it toward the gem. */
+@keyframes bug-roped { 0%, 25%, 50%, 70%, 100% { transform: translate(0, 0); } 12.5%, 37.5% { transform: translate(0, -7px); } 87.5% { transform: translate(47px, -13px); } }
+@keyframes bug-hop { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-9px) rotate(6deg); } }
+
+/* ---------- The treasure: how to hire me ---------- */
+.treasure { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.4rem; align-items: center; margin-top: 1.4rem; padding: 1.2rem 1.4rem; background: var(--surface); border: 3px solid var(--line); border-radius: 1.6rem .5rem 1.6rem .5rem; box-shadow: 8px 8px 0 var(--sun); }
+.treasure-words { display: grid; gap: .8rem; }
+.treasure h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.treasure-words > p { font-weight: 700; }
+.addr { overflow-wrap: anywhere; user-select: all; }
+.chest { display: block; width: 100%; height: auto; overflow: visible; }
+.chest .wood { fill: var(--tang); } .chest .band-gold { fill: var(--sun); } .chest .lock { fill: var(--deep); } .chest .jewel { fill: var(--c); }
+.chest :is(.wood, .band-gold, .jewel) { stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
 
 .deck { display: grid; gap: .9rem; align-content: start; }
 .sound-cue { display: flex; gap: .8rem; align-items: center; background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem; padding: .8rem 1rem; font-weight: 700; box-shadow: 5px 5px 0 var(--pink); }
@@ -338,6 +375,8 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
   .stops li.bonus { grid-row: auto; grid-column: auto; padding-top: 0; }
   .spark-btn { position: static; margin: .8rem 0 0 .4rem; }
   .floor { grid-template-columns: minmax(0, 1fr); }
+  .treasure { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .chest { width: 6.5rem; }
 }
 
 /* ---------- Motion: twinkles and hops stop for anyone who asks ---------- */
