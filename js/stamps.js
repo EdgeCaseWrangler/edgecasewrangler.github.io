@@ -171,7 +171,7 @@
     if (!armed) {
       armed = true;
       clearBtn.textContent = 'Press Again to Clear';
-      note.textContent = 'Press Clear again to empty your Stamp Book, or press Done to keep your stamps.';
+      note.textContent = 'Press again to empty your Stamp Book, or press Done to keep your stamps.';
       return;
     }
     armed = false;
