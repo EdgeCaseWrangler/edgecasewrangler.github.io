@@ -505,7 +505,10 @@ footer .back { margin-top: 1.2rem; }
 .flippable .face.side-back > .btn { justify-self: start; }
 
 /* Case study "At a Glance" box: the 60-second answer a hiring manager skims for first. */
-.cs .glance { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .5rem 1.2rem .5rem; padding: 1rem 1.2rem 1.2rem; box-shadow: 6px 6px 0 var(--pink); }
+.cs .glance { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .5rem 1.2rem .5rem; padding: 1rem 1.2rem 1.2rem; box-shadow: 6px 6px 0 var(--glance, var(--pink)); }
+/* Each case study's At a Glance panel takes its build card's gem color, so the page ties back
+   to its stop on the map. A separate --glance keeps this from recoloring anything else on the page. */
+.cs-sun { --glance: var(--sun); } .cs-mint { --glance: var(--mint); } .cs-sky { --glance: var(--sky); } .cs-lilac { --glance: var(--lilac); }
 .cs .glance dl { margin: 0; display: grid; gap: .6rem; }
 .cs .glance dt { font-weight: 800; }
 .cs .glance dd { margin: 0; }
