@@ -132,6 +132,9 @@ mark.ph {
   background-image: radial-gradient(var(--glint) 1.5px, transparent 2px), radial-gradient(var(--glint) 1px, transparent 1.5px);
   background-size: 34px 34px, 21px 21px; background-position: 0 0, 11px 7px; }
 .map-card h2 { font-size: 1.6rem; }
+/* The skip link lands on this heading. The page's usual plum outline vanished on the plum
+   map panel, so it switches to the panel's light text color, the same as the map stops. */
+.map-card h2:focus-visible { outline-color: var(--deep-text); }
 .map-card > p { color: inherit; opacity: .92; margin-top: .25rem; font-weight: 700; }
 .map { position: relative; margin-top: 1rem; min-height: 22rem; }
 .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
