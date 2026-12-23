@@ -12,6 +12,10 @@
   - The Comfort Settings window itself is built here, not copied into each page. Hand-copied
     windows drift: change one and the others quietly keep the old version. A page only needs a
     button with id="comfort-open" (or data-comfort-open) and a <script> tag for this file.
+  - Load this file at the end of <body>, never in <head>: it adds the window to the page's
+    body as soon as it runs, and in <head> there's no body yet.
+  - The setting names (font, space, cvd, patterns, rm) also live in prepaint.js, which applies
+    them before the page paints. Add a setting here and add it there too.
 */
 {
   const KEY = 'ecw-comfort';
