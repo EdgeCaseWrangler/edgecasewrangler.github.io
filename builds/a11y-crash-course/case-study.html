@@ -6,16 +6,9 @@
 <title>Case Study: A11y Crash Course · EdgeCaseWrangler</title>
 <meta name="description" content="How I built and tested the A11y Crash Course team edition: a persona test pass as eight kinds of users, 11 fixes, and the 2 bugs a scanner couldn't see.">
 <link rel="stylesheet" href="../../css/site.css">
-<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here. -->
-<script>
-  try {
-    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
-    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
-    if (s.scale) r.style.setProperty('--scale', s.scale);
-    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
-  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
-</script>
+<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here.
+     It has no defer on purpose: it has to run before the page paints. -->
+<script src="../../js/prepaint.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the case study</a>
@@ -34,7 +27,7 @@
   </div>
 </header>
 
-<main id="main" tabindex="-1" class="cs">
+<main id="main" tabindex="-1" class="cs cs-sky">
   <div class="wrap">
     <p class="kicker">Case study · stop 5 on the map</p>
     <h1>A11y Crash Course</h1>
@@ -140,27 +133,6 @@
     <p>Sources: <a href="https://webaim.org/projects/million/">The WebAIM Million</a> · <a href="https://www.w3.org/TR/wcag-3.0/">WCAG 3.0 Working Draft</a> · <a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG 2.2 Quick Reference</a></p>
   </div>
 </footer>
-
-<!-- The same Comfort Settings window as the homepage, so a visitor can change the look here too.
-     Keep it in step with the copy in index.html. -->
-<dialog id="comfort" aria-labelledby="comfort-title">
-  <div class="dlg-head"><h2 id="comfort-title">Comfort Settings</h2><button class="btn" type="button" id="comfort-close">Done</button></div>
-  <form class="dlg-body" id="comfort-form">
-    <p class="help">Saved in this browser only. Change anything, anytime.</p>
-    <fieldset><legend>Look</legend><div class="opts" data-key="skin"></div></fieldset>
-    <fieldset><legend>Colors for Color Vision</legend><div class="opts" data-key="cvd"></div>
-      <p class="help">Red-weak, green-weak and blue-yellow palettes swap the six gem colors for ones that stay easy to tell apart.</p></fieldset>
-    <fieldset><legend>Patterns on Colors</legend><div class="opts" data-key="patterns"></div></fieldset>
-    <fieldset><legend>Typeface</legend><div class="opts" data-key="font"></div>
-      <p class="help">Lexend and Atkinson Hyperlegible were designed for easier reading, including for dyslexia and low vision.</p></fieldset>
-    <fieldset><legend>Spacing</legend><div class="opts" data-key="space"></div></fieldset>
-    <fieldset><legend>Motion</legend><div class="opts" data-key="rm"></div></fieldset>
-    <fieldset><legend>Text Size</legend>
-      <div><label for="scale">Text size<span aria-hidden="true">:</span></label> <output id="scale-out" for="scale">100%</output></div>
-      <input type="range" id="scale" min="0.9" max="1.5" step="0.1" value="1"></fieldset>
-    <div><button class="btn" type="button" id="comfort-reset">Reset to Defaults</button></div>
-  </form>
-</dialog>
 
 <script src="../../js/comfort.js"></script>
 </body>

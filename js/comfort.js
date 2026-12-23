@@ -9,6 +9,13 @@
     how cross-site scripting (XSS) sneaks in. It's the same habit Shields Up teaches.
   - Saving is wrapped in try/catch, because private browsing can refuse storage. When it does,
     the page still works; it just forgets your choices next visit.
+  - The Comfort Settings window itself is built here, not copied into each page. Hand-copied
+    windows drift: change one and the others quietly keep the old version. A page only needs a
+    button with id="comfort-open" (or data-comfort-open) and a <script> tag for this file.
+  - Load this file at the end of <body>, never in <head>: it adds the window to the page's
+    body as soon as it runs, and in <head> there's no body yet.
+  - The setting names (font, space, cvd, patterns, rm) also live in prepaint.js, which applies
+    them before the page paints. Add a setting here and add it there too.
 */
 {
   const KEY = 'ecw-comfort';
@@ -60,6 +67,52 @@
   // from needing to know how stamps work; stamps.js listens for it.
   const earnComfort = () => document.dispatchEvent(new CustomEvent('ecw:stamp', { detail: 'comfort' }));
 
+  // Build the Comfort Settings window, unless the page already has one. Every piece is made
+  // with createElement and textContent, so no text is ever read as code.
+  const make = (tag, props = {}, kids = []) => {
+    const el = document.createElement(tag);
+    Object.entries(props).forEach(([k, v]) => {
+      if (k === 'text') el.textContent = v;
+      else if (k === 'className') el.className = v;
+      else el.setAttribute(k, v);
+    });
+    el.append(...kids);
+    return el;
+  };
+  const help = (text) => make('p', { className: 'help', text });
+  const group = (legend, key, note) => make('fieldset', {}, [
+    make('legend', { text: legend }), make('div', { className: 'opts', 'data-key': key }), ...(note ? [help(note)] : [])
+  ]);
+  if (!document.getElementById('comfort')) {
+    document.body.append(make('dialog', { id: 'comfort', 'aria-labelledby': 'comfort-title' }, [
+      make('div', { className: 'dlg-head' }, [
+        make('h2', { id: 'comfort-title', text: 'Comfort Settings' }),
+        make('button', { className: 'btn', type: 'button', id: 'comfort-close', text: 'Done' })
+      ]),
+      make('form', { className: 'dlg-body', id: 'comfort-form' }, [
+        help('Saved in this browser only. Change anything, anytime.'),
+        group('Look', 'skin'),
+        group('Colors for Color Vision', 'cvd', 'Red-weak, green-weak and blue-yellow palettes swap the six gem colors for ones that stay easy to tell apart.'),
+        group('Patterns on Colors', 'patterns'),
+        group('Typeface', 'font', 'Lexend and Atkinson Hyperlegible were designed for easier reading, including for dyslexia and low vision.'),
+        group('Spacing', 'space'),
+        group('Motion', 'rm'),
+        make('fieldset', {}, [
+          make('legend', { text: 'Text Size' }),
+          // aria-live="off": an <output> is a live region, so with aria-valuetext on the
+          // slider some screen readers said the new size twice.
+          make('div', {}, [
+            make('label', { for: 'scale', text: 'Text size' }, [make('span', { 'aria-hidden': 'true', text: ':' })]),
+            ' ',
+            make('output', { id: 'scale-out', for: 'scale', 'aria-live': 'off', text: '100%' })
+          ]),
+          make('input', { type: 'range', id: 'scale', min: '0.9', max: '1.5', step: '0.1', value: '1' })
+        ]),
+        make('div', {}, [make('button', { className: 'btn', type: 'button', id: 'comfort-reset', text: 'Reset to Defaults' })])
+      ])
+    ]));
+  }
+
   // Build each group of radio buttons from the OPTIONS table.
   const form = document.getElementById('comfort-form');
   form.querySelectorAll('.opts').forEach((box) => {
@@ -108,9 +161,13 @@
   // Draft helper: count highlighted placeholders and say so at the top.
   // The Quality Gate (tests/quality-gate.mjs) refuses to pass while any remain.
   const marks = document.querySelectorAll('mark.ph:not(#ph-count)').length;
-  if (marks > 0) {
-    document.getElementById('ph-count').textContent = marks + (marks === 1 ? ' spot' : ' spots');
-    document.getElementById('draft-note').hidden = false;
+  // Only the homepage has the draft note, so a highlight on any other page is skipped here
+  // instead of crashing the script (the Quality Gate still catches it).
+  const phCount = document.getElementById('ph-count');
+  const draftNote = document.getElementById('draft-note');
+  if (marks > 0 && phCount && draftNote) {
+    phCount.textContent = marks + (marks === 1 ? ' spot' : ' spots');
+    draftNote.hidden = false;
   }
 
   apply();

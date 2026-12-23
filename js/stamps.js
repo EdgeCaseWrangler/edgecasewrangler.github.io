@@ -92,7 +92,7 @@
     const more = extras.join(' ');
     fresh = []; extras = [];
     say(kind + (names.length > 1 ? 's' : '') + ' found: ' + list + '. ' +
-      (n === STAMPS.length ? 'That\'s all 12, your Stamp Book is complete!' : n + ' of 12 in your Stamp Book.') +
+      (n === STAMPS.length ? 'That\'s all ' + STAMPS.length + '! Your Stamp Book is complete.' : n + ' of ' + STAMPS.length + ' in your Stamp Book.') +
       (more ? ' ' + more : ''));
   };
   // extra: a line to read after the find, in the same message.
@@ -171,7 +171,7 @@
     if (!armed) {
       armed = true;
       clearBtn.textContent = 'Press Again to Clear';
-      note.textContent = 'Press Clear again to empty your Stamp Book, or press Done to keep your stamps.';
+      note.textContent = 'Press again to empty your Stamp Book, or press Done to keep your stamps.';
       return;
     }
     armed = false;

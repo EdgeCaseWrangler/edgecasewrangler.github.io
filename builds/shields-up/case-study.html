@@ -4,18 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case Study: Shields Up · EdgeCaseWrangler</title>
-<meta name="description" content="How I built and tested Shields Up, a space-themed security lesson on cross-site scripting: a code-level test pass, 3 bugs found and fixed, and a lesson that follows its own advice.">
+<meta name="description" content="How I built and tested Shields Up, a space-themed security lesson on cross-site scripting: a code-level test pass, 4 bugs found and fixed, and a lesson that follows its own advice.">
 <link rel="stylesheet" href="../../css/site.css">
-<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here. -->
-<script>
-  try {
-    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
-    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
-    if (s.scale) r.style.setProperty('--scale', s.scale);
-    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
-  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
-</script>
+<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here.
+     It has no defer on purpose: it has to run before the page paints. -->
+<script src="../../js/prepaint.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the case study</a>
@@ -29,13 +22,16 @@
       <li><a href="https://edgecasewrangler.github.io/shields-up/">Try the Lesson</a></li>
     </ul>
   </nav>
+  <div class="tools">
+    <button class="btn go" type="button" id="comfort-open" aria-haspopup="dialog">Comfort Settings</button>
+  </div>
 </header>
 
-<main id="main" tabindex="-1" class="cs">
+<main id="main" tabindex="-1" class="cs cs-sun">
   <div class="wrap">
     <p class="kicker">Case study · stop 3 on the map</p>
     <h1>Shields Up</h1>
-    <p class="lede">A security crash course set in a made-up world. Planet 1 teaches cross-site scripting in six steps: spot the weak spot, patch it, field test the fix, then write the bug report. Before I shared it, I tested it, found 3 bugs and fixed them.</p>
+    <p class="lede">A security crash course set in a made-up world. Planet 1 teaches cross-site scripting in six steps, from spotting the weak spot to writing the bug report. Before I shared it, I tested it, found 4 bugs and fixed them.</p>
     <ul class="chips" aria-label="Skills it proves"><li>Security basics</li><li>XSS</li><li>Bug reports</li><li>Keyboard testing</li><li>axe</li></ul>
 
     <section class="glance" aria-labelledby="cs-glance">
@@ -45,7 +41,7 @@
         <div class="row"><dt>Built With</dt><dd>HTML, CSS and JavaScript, in one page</dd></div>
         <div class="row"><dt>Tested With</dt><dd>axe-core 4.14.1, a scripted keyboard and focus pass, contrast math and my site's Quality Gate</dd></div>
         <div class="row"><dt>Time</dt><dd>An afternoon</dd></div>
-        <div class="row"><dt>Result</dt><dd>3 bugs found and fixed, and every text color at 7:1 contrast or better</dd></div>
+        <div class="row"><dt>Result</dt><dd>4 bugs found and fixed, and every text color at 7:1 contrast or better</dd></div>
       </dl>
     </section>
 
@@ -110,8 +106,8 @@
       <h2 id="cs-next">What I Learned and What's Next</h2>
       <ul class="cs-list">
         <li><b>What I learned:</b> Security is a tester's job too. Spotting unsafe code is part of QA, not only a developer's worry.</li>
-        <li><b>A real browser pass:</b> 200% zoom, high-contrast mode and button sizes, checked on screen, not by script.</li>
-        <li><b>A real screen reader pass:</b> NVDA on Windows. No script can stand in for it.</li>
+        <li><b>Next, a real browser pass:</b> 200% zoom, high-contrast mode and button sizes, checked on screen, not by script.</li>
+        <li><b>Then a real screen reader pass:</b> NVDA on Windows. No script can stand in for it.</li>
       </ul>
     </section>
 
@@ -132,5 +128,6 @@
     <p>Sources: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">OWASP XSS Prevention Cheat Sheet</a></p>
   </div>
 </footer>
+<script src="../../js/comfort.js"></script>
 </body>
 </html>

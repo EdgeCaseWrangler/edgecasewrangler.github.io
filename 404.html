@@ -9,16 +9,9 @@
      So every link here starts with "/", from the site's root. A link like "css/site.css"
      would break on an address such as /builds/oops/page, and the page would lose its look. -->
 <link rel="stylesheet" href="/css/site.css">
-<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here. -->
-<script>
-  try {
-    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
-    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
-    if (s.scale) r.style.setProperty('--scale', s.scale);
-    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
-  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
-</script>
+<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here.
+     It has no defer on purpose: it has to run before the page paints. -->
+<script src="/js/prepaint.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -26,6 +19,9 @@
 
 <header class="wrap top">
   <a class="brand" href="/">EdgeCaseWrangler</a>
+  <div class="tools">
+    <button class="btn" type="button" id="comfort-open" aria-haspopup="dialog">Comfort Settings</button>
+  </div>
 </header>
 
 <main id="main" tabindex="-1" class="cs">
@@ -43,5 +39,6 @@
     <p>Words © 2026 EdgeCaseWrangler. Code on this site is MIT licensed; see the <a href="/LICENSE.txt">License</a>.</p>
   </div>
 </footer>
+<script src="/js/comfort.js"></script>
 </body>
 </html>

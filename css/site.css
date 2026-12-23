@@ -132,6 +132,9 @@ mark.ph {
   background-image: radial-gradient(var(--glint) 1.5px, transparent 2px), radial-gradient(var(--glint) 1px, transparent 1.5px);
   background-size: 34px 34px, 21px 21px; background-position: 0 0, 11px 7px; }
 .map-card h2 { font-size: 1.6rem; }
+/* The skip link lands on this heading. The page's usual plum outline vanished on the plum
+   map panel, so it switches to the panel's light text color, the same as the map stops. */
+.map-card h2:focus-visible { outline-color: var(--deep-text); }
 .map-card > p { color: inherit; opacity: .92; margin-top: .25rem; font-weight: 700; }
 .map { position: relative; margin-top: 1rem; min-height: 22rem; }
 .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -502,7 +505,12 @@ footer .back { margin-top: 1.2rem; }
 .flippable .face.side-back > .btn { justify-self: start; }
 
 /* Case study "At a Glance" box: the 60-second answer a hiring manager skims for first. */
-.cs .glance { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .5rem 1.2rem .5rem; padding: 1rem 1.2rem 1.2rem; box-shadow: 6px 6px 0 var(--pink); }
+.cs .glance { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .5rem 1.2rem .5rem; padding: 1rem 1.2rem 1.2rem; box-shadow: 6px 6px 0 var(--glance, var(--pink)); }
+/* Each case study's At a Glance panel takes its build card's gem color, so the page ties back
+   to its stop on the map. A separate --glance keeps this from recoloring anything else on the page. */
+.cs-sun { --glance: var(--sun); } .cs-mint { --glance: var(--mint); } .cs-sky { --glance: var(--sky); } .cs-lilac { --glance: var(--lilac); }
+/* High contrast turns most gem colors white, which would hide the shadow on a white page. */
+:root[data-skin="contrast"] .cs .glance { --glance: var(--line); }
 .cs .glance dl { margin: 0; display: grid; gap: .6rem; }
 .cs .glance dt { font-weight: 800; }
 .cs .glance dd { margin: 0; }

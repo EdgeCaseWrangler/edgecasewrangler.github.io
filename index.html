@@ -21,16 +21,9 @@
 <link rel="stylesheet" href="css/site.css">
 <!-- This tiny script runs before the page paints, so a visitor who chose Midnight or
      Lexend last time never sees a flash of the default look first. The rest of the
-     comfort code loads at the end of the page, where it can't slow the first paint. -->
-<script>
-  try {
-    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
-    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
-    if (s.scale) r.style.setProperty('--scale', s.scale);
-    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
-  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
-</script>
+     comfort code loads at the end of the page, where it can't slow the first paint.
+     It has no defer on purpose: it has to run before the page paints. -->
+<script src="js/prepaint.js"></script>
 </head>
 <body>
 <!-- Icon sprite: each Learning Path icon is drawn once here, then reused with <use>. Tool logos are one-color shapes from Simple Icons (CC0 data; the Android robot is CC BY 3.0, credited in the footer). Skills with no logo get small hand-drawn doodles. -->
@@ -125,7 +118,7 @@
       <p class="order-note"><span aria-hidden="true">✨</span> Freshest gems first. A card with a See It in Action button opens a screenshot walkthrough, with the live demo and full case study waiting at the end.</p>
       <ol class="builds">
         <li><article class="build c-pink" id="b-glitterdeep">
-          <header><a class="gem" href="#stop-1" tabindex="-1" aria-label="Back to stop 1 on the map" title="Back to stop 1 on the map">1</a><h3>The Glitterdeep</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
+          <header><a class="gem" href="#stop-1" aria-label="Back to stop 1 on the map" title="Back to stop 1 on the map">1</a><h3>The Glitterdeep</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
           <div class="body">
             <div class="face side-front" id="b-glitterdeep-front">
               <p class="pitch">A learning game, styled like a dungeon crawler, that teaches vibe coding (building apps by describing them to an AI). I taught myself AI by jumping in and figuring it out for about six months. Then I found Sabrina Ramonov, who teaches everyday people to put AI to work in their jobs and lives with hands-on, beginner-friendly tutorials, and whose community is full of people building amazing things. The game is based on her public tutorials. Its look grew into <a href="#style">the Glitterdeep Style</a> this site uses.</p>
@@ -147,7 +140,7 @@
           <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-tang" id="b-moonday">
-          <header><a class="gem" href="#stop-2" tabindex="-1" aria-label="Back to stop 2 on the map" title="Back to stop 2 on the map">2</a><h3>Moonday</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
+          <header><a class="gem" href="#stop-2" aria-label="Back to stop 2 on the map" title="Back to stop 2 on the map">2</a><h3>Moonday</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
           <div class="body">
             <div class="face side-front" id="b-moonday-front">
               <p class="pitch">A family calendar app in React Native, built on Windows and run in an Android emulator. Still growing.</p>
@@ -169,7 +162,7 @@
           <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-sun" id="b-shields">
-          <header><a class="gem" href="#stop-3" tabindex="-1" aria-label="Back to stop 3 on the map" title="Back to stop 3 on the map">3</a><h3>Shields Up</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
+          <header><a class="gem" href="#stop-3" aria-label="Back to stop 3 on the map" title="Back to stop 3 on the map">3</a><h3>Shields Up</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-11">Nov 2026</time></p></header>
           <div class="body">
             <div class="face side-front" id="b-shields-front">
               <p class="pitch">A security crash course set in a made-up world. Planet 1 of 5 teaches cross-site scripting, with a field test and a bug report step.</p>
@@ -184,15 +177,15 @@
               <dl>
               <div class="row"><dt>The Problem</dt><dd>I knew I'd need to learn more about cybersecurity eventually, so I just decided to start now.</dd></div>
               <div class="row"><dt>My Approach</dt><dd>I built myself a crash course in security best practices and gave it a space theme to make it a game, with one planet per topic. It never uses innerHTML, the same safe habit it teaches.</dd></div>
-              <div class="row"><dt>Where It Stands</dt><dd>Planet 1 is built and tested, and it stands on its own for now. Testing found 3 bugs, and I fixed all 3.</dd></div>
+              <div class="row"><dt>Where It Stands</dt><dd>Planet 1 is built and tested, and it stands on its own for now. Testing found 4 bugs, and I fixed all 4.</dd></div>
               </dl>
-              <a class="btn" href="builds/shields-up/case-study.html">Read the Full Case Study <span aria-hidden="true">→</span></a>
+              <a class="btn" href="builds/shields-up/case-study.html">Read the Full Case Study<span class="sr">: Shields Up</span> <span aria-hidden="true">→</span></a>
               <button class="btn flip-btn js-only" type="button" aria-controls="b-shields-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
             </div>
           <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-mint" id="b-shelf">
-          <header><a class="gem" href="#stop-4" tabindex="-1" aria-label="Back to stop 4 on the map" title="Back to stop 4 on the map">4</a><h3>Team Device Shelf</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-10">Oct 2026</time></p></header>
+          <header><a class="gem" href="#stop-4" aria-label="Back to stop 4 on the map" title="Back to stop 4 on the map">4</a><h3>Team Device Shelf</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-10">Oct 2026</time></p></header>
           <div class="body">
             <div class="face side-front" id="b-shelf-front">
               <p class="pitch">A shared view of every test unit at my last QA job that grew into a debugging and recovery tool, with a bootloader rescue walkthrough and a recovery log.</p>
@@ -210,13 +203,13 @@
               <div class="row"><dt>What I Found</dt><dd>Spoken announcements were English only, even though the screens came in Polish and Chinese. I added the translations.</dd></div>
               <div class="row"><dt>The Result</dt><dd>I didn't write the bootloader recovery doc, but I saved it from getting lost when our files moved. Then I got it approved for customer service, and it became their unbricking procedure.</dd></div>
               </dl>
-              <a class="btn" href="builds/team-device-shelf/case-study.html">Read the Full Case Study <span aria-hidden="true">→</span></a>
+              <a class="btn" href="builds/team-device-shelf/case-study.html">Read the Full Case Study<span class="sr">: Team Device Shelf</span> <span aria-hidden="true">→</span></a>
               <button class="btn flip-btn js-only" type="button" aria-controls="b-shelf-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
             </div>
           <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-sky" id="b-a11y">
-          <header><a class="gem" href="#stop-5" tabindex="-1" aria-label="Back to stop 5 on the map" title="Back to stop 5 on the map">5</a><h3>A11y Crash Course</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-06">Jun 2026</time></p></header>
+          <header><a class="gem" href="#stop-5" aria-label="Back to stop 5 on the map" title="Back to stop 5 on the map">5</a><h3>A11y Crash Course</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-06">Jun 2026</time></p></header>
           <div class="body">
             <div class="face side-front" id="b-a11y-front">
               <p class="pitch">An accessibility course I made for myself, then rebuilt for my team at work, with a path tuned to each person's role.</p>
@@ -234,13 +227,13 @@
               <div class="row"><dt>What I Found</dt><dd>The pass turned up 11 issues, like code boxes you couldn't reach by keyboard and six links all named "Write it up." I fixed all 11. I also planted 6 bugs: axe caught 4 and missed 2.</dd></div>
               <div class="row"><dt>The Result</dt><dd>A course each teammate can tune to their role, and proof of why I still test by hand.</dd></div>
               </dl>
-              <a class="btn" href="builds/a11y-crash-course/case-study.html">Read the Full Case Study <span aria-hidden="true">→</span></a>
+              <a class="btn" href="builds/a11y-crash-course/case-study.html">Read the Full Case Study<span class="sr">: A11y Crash Course</span> <span aria-hidden="true">→</span></a>
               <button class="btn flip-btn js-only" type="button" aria-controls="b-a11y-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
             </div>
           <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
         </article></li>
         <li><article class="build c-lilac" id="b-console">
-          <header><a class="gem" href="#stop-6" tabindex="-1" aria-label="Back to stop 6 on the map" title="Back to stop 6 on the map">6</a><h3>Sparkle QA Console</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-05">May 2026</time></p></header>
+          <header><a class="gem" href="#stop-6" aria-label="Back to stop 6 on the map" title="Back to stop 6 on the map">6</a><h3>Sparkle QA Console</h3><p class="stamp"><span class="sr">Made in </span><time datetime="2026-05">May 2026</time></p></header>
           <div class="body">
             <div class="face side-front" id="b-console-front">
               <p class="pitch">My personal QA dashboard: sprint board, bug form, retests, achievements, an hour bank and release role points.</p>
@@ -258,7 +251,7 @@
               <div class="row"><dt>What I Found</dt><dd>Getting the demo ready was its own round of testing. I found seven real work details still in my copy and swapped each one for an invented one.</dd></div>
               <div class="row"><dt>The Result</dt><dd>One place to start my day, and my own personal backlog to pull from. This demo also brings back my earlier layout as a Classic switch in Settings.</dd></div>
               </dl>
-              <a class="btn" href="builds/sparkle-qa-console/case-study.html">Read the Full Case Study <span aria-hidden="true">→</span></a>
+              <a class="btn" href="builds/sparkle-qa-console/case-study.html">Read the Full Case Study<span class="sr">: Sparkle QA Console</span> <span aria-hidden="true">→</span></a>
               <button class="btn flip-btn js-only" type="button" aria-controls="b-console-back" aria-expanded="true" hidden><span aria-hidden="true">↺</span> Flip Back to the Front</button>
             </div>
           <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a></div>
@@ -514,24 +507,6 @@
   </div>
 </footer>
 
-<dialog id="comfort" aria-labelledby="comfort-title">
-  <div class="dlg-head"><h2 id="comfort-title">Comfort Settings</h2><button class="btn" type="button" id="comfort-close">Done</button></div>
-  <form class="dlg-body" id="comfort-form">
-    <p class="help">Saved in this browser only. Change anything, anytime.</p>
-    <fieldset><legend>Look</legend><div class="opts" data-key="skin"></div></fieldset>
-    <fieldset><legend>Colors for Color Vision</legend><div class="opts" data-key="cvd"></div>
-      <p class="help">Red-weak, green-weak and blue-yellow palettes swap the six gem colors for ones that stay easy to tell apart.</p></fieldset>
-    <fieldset><legend>Patterns on Colors</legend><div class="opts" data-key="patterns"></div></fieldset>
-    <fieldset><legend>Typeface</legend><div class="opts" data-key="font"></div>
-      <p class="help">Lexend and Atkinson Hyperlegible were designed for easier reading, including for dyslexia and low vision.</p></fieldset>
-    <fieldset><legend>Spacing</legend><div class="opts" data-key="space"></div></fieldset>
-    <fieldset><legend>Motion</legend><div class="opts" data-key="rm"></div></fieldset>
-    <fieldset><legend>Text Size</legend>
-      <div><label for="scale">Text size<span aria-hidden="true">:</span></label> <output id="scale-out" for="scale">100%</output></div>
-      <input type="range" id="scale" min="0.9" max="1.5" step="0.1" value="1"></fieldset>
-    <div><button class="btn" type="button" id="comfort-reset">Reset to Defaults</button></div>
-  </form>
-</dialog>
 
 <dialog id="stamps" aria-labelledby="stamps-title">
   <div class="dlg-head"><h2 id="stamps-title">Stamp Book</h2><button class="btn" type="button" id="stamps-close">Done</button></div>
