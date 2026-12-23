@@ -6,16 +6,9 @@
 <title>Case Study: Sparkle QA Console · EdgeCaseWrangler</title>
 <meta name="description" content="How I built my Sparkle QA Console, a gamified QA dashboard that put my testing day on one screen, and how I made a safe demo copy with invented data.">
 <link rel="stylesheet" href="../../css/site.css">
-<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here. -->
-<script>
-  try {
-    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
-    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
-    if (s.scale) r.style.setProperty('--scale', s.scale);
-    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
-  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
-</script>
+<!-- Same pre-paint script as the homepage, so comfort settings chosen there carry over here.
+     It has no defer on purpose: it has to run before the page paints. -->
+<script src="../../js/prepaint.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the case study</a>

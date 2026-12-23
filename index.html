@@ -21,16 +21,9 @@
 <link rel="stylesheet" href="css/site.css">
 <!-- This tiny script runs before the page paints, so a visitor who chose Midnight or
      Lexend last time never sees a flash of the default look first. The rest of the
-     comfort code loads at the end of the page, where it can't slow the first paint. -->
-<script>
-  try {
-    var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
-    ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
-    if (s.scale) r.style.setProperty('--scale', s.scale);
-    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-    r.setAttribute('data-skin', s.skin && s.skin !== 'auto' ? s.skin : (dark ? 'midnight' : 'day'));
-  } catch (e) { /* Private browsing can block storage; the default look still works. */ }
-</script>
+     comfort code loads at the end of the page, where it can't slow the first paint.
+     It has no defer on purpose: it has to run before the page paints. -->
+<script src="js/prepaint.js"></script>
 </head>
 <body>
 <!-- Icon sprite: each Learning Path icon is drawn once here, then reused with <use>. Tool logos are one-color shapes from Simple Icons (CC0 data; the Android robot is CC BY 3.0, credited in the footer). Skills with no logo get small hand-drawn doodles. -->
