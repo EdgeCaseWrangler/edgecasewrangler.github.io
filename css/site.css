@@ -509,6 +509,8 @@ footer .back { margin-top: 1.2rem; }
 /* Each case study's At a Glance panel takes its build card's gem color, so the page ties back
    to its stop on the map. A separate --glance keeps this from recoloring anything else on the page. */
 .cs-sun { --glance: var(--sun); } .cs-mint { --glance: var(--mint); } .cs-sky { --glance: var(--sky); } .cs-lilac { --glance: var(--lilac); }
+/* High contrast turns most gem colors white, which would hide the shadow on a white page. */
+:root[data-skin="contrast"] .cs .glance { --glance: var(--line); }
 .cs .glance dl { margin: 0; display: grid; gap: .6rem; }
 .cs .glance dt { font-weight: 800; }
 .cs .glance dd { margin: 0; }

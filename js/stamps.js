@@ -92,7 +92,7 @@
     const more = extras.join(' ');
     fresh = []; extras = [];
     say(kind + (names.length > 1 ? 's' : '') + ' found: ' + list + '. ' +
-      (n === STAMPS.length ? 'That\'s all ' + STAMPS.length + ', your Stamp Book is complete!' : n + ' of ' + STAMPS.length + ' in your Stamp Book.') +
+      (n === STAMPS.length ? 'That\'s all ' + STAMPS.length + '! Your Stamp Book is complete.' : n + ' of ' + STAMPS.length + ' in your Stamp Book.') +
       (more ? ' ' + more : ''));
   };
   // extra: a line to read after the find, in the same message.
