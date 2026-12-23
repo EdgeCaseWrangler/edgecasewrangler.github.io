@@ -461,12 +461,16 @@
       <h2 id="style-title">The Glitterdeep Style</h2>
       <p class="lede">The look of this site, and of everything I build: accessible first, and as pretty as possible for anyone who can see it.</p>
       <ul class="style-list">
-        <li><b>Where the name comes from:</b> it started as the theme of The Glitterdeep, a learning game I built (stop 1 on the map). Now every app I make uses it.</li>
-        <li><b>The look:</b> six bright gem colors (pink, tangerine, sun, mint, sky and lilac) on deep plum, with chunky outlines and sticker-style shadows.</li>
-        <li><b>The rule:</b> accessibility comes first. I only trade away prettiness where it matters least.</li>
-        <li><b>Built in, not bolted on:</b> every app ships with Comfort Settings for light, dark, calm and high-contrast looks, colorblind palettes, patterns that don't rely on color, readable fonts like Lexend and Atkinson Hyperlegible, roomier spacing and a no-motion switch.</li>
+        <li class="c-pink"><b>Where the name comes from:</b> it started as the theme of The Glitterdeep, a learning game I built (stop 1 on the map). Now every app I make uses it.</li>
+        <li class="c-tang"><b>The rule:</b> accessibility comes first. I only trade away prettiness where it matters least.</li>
+        <li class="look c-sun"><b>The look:</b> six bright gem colors (pink, tangerine, sun, mint, sky and lilac) on deep plum, with chunky outlines and sticker-style shadows.
+          <span class="gems" aria-hidden="true">
+            <span class="gem c-pink pat-0"></span><span class="gem c-tang pat-1"></span><span class="gem c-sun pat-2"></span><span class="gem c-mint pat-3"></span><span class="gem c-sky pat-4"></span><span class="gem c-lilac pat-5"></span>
+          </span>
+        </li>
+        <li class="c-mint"><b>Built in, not bolted on:</b> every app ships with Comfort Settings for light, dark, calm and high-contrast looks, colorblind palettes, patterns that don't rely on color, readable fonts like Lexend and Atkinson Hyperlegible, roomier spacing and a no-motion switch.</li>
       </ul>
-      <p class="style-try">Try it here: press <b>Comfort Settings</b> at the top of the page.</p>
+      <p class="style-try">Try it here: <button class="btn go" type="button" data-comfort-open aria-haspopup="dialog">Comfort Settings</button></p>
       <a class="back" href="#top"><span class="up" aria-hidden="true">↑</span> Back to Top</a>
     </div>
   </section>

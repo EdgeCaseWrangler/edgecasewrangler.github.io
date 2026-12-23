@@ -426,9 +426,17 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 :root[data-rm="1"] .build header a.gem:hover { transform: none; }
 
 /* ---------- The Glitterdeep Style section ---------- */
-.style-list { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .9rem; max-width: 48rem; }
-.style-list li { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .4rem 1.2rem .4rem; padding: .9rem 1.1rem; }
-.style-try { margin-top: 1.2rem; font-weight: 700; }
+/* The section wears the style it describes: each card has a gem-colored sticker shadow, and
+   "The look" sits on plum with all six gems. The gems are decoration (the sentence already
+   names them), so they're hidden from screen readers. */
+.style-list { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.4rem; }
+.style-list li { background: var(--surface); border: 3px solid var(--line); border-radius: 1.2rem .4rem 1.2rem .4rem; box-shadow: 6px 6px 0 var(--c); padding: .9rem 1.1rem; }
+.style-list .look { background: var(--deep); color: var(--deep-text); }
+/* Six columns that can shrink, so the gems stay in one row on a phone. */
+.gems { display: grid; grid-template-columns: repeat(6, minmax(0, 2.6rem)); gap: .7rem; margin: .8rem 0 .3rem; }
+.gems .gem { aspect-ratio: 1; background-color: var(--c); border: 3px solid var(--deep-text); border-radius: 1rem 1rem .4rem .4rem; box-shadow: 3px 3px 0 var(--deep-text); }
+.style-try { margin-top: 1.6rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+@media print { .style-list .look { --deep: #fff; --deep-text: #000; } .style-try { display: none; } }
 
 /* ---------- Case study pages ---------- */
 .cs > .wrap { max-width: 48rem; padding-block: 2rem 3rem; display: grid; gap: 1.5rem; }
