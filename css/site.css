@@ -476,6 +476,11 @@ dialog.tour.wide { width: min(76rem, calc(100vw - 2rem)); }
 .cs figure.shot figcaption { font-size: .95rem; }
 .tour-count { font-weight: 800; color: var(--soft); }
 .tour-steps, .tour-demo { display: grid; gap: 1rem; }
+/* Three rows: the step, its count, then the buttons. On a phone the pop-up is full height, and
+   the middle row takes all the spare space. Without a row to take it, a grid shares spare space
+   between every row, which stretched Back and Next into tall ovals. It also keeps the buttons
+   at the bottom, so Next stays under your thumb when a step's picture is taller or shorter. */
+.tour-steps { grid-template-rows: auto 1fr auto; }
 .tour-steps[hidden], .tour-demo[hidden] { display: none; }
 .demo-frame iframe { display: block; width: 100%; height: min(72vh, 52rem); border: 3px solid var(--line); border-radius: 1rem .4rem 1rem .4rem; background: var(--surface); }
 @media (max-width: 640px) {
