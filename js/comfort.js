@@ -152,7 +152,9 @@
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }));
   document.getElementById('comfort-close').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
-  dlg.addEventListener('close', () => opener.focus());
+  // A page could, in theory, have no Comfort Settings button at all; then there's nowhere to
+  // send focus back to, and calling focus() on nothing would throw an error.
+  dlg.addEventListener('close', () => { if (opener) opener.focus(); });
 
   if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', apply);
   const themeWatch = new MutationObserver(apply);

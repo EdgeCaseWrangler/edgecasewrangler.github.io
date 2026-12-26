@@ -206,7 +206,7 @@ footer code { background: transparent; border-color: var(--deep-text); }
 /* ---------- Comfort settings dialog ---------- */
 dialog { border: 3px solid var(--line); border-radius: 1.6rem .5rem 1.6rem .5rem; background: var(--bg); color: var(--text); padding: 0; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); box-shadow: 10px 10px 0 var(--pink); }
 dialog::backdrop { background: rgba(26, 7, 48, .72); }
-.dlg-head { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.3rem; border-bottom: 3px solid var(--line); }
+.dlg-head { background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.3rem; border-bottom: 3px solid var(--line); }
 .dlg-head h2 { font-size: 1.4rem; }
 .dlg-body { padding: 1.2rem 1.3rem 1.5rem; display: grid; gap: 1.1rem; }
 /* Round corners, every pop-up: the dialog is the rounded box and trims what's inside it
@@ -236,6 +236,8 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 /* ---------- Header tools ---------- */
 .tools { display: flex; flex-wrap: wrap; gap: .6rem; }
 .count { background: var(--deep); color: var(--deep-text); border-radius: 999px; padding: 0 .55rem; font-size: .85rem; }
+/* The count starts empty until js/stamps.js fills it in, so hide the pill until then instead of showing an empty blob. */
+.count:empty { display: none; }
 
 /* ---------- Bonus stop 7: a third row under the snake, outside the dotted trail ---------- */
 .stops { grid-template-rows: repeat(2, minmax(10.5rem, auto)) auto; }
