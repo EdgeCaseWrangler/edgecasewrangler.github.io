@@ -236,6 +236,8 @@ input[type="range"] { width: 100%; min-height: var(--tap); accent-color: var(--t
 /* ---------- Header tools ---------- */
 .tools { display: flex; flex-wrap: wrap; gap: .6rem; }
 .count { background: var(--deep); color: var(--deep-text); border-radius: 999px; padding: 0 .55rem; font-size: .85rem; }
+/* The count starts empty until js/stamps.js fills it in, so hide the pill until then instead of showing an empty blob. */
+.count:empty { display: none; }
 
 /* ---------- Bonus stop 7: a third row under the snake, outside the dotted trail ---------- */
 .stops { grid-template-rows: repeat(2, minmax(10.5rem, auto)) auto; }
