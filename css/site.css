@@ -206,7 +206,7 @@ footer code { background: transparent; border-color: var(--deep-text); }
 /* ---------- Comfort settings dialog ---------- */
 dialog { border: 3px solid var(--line); border-radius: 1.6rem .5rem 1.6rem .5rem; background: var(--bg); color: var(--text); padding: 0; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); box-shadow: 10px 10px 0 var(--pink); }
 dialog::backdrop { background: rgba(26, 7, 48, .72); }
-.dlg-head { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.3rem; border-bottom: 3px solid var(--line); }
+.dlg-head { background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.3rem; border-bottom: 3px solid var(--line); }
 .dlg-head h2 { font-size: 1.4rem; }
 .dlg-body { padding: 1.2rem 1.3rem 1.5rem; display: grid; gap: 1.1rem; }
 /* Round corners, every pop-up: the dialog is the rounded box and trims what's inside it
