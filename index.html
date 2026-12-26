@@ -49,7 +49,7 @@
     </ul>
   </nav>
   <div class="tools">
-    <button class="btn" type="button" id="stamps-open" aria-haspopup="dialog">Stamp Book <span class="count" id="stamp-count">0 of 12</span></button>
+    <button class="btn" type="button" id="stamps-open" aria-haspopup="dialog">Stamp Book <span class="count" id="stamp-count"></span><!-- js/stamps.js fills in the count from its stamp list, so no number is typed here --></button>
     <button class="btn go" type="button" id="comfort-open" aria-haspopup="dialog">Comfort Settings</button>
   </div>
 </header>
@@ -512,7 +512,7 @@
   <div class="dlg-head"><h2 id="stamps-title">Stamp Book</h2><button class="btn" type="button" id="stamps-close">Done</button></div>
   <div class="dlg-body">
     <p class="help">Collect stickers by visiting stops and finding 5 hidden secrets. They're saved in this browser only.</p>
-    <p class="stamp-total" id="stamp-total">0 of 12 found</p>
+    <p class="stamp-total" id="stamp-total"></p>
     <ol class="stamp-grid" id="stamp-grid"></ol>
     <div class="dlg-actions">
       <button class="btn go" type="button" id="stamps-download">Download My Stamps as a Picture</button>
