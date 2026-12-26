@@ -15,6 +15,7 @@ Stephanie's skills site: an illustrated treasure map of the builds she's made wh
 | `audio/build-and-bounce.flac` | The Dance Floor music: a 12.8-second loop (8 bars at 150 BPM), lossless so it loops without a gap |
 | `fonts/` | Self-hosted fonts with their SIL Open Font License files |
 | `tests/quality-gate.mjs` | Quality Gate: fails while anything below is unfinished |
+| `.wardens/popups.json` | Pop-ups the Wardens open when they review a pull request, by button name. Rename a button here too if it changes on the page |
 | `.github/workflows/publish.yml` | Runs the Quality Gate on every push to `main` and publishes only when it passes |
 | `LICENSE.txt` | MIT License, for the code |
 | `NOTICE.md` | What the MIT License covers, and what stays all rights reserved |

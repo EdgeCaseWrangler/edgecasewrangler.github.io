@@ -1,0 +1,5 @@
+{
+  "popups": [
+    { "name": "Quick Tour", "page": "/index.html", "click": "See It in Action: Sparkle QA Console" }
+  ]
+}
