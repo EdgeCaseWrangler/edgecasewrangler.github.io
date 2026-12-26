@@ -13,7 +13,7 @@
 */
 try {
   var s = JSON.parse(localStorage.getItem('ecw-comfort') || '{}'), r = document.documentElement;
-  // Keep this list in step with the settings in comfort.js.
+  // Keep this list in step with the settings in comfort.js (tests/comfort-settings.test.mjs checks).
   ['font', 'space', 'cvd', 'patterns', 'rm'].forEach(function (k) { if (s[k]) r.setAttribute('data-' + k, s[k]); });
   if (s.scale) r.style.setProperty('--scale', s.scale);
   var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
